@@ -94,6 +94,71 @@ class IpLocation
     }
 
     /**
+     * 通过InternetData接口获取IP地理位置
+     * 接口文档：https://docs.internetdata.io/
+     * 密钥是可选的，不填写也可以使用，此时只返回国家（英文名称）；使用付费密钥时还会返回地区和城市
+     * 服务条款：https://internetdata.io/terms 隐私政策：https://internetdata.io/privacy
+     *
+     * @return boolean 成功返回true，失败返回false
+     */
+    private function getIpLocationByInternetData()
+    {
+        if (empty($this->ip)) {
+            return false;
+        }
+
+        // 检查是否处于退避期
+        $isLimit = get_transient('ip_location_internetdata_rate_limit');
+        if ($isLimit) {
+            trigger_error('通过InternetData获取IP地理位置：获取失败，请求次数已用尽，稍后再试', E_USER_WARNING);
+            return false;
+        }
+
+        // 密钥是可选的
+        $headers = array('Accept' => 'application/json');
+        $apiKey = trim((string) iro_opt('internetdata_api_key', ''));
+        if ($apiKey !== '') {
+            $headers['Authorization'] = 'Bearer ' . $apiKey;
+        }
+        $response = wp_remote_get("https://api.internetdata.io/$this->ip", array('headers' => $headers));
+        // 检查响应
+        if (is_wp_error($response)) {
+            $errorMessage = $response->get_error_message();
+            trigger_error('通过InternetData获取IP地理位置失败：' . $errorMessage, E_USER_WARNING);
+            return false;
+        }
+
+        $statusCode = (int) wp_remote_retrieve_response_code($response);
+        if ($statusCode === 429) {
+            // 次数用尽，有Retry-After就按它退避，没有就等十分钟
+            $retryAfter = (int) wp_remote_retrieve_header($response, 'retry-after');
+            set_transient('ip_location_internetdata_rate_limit', 'is_limit', $retryAfter > 0 ? $retryAfter : 10 * MINUTE_IN_SECONDS);
+            trigger_error('通过InternetData获取IP地理位置失败：请求次数已用尽', E_USER_WARNING);
+            return false;
+        }
+
+        // 处理响应数据
+        $data = json_decode(wp_remote_retrieve_body($response), true);
+        if (!is_array($data)) {
+            trigger_error('通过InternetData获取IP地理位置失败：返回的数据不是json格式', E_USER_WARNING);
+            return false;
+        }
+        if ($statusCode !== 200 || !empty($data['error'])) {
+            $message = !empty($data['error']) ? $data['error'] : $statusCode;
+            trigger_error("通过InternetData获取IP地理位置失败：$message", E_USER_WARNING);
+            return false;
+        }
+
+        $location = isset($data['location']) && is_array($data['location']) ? $data['location'] : array();
+        // 国家只有英文名称
+        $this->country = isset($location['country_name']) ? (string) $location['country_name'] : '';
+        // 地区和城市不带密钥时没有，有才读取
+        $this->region = isset($location['region']) ? (string) $location['region'] : '';
+        $this->city = isset($location['city']) ? (string) $location['city'] : '';
+        return true;
+    }
+
+    /**
      * 输出地理位置信息
      *
      * @return array 地理位置信息数组
@@ -161,6 +226,15 @@ class IpLocation
             return false;
         }
 
+        if (iro_opt('location_provider', 'ip-api') === 'internetdata') {
+            // InternetData不带密钥时只有国家，所以只要求国家不为空
+            if ($this->getIpLocationByInternetData() && $this->country) {
+                return $this->outputLocation();
+            }
+            trigger_error('获取IP地理位置失败', E_USER_WARNING);
+            return false;
+        }
+
         $this->getIpLocationByIpApi();
         
         $data = $this->outputLocation();
@@ -215,7 +289,7 @@ class IpLocationParse
      */
     public function getLocationConcision()
     {
-        return $this->country.' '.$this->region.' '.$this->city;
+        return trim(implode(' ', array_filter(array($this->country, $this->region, $this->city))));
     }
 
     /**
