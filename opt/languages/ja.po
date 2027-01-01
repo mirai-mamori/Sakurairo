@@ -4237,18 +4237,6 @@ msgstr ""
 "グラバタープロキシアドレスは、\"http(s)://\"で始まり\"/\"で終わることなく入力"
 "してください。例: gravatar.com/avatar。"
 
-#: options/theme-options.php:3790
-msgid "GitHub repository card proxy"
-msgstr "GitHub リポジトリ カード プロキシ"
-
-#: options/theme-options.php:3791
-msgid ""
-"Use your server proxy to get the github repository card image so that "
-"Chinese users who cannot access vercel.app can see it"
-msgstr ""
-"サーバープロキシを使用してgithubリポジトリカードイメージを取得し、vercel.app"
-"にアクセスできないユーザーがそれを見ることができるようにします"
-
 #: options/theme-options.php:3797
 msgid "Lightbox"
 msgstr "Lightbox"

@@ -20,6 +20,8 @@
 
 ## How to use:
 
+- [3.1 shortcodes and Gutenberg blocks](SHORTCODES.md)
+
 - Blogs based on iro：https://docs.fuukei.org/demo/
 
 - Use the [Seamless Update Plugin](https://github.com/mirai-mamori/wp-seamless-update/releases/latest) to get the latest updates as soon as possible.

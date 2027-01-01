@@ -667,14 +667,45 @@ msgstr ""
 "href=\"https://qiita.com/cyborg__ninja/items/8a191a00d402e78d8823\" "
 "target=\"_blank\"> 擬似静的化 </a>を構成する必要があります。 </b>"
 
-#: functions.php:2618
+#: functions.php:2805
+msgid "Invalid GitHub repository path:"
+msgstr "GitHub リポジトリのパスが無効です："
+
+#: functions.php:2849
+#, php-format
+msgid "Unable to fetch GitHub data for %s at the moment."
+msgstr "現在、GitHub から %s の情報を取得できません。"
+
+#: functions.php:2855
+#, php-format
+msgid "Showing cached data (%s old)."
+msgstr "%s前にキャッシュしたデータを表示しています。"
+
+#: functions.php:2855
+msgid "Showing cached data."
+msgstr "キャッシュしたデータを表示しています。"
+
+#: functions.php:2861
+msgid "No description provided."
+msgstr "説明はありません。"
+
+#: functions.php:2870
+#, php-format
+msgid "Updated %s ago"
+msgstr "%s前に更新"
+
+#: functions.php:3010
 #, php-format
 msgid "%s says: "
 msgstr "%s は言う： "
 
-#: functions.php:2639
+#: functions.php:3045
 msgid "Expand / Collapse"
 msgstr "展開/折りたたみ"
+
+#: functions.php:3268
+msgid "Checkbox"
+msgstr "チェックボックス"
 
 #: functions.php:3131
 msgid "It's a secret"
@@ -1378,7 +1409,7 @@ msgstr "エラーが発生しました。"
 msgid "Image Failed to Load"
 msgstr ""
 
-#: inc/classes/IpLocation.php:246 inc/classes/IpLocation.php:275
+#: functions.php:2860 inc/classes/IpLocation.php:246 inc/classes/IpLocation.php:275
 msgid "Unknown"
 msgstr "不明"
 

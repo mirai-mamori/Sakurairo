@@ -5,28 +5,13 @@ if (! defined('ABSPATH')) {
     exit;
 }
 
-add_action('admin_enqueue_scripts', 'iro_editor_vars');
-function iro_editor_vars($hook)
-{
-    // 仅在编辑页注入
-    if ($hook !== 'post.php' && $hook !== 'post-new.php') {
-        return;
+// 在客户端注册区块前提供分类，也适用于站点编辑器。
+add_filter('block_categories_all', function ($categories) {
+    if (!in_array('sakurairo', array_column($categories, 'slug'), true)) {
+        array_splice($categories, 1, 0, [['slug' => 'sakurairo', 'title' => 'Sakurairo']]);
     }
-
-    // 准备信息
-    $data = [
-        'siteTitle' => get_bloginfo('name'),
-        'language' => get_locale(),
-        'user' => wp_get_current_user()->user_login,
-    ];
-
-    // 传递变量
-    wp_add_inline_script(
-        'wp-blocks',
-        'window.iroBlockEditor = ' . json_encode($data) . ';',
-        'before'
-    );
-}
+    return $categories;
+});
 
 function iro_block_base_url()
 {
@@ -49,16 +34,20 @@ function iro_block_base_path()
 }
 
 
-add_action('enqueue_block_editor_assets', 'sakurairo_editor_styles');
+add_action('enqueue_block_assets', 'sakurairo_editor_styles');
 function sakurairo_editor_styles()
 {
-    if (defined('IRO_VERSION')) {
-        global $core_lib_basepath;
-        wp_enqueue_style('fontawesome-icons', iro_opt('fontawesome_source', 'https://s4.zstatic.net/ajax/libs/font-awesome/6.7.2/css/all.min.css'), array(), null);
-    } else {
-        wp_enqueue_style('fontawesome-icons', 'https://s4.zstatic.net/ajax/libs/font-awesome/6.7.2/css/all.min.css', array(), null);
+    // Include styles in the editor iframe, but never on the published site.
+    if (!is_admin()) {
+        return;
     }
-    wp_enqueue_style('iro-codes', iro_block_base_url() . 'build/style-index.css', array(), '3.0');
+    $fontawesome = 'https://s4.zstatic.net/ajax/libs/font-awesome/6.7.2/css/all.min.css';
+    if (defined('IRO_VERSION')) {
+        $fontawesome = iro_opt('fontawesome_source', $fontawesome);
+    }
+    wp_enqueue_style('fontawesome-icons', $fontawesome, array(), null);
+    $asset = include iro_block_base_path() . 'build/index.asset.php';
+    wp_enqueue_style('iro-block-editor', iro_block_base_url() . 'build/style-index.css', array(), $asset['version']);
 }
 
 add_action('enqueue_block_editor_assets', 'iro_load_editor_block');
@@ -71,6 +60,17 @@ function iro_load_editor_block()
         iro_block_base_url() . 'build/index.js',
         $asset_file['dependencies'],
         $asset_file['version']
+    );
+    $data = [
+        'siteTitle' => get_bloginfo('name'),
+        'language' => get_user_locale(),
+        'user' => wp_get_current_user()->user_login,
+        'apiVersion' => version_compare(get_bloginfo('version'), '6.3', '>=') ? 3 : 2,
+    ];
+    wp_add_inline_script(
+        'iroBlockEditor',
+        'window.iroBlockEditor = ' . wp_json_encode($data, JSON_HEX_TAG) . ';',
+        'before'
     );
 }
 

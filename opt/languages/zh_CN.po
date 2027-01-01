@@ -4064,18 +4064,6 @@ msgstr ""
 "输入你的头像代理地址，请勿以\"http(s)://\" 开头 “/” 结尾。示例：gravatar.com/"
 "avatar。"
 
-#: options/theme-options.php:3790
-msgid "GitHub repository card proxy"
-msgstr "Github 卡片仓库代理"
-
-#: options/theme-options.php:3791
-msgid ""
-"Use your server proxy to get the github repository card image so that "
-"Chinese users who cannot access vercel.app can see it"
-msgstr ""
-"使用你的服务器代理获取 Github 仓库卡片，可让无法访问 Vercel 的中国用户能正常"
-"加载"
-
 #: options/theme-options.php:3797
 msgid "Lightbox"
 msgstr "灯箱"

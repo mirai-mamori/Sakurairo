@@ -44,6 +44,16 @@
   padding: 5px !important;
 }
 
+button.collapseButton {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  font: inherit;
+}
+
 .warning,
 .noway,
 .task,
@@ -135,7 +145,9 @@
 
 .showcard-button {
   position: absolute;
-  float: right;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
   box-shadow: 0 1px 30px -4px #e8e8e8;
   background: rgba(255, 255, 255, 0.5);
   -webkit-backdrop-filter: saturate(180%) blur(10px);

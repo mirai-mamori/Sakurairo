@@ -3632,14 +3632,6 @@ msgstr ""
 msgid "Enter your Gravatar proxy address without starting with \"http(s)://\" and ending with \"/\". Example: gravatar.com/avatar."
 msgstr ""
 
-#: options/theme-options.php:3788
-msgid "GitHub repository card proxy"
-msgstr ""
-
-#: options/theme-options.php:3789
-msgid "Use your server proxy to get the github repository card image so that Chinese users who cannot access vercel.app can see it"
-msgstr ""
-
 #: options/theme-options.php:3795
 msgid "Lightbox"
 msgstr ""

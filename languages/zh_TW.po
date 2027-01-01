@@ -653,14 +653,45 @@ msgstr ""
 "固定連結</a>設置為樸素。為此，你可能需要配置<a href=\"https://"
 "www.wpdaxue.com/wordpress-rewriterule.html\" target=\"_blank\">偽靜態</a></b>"
 
-#: functions.php:2751
+#: functions.php:2805
+msgid "Invalid GitHub repository path:"
+msgstr "GitHub 儲存庫路徑無效："
+
+#: functions.php:2849
+#, php-format
+msgid "Unable to fetch GitHub data for %s at the moment."
+msgstr "暫時無法從 GitHub 取得 %s 的資料。"
+
+#: functions.php:2855
+#, php-format
+msgid "Showing cached data (%s old)."
+msgstr "目前顯示的是 %s前快取的資料。"
+
+#: functions.php:2855
+msgid "Showing cached data."
+msgstr "目前顯示的是快取資料。"
+
+#: functions.php:2861
+msgid "No description provided."
+msgstr "尚無說明。"
+
+#: functions.php:2870
+#, php-format
+msgid "Updated %s ago"
+msgstr "%s前更新"
+
+#: functions.php:3010
 #, php-format
 msgid "%s says: "
 msgstr "%s 說： "
 
-#: functions.php:2772
+#: functions.php:3045
 msgid "Expand / Collapse"
 msgstr "展開 / 摺疊"
+
+#: functions.php:3268
+msgid "Checkbox"
+msgstr "核取方塊"
 
 #: functions.php:3592
 msgid "It's a secret"
@@ -1518,7 +1549,7 @@ msgstr "發生錯誤。"
 msgid "Image Failed to Load"
 msgstr "圖像加載失敗"
 
-#: inc/classes/IpLocation.php:246 inc/classes/IpLocation.php:275
+#: functions.php:2860 inc/classes/IpLocation.php:246 inc/classes/IpLocation.php:275
 msgid "Unknown"
 msgstr "未知"
 

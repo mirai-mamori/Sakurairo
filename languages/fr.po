@@ -687,14 +687,45 @@ msgstr ""
 "devrez peut-être configurer <a href=\"https://www.wpdaxue.com/wordpress-"
 "rewriterule.html\" target=\"_blank\"> le pseudo-statique </a>. </ b>"
 
-#: functions.php:2618
+#: functions.php:2805
+msgid "Invalid GitHub repository path:"
+msgstr "Chemin du dépôt GitHub non valide :"
+
+#: functions.php:2849
+#, php-format
+msgid "Unable to fetch GitHub data for %s at the moment."
+msgstr "Impossible de récupérer les données de %s sur GitHub pour le moment."
+
+#: functions.php:2855
+#, php-format
+msgid "Showing cached data (%s old)."
+msgstr "Affichage des données mises en cache il y a %s."
+
+#: functions.php:2855
+msgid "Showing cached data."
+msgstr "Affichage des données mises en cache."
+
+#: functions.php:2861
+msgid "No description provided."
+msgstr "Aucune description fournie."
+
+#: functions.php:2870
+#, php-format
+msgid "Updated %s ago"
+msgstr "Mis à jour il y a %s"
+
+#: functions.php:3010
 #, php-format
 msgid "%s says: "
 msgstr "%s dit : "
 
-#: functions.php:2639
+#: functions.php:3045
 msgid "Expand / Collapse"
 msgstr "Déplier/Replier"
+
+#: functions.php:3268
+msgid "Checkbox"
+msgstr "Case à cocher"
 
 #: functions.php:3131
 msgid "It's a secret"
@@ -1413,7 +1444,7 @@ msgstr "Une erreur s'est produite."
 msgid "Image Failed to Load"
 msgstr "Le chargement de l'image a échoué"
 
-#: inc/classes/IpLocation.php:246 inc/classes/IpLocation.php:275
+#: functions.php:2860 inc/classes/IpLocation.php:246 inc/classes/IpLocation.php:275
 msgid "Unknown"
 msgstr "Inconnu"
 

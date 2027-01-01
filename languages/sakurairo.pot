@@ -638,13 +638,44 @@ msgid ""
 "target=\"_blank\"> pseudo-static </a>. </ b>"
 msgstr ""
 
-#: functions.php:2618
+#: functions.php:2805
+msgid "Invalid GitHub repository path:"
+msgstr ""
+
+#: functions.php:2849
+#, php-format
+msgid "Unable to fetch GitHub data for %s at the moment."
+msgstr ""
+
+#: functions.php:2855
+#, php-format
+msgid "Showing cached data (%s old)."
+msgstr ""
+
+#: functions.php:2855
+msgid "Showing cached data."
+msgstr ""
+
+#: functions.php:2861
+msgid "No description provided."
+msgstr ""
+
+#: functions.php:2870
+#, php-format
+msgid "Updated %s ago"
+msgstr ""
+
+#: functions.php:3010
 #, php-format
 msgid "%s says: "
 msgstr ""
 
-#: functions.php:2639
+#: functions.php:3045
 msgid "Expand / Collapse"
+msgstr ""
+
+#: functions.php:3268
+msgid "Checkbox"
 msgstr ""
 
 #: functions.php:3131
@@ -1327,7 +1358,7 @@ msgstr ""
 msgid "Image Failed to Load"
 msgstr ""
 
-#: inc/classes/IpLocation.php:246 inc/classes/IpLocation.php:275
+#: functions.php:2860 inc/classes/IpLocation.php:246 inc/classes/IpLocation.php:275
 msgid "Unknown"
 msgstr ""
 

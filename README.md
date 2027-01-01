@@ -20,6 +20,8 @@
 
 ## 下载及使用相关：
 
+- [3.1 短代码与 Gutenberg 区块示例（英文）](SHORTCODES.md)
+
 - 你可以前往 [Github Release](https://github.com/mirai-mamori/Sakurairo/releases/latest) 或 [Gitee 镜像](https://gitee.com/mirai-mamori/Sakurairo) 下载
 
 - 使用 [无缝更新插件](https://github.com/mirai-mamori/wp-seamless-update/releases/latest) 第一时间获取最新更新

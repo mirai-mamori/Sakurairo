@@ -1549,6 +1549,7 @@ function update_custom_smilies_list()
 update_custom_smilies_list();
 
 
+global $custom_smiliestrans, $wpsmiliestrans, $bilismiliestrans;
 $custom_smiliestrans = array();
 function push_custom_smilies()
 {
@@ -2773,11 +2774,11 @@ function register_shortcodes() {
         return sprintf(
             '<div class="shortcodestyle %s">
                 <i class="%s"></i>
-                <span>%s</span>
+                %s
             </div>',
             esc_attr($class),
             esc_attr($icon),
-            wp_kses_post($content)
+            do_shortcode(wp_kses_post((string) $content))
         );
     }
 
@@ -2798,42 +2799,33 @@ function register_shortcodes() {
     }
 
     // gh卡片
-    function iro_render_ghcard($path){
-        if (strpos($path, 'https://github.com/') === 0) {
-            $path = str_replace('https://github.com/', '', $path);
-        }
-
+    function iro_render_ghcard($path, $cache = 21600) {
+        $path = preg_replace('#^https://github\.com/#i', '', rtrim(trim($path), '/'));
         if (!preg_match('/^[a-zA-Z0-9_-]+\/[a-zA-Z0-9_.-]+$/', $path)) {
             return '<p>' . __('Invalid GitHub repository path:', 'sakurairo') . ' ' . esc_html($path) . '</p>';
         }
 
-        list($username, $repo) = explode('/', $path, 2);
-
+        $cache_ttl = is_numeric($cache) ? max(300, (int) $cache) : 21600;
         $cache_key = 'ghcard_repo_' . md5(strtolower($path));
         $cache_store_key = 'ghcard_repo_store_' . md5(strtolower($path));
         $repo_data = get_transient($cache_key);
-        $data_state = $repo_data === false ? 'missing' : 'fresh';
+        // 早期预览版没有设置过期时间。已有卡片也应遵循当前设置的缓存时长。
+        if ($repo_data !== false && time() - ($repo_data['cached_at'] ?? 0) >= $cache_ttl) {
+            $repo_data = false;
+        }
+        $stale_notice = '';
 
         if ($repo_data === false) {
-            $api_url = sprintf('https://api.github.com/repos/%s/%s', rawurlencode($username), rawurlencode($repo));
-            $response = wp_remote_get($api_url, array(
+            $response = wp_remote_get('https://api.github.com/repos/' . $path, [
                 'timeout' => 10,
-                'headers' => array(
-                    'User-Agent' => 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36 Edg/142.0.0.0',
-                    'Accept'     => 'application/vnd.github+json'
-                )
-            ));
-
-            if (is_wp_error($response)) {
-                error_log(sprintf('[ghcard] Request error for %s: %s', $path, $response->get_error_message()));
-            } else {
-                error_log(sprintf('[ghcard] API status %s for %s', wp_remote_retrieve_response_code($response), $path));
-                $body = wp_remote_retrieve_body($response);
-                $data = json_decode($body, true);
-
-                if (is_array($data) && empty($data['message'])) {
-                    $repo_data = array(
-                        'full_name'   => $data['full_name'] ?? $path,
+                'headers' => ['Accept' => 'application/vnd.github+json'],
+            ]);
+            if (!is_wp_error($response) && wp_remote_retrieve_response_code($response) === 200) {
+                $data = json_decode(wp_remote_retrieve_body($response), true);
+                if (!empty($data['full_name']) && empty($data['message'])) {
+                    $repo_data = [
+                        'cached_at'   => time(),
+                        'full_name'   => $data['full_name'],
                         'description' => $data['description'] ?? '',
                         'language'    => $data['language'] ?? '',
                         'stars'       => intval($data['stargazers_count'] ?? 0),
@@ -2841,34 +2833,26 @@ function register_shortcodes() {
                         'issues'      => intval($data['open_issues_count'] ?? 0),
                         'url'         => $data['html_url'] ?? 'https://github.com/' . $path,
                         'updated_at'  => $data['pushed_at'] ?? '',
-                    );
+                    ];
 
                     set_transient($cache_key, $repo_data, $cache_ttl);
-                    update_option($cache_store_key, array(
-                        'data' => $repo_data,
-                        'timestamp' => time(),
-                    ), false);
-                    $data_state = 'fresh';
-                    error_log(sprintf('[ghcard] Cached data for %s', $path));
-                } else {
-                    error_log(sprintf('[ghcard] Unexpected payload for %s: %s', $path, substr($body, 0, 200)));
-                }
-            }
-
-            if (!$repo_data) {
-                $stored = get_option($cache_store_key, false);
-                if ($stored && isset($stored['data'])) {
-                    $repo_data = $stored['data'];
-                    $data_state = 'stale';
-                    error_log(sprintf('[ghcard] Using stale cache for %s', $path));
+                    update_option($cache_store_key, ['data' => $repo_data, 'timestamp' => time()], false);
                 }
             }
         }
 
         if (!$repo_data) {
-            return sprintf(
-                '<div class="ghcard shortcodestyle ghcard--error"><p>%s</p></div>',
-                sprintf(__('Unable to fetch GitHub data for %s at the moment.', 'sakurairo'), esc_html($path))
+            $stored = get_option($cache_store_key, false);
+            if (empty($stored['data'])) {
+                return sprintf(
+                    '<div class="ghcard shortcodestyle ghcard--error"><p>%s</p></div>',
+                    sprintf(__('Unable to fetch GitHub data for %s at the moment.', 'sakurairo'), esc_html($path))
+                );
+            }
+            $repo_data = $stored['data'];
+            $age = !empty($stored['timestamp']) ? human_time_diff($stored['timestamp']) : '';
+            $stale_notice = sprintf('<div class="ghcard-stale-tip">%s</div>',
+                $age ? sprintf(__('Showing cached data (%s old).', 'sakurairo'), esc_html($age)) : __('Showing cached data.', 'sakurairo')
             );
         }
 
@@ -2884,7 +2868,7 @@ function register_shortcodes() {
                     '<span class="ghcard-updated">%s</span>',
                     sprintf(
                         __('Updated %s ago', 'sakurairo'),
-                        human_time_diff($updated_timestamp, current_time('timestamp'))
+                        human_time_diff($updated_timestamp)
                     )
                 );
             }
@@ -2920,22 +2904,7 @@ function register_shortcodes() {
             ? '<div class="ghcard-meta">' . $updated_markup . '</div>'
             : '';
 
-        $card_classes = 'ghcard shortcodestyle';
-        if ($data_state === 'stale') {
-            $card_classes .= ' ghcard--stale';
-        }
-
-        $stale_notice = '';
-        if ($data_state === 'stale') {
-            $stored = get_option($cache_store_key, false);
-            $age = '';
-            if ($stored && isset($stored['timestamp'])) {
-                $age = human_time_diff($stored['timestamp'], current_time('timestamp'));
-            }
-            $stale_notice = sprintf('<div class="ghcard-stale-tip">%s</div>',
-                $age ? sprintf(__('Showing cached data (%s old).', 'sakurairo'), esc_html($age)) : __('Showing cached data.', 'sakurairo')
-            );
-        }
+        $card_classes = 'ghcard shortcodestyle' . ($stale_notice !== '' ? ' ghcard--stale' : '');
 
         return sprintf(
             '<div class="%s">
@@ -2968,35 +2937,32 @@ function register_shortcodes() {
         );
     }
     
-    add_shortcode('ghcard', function($attr, $content = '') {
-        //获取内容
-        $atts = shortcode_atts(array("path" => "mirai-mamori/Sakurairo"), $attr);
-
-        $path = trim($atts['path']);
-
-        return iro_render_ghcard($path);
+    add_shortcode('ghcard', function($attr) {
+        $atts = shortcode_atts(['path' => 'mirai-mamori/Sakurairo', 'cache' => 21600], $attr);
+        return iro_render_ghcard($atts['path'], $atts['cache']);
     });
 
     register_block_type('sakurairo/ghcard', [
         'render_callback' => 'iro_render_ghcard_block',
     ]);
     function iro_render_ghcard_block($attributes, $content) {
-
-        $path = $attributes['path'] ?? '';
-
-        return iro_render_ghcard($path);
+        return iro_render_ghcard($attributes['path'] ?? '', $attributes['cache'] ?? 21600);
     }
 
     // 展示卡片
-    function iro_render_showcard($atts,$content) {
+    function iro_render_showcard($atts, $content = '') {
+        $icon = trim($atts['icon'] ?? '') ?: 'fa-regular fa-bookmark';
+        $color = trim($atts['color'] ?? '') ?: '#ffffff';
+        $link = trim($atts['link'] ?? '') ?: trim(wp_strip_all_tags((string) $content));
+        $title = $atts['title'] ?? '';
 
         return sprintf(
             '<div class="showcard">
                 <div class="img" style="background:url(%s);background-size:cover;background-position:center;">
-                    <a href="%s" target="_blank" rel="noopener noreferrer">
-                        <button class="showcard-button" style="color:%s;">
-                            <i class="fa-solid fa-angle-right"></i>
-                        </button>
+                    <a href="%s" target="_blank" rel="noopener noreferrer" aria-label="%s">
+                        <span class="showcard-button" style="color:%s;">
+                            <i class="fa-solid fa-angle-right" aria-hidden="true"></i>
+                        </span>
                     </a>
                 </div>
                 <div class="icon-title">
@@ -3005,38 +2971,21 @@ function register_shortcodes() {
                 </div>
             </div>',
             esc_url($atts['img'] ?? ''),
-            esc_url($atts['link'] ?? $content ?? ''),
-            esc_attr($atts['color'] ?? ''),
-            esc_attr($atts['icon'] ?? ''),
-            esc_attr($atts['color'] ?? ''),
-            wp_kses_post($atts['title'] ?? '')
+            esc_url($link),
+            esc_attr(wp_strip_all_tags($title) ?: $link),
+            esc_attr($color),
+            esc_attr($icon),
+            esc_attr($color),
+            wp_kses_post($title)
         );
     }
 
-
-    add_shortcode('showcard', function($attr, $content = '') {
-        $atts = shortcode_atts(array("icon" => "", "title" => "", "img" => "", "color" => ""), $attr);
-        return iro_render_showcard($atts,$content);
-    });
-
+    add_shortcode('showcard', 'iro_render_showcard');
     register_block_type('sakurairo/showcard', [
         'render_callback' => 'iro_render_showcard_block',
     ]);
     function iro_render_showcard_block($attributes, $content) {
-
-        $img = $attributes['img'] ?? '';
-        $link = $attributes['link'] ?? '';
-        $color = $attributes['color'] ?? '';
-        $icon = $attributes['icon'] ?? '';
-        $title = $attributes['title'] ?? '';
-
-        return iro_render_showcard([
-            'img' => $img,
-            'link' => $link,
-            'color' => $color,
-            'icon' => $icon,
-            'title' => $title,
-        ],'');
+        return iro_render_showcard($attributes, $content);
     }
 
     // 对话
@@ -3051,7 +3000,7 @@ function register_shortcodes() {
         if (empty($avatar) && !empty($username)) {
             $user = get_user_by('login', $username);
             if ($user) {
-                $avatar = get_avatar_url($user->ID, 40);
+                $avatar = get_avatar_url($user->ID, ['size' => 40]);
             }
         }
 
@@ -3064,13 +3013,13 @@ function register_shortcodes() {
 
         return sprintf(
             '<div class="conversations-code" style="flex-direction: %s;">
-                <img src="%s">
+                %s
                 <div class="conversations-code-text">%s%s</div>
             </div>',
             $direction,
-            esc_url($avatar),
+            $avatar ? sprintf('<img src="%s" alt="">', esc_url($avatar)) : '',
             $speaker_alt,
-            $content
+            do_shortcode(wp_kses_post((string) $content))
         );
     }
 
@@ -3083,32 +3032,19 @@ function register_shortcodes() {
         'render_callback' => 'iro_render_conversations_block',
     ]);
     function iro_render_conversations_block($attributes, $content) {
-
-        $avatar = $attributes['avatar'] ?? '';
-        $direction = $attributes['direction'] ?? '';
-        $content = $attributes['content'] ?? '';
-
-        return iro_render_conversations([
-            'avatar' => $avatar,
-            'direction' => $direction,
-        ],$content);
+        return iro_render_conversations($attributes, $attributes['content'] ?? $content);
     }
 
-    // 折叠
+    // 保持按钮和内容相邻，避免段落自动闭合后折叠脚本找不到内容。
     function iro_render_collapse($atts, $content = null) {
-        $atts = shortcode_atts(array("title" => ""), $atts);
-        ob_start();
-        ?>
-        <a href="javascript:void(0)" class="collapseButton">
-            <div class="collapse shortcodestyle">
-                <i class="fa-solid fa-angle-down"></i>
-                <span class="xTitle"><?= $atts['title'] ?></span>
-                <span class="ecbutton"><?php _e('Expand / Collapse', 'sakurairo'); ?></span>
-            </div>
-        </a>
-        <div class="xContent" style="display: none;"><?= do_shortcode($content) ?></div>
-        <?php
-        return ob_get_clean();
+        return sprintf(
+            '<div class="iro-collapse"><button type="button" class="collapseButton"><span class="collapse shortcodestyle">'
+            . '<i class="fa-solid fa-angle-down" aria-hidden="true"></i><span class="xTitle">%s</span>'
+            . '<span class="ecbutton">%s</span></span></button><div class="xContent" style="display: none;">%s</div></div>',
+            esc_html($atts['title'] ?? ''),
+            esc_html__('Expand / Collapse', 'sakurairo'),
+            do_shortcode((string) $content)
+        );
     }
 
     add_shortcode('collapse', function($atts, $content = null) {
@@ -3126,37 +3062,27 @@ function register_shortcodes() {
 
     // bilibili
     function iro_render_bilibili($content) {
-        preg_match_all('/av([0-9]+)/', $content, $av_matches);
-        preg_match_all('/BV([a-zA-Z0-9]+)/', $content, $bv_matches);
+        preg_match_all('/(?<![a-z0-9])(?:av([0-9]+)|bv([a-z0-9]+))(?![a-z0-9])/i', (string) $content, $videos, PREG_SET_ORDER);
         $iframes = '';
-
-        // av号
-        if (!empty($av_matches[1])) {
-            foreach ($av_matches[1] as $av) {
-                $av = intval($av);
-             
-                $iframe_url = 'https://player.bilibili.com/player.html?avid=' . $av . '&page=1&autoplay=0&danmaku=0';
-                $iframe = '<div style="position: relative; padding: 30% 45%;"><iframe src="' . $iframe_url . '" frameborder="no" scrolling="no" sandbox="allow-top-navigation allow-same-origin allow-forms allow-scripts" allowfullscreen="allowfullscreen" style="position: absolute; width: 100%; height: 100%; left: 0; top: 0;"> </iframe></div><br>';
-                $iframes .= $iframe;
-            }
-        }
-        // bv号
-        if (!empty($bv_matches[1])) {
-            foreach ($bv_matches[1] as $bv) {
-                 
-                $iframe_url = 'https://player.bilibili.com/player.html?bvid=' . $bv . '&page=1&autoplay=0&danmaku=0';
-                $iframe = '<div style="position: relative; padding: 30% 45%;"><iframe src="' . $iframe_url . '" frameborder="no" scrolling="no" sandbox="allow-top-navigation allow-same-origin allow-forms allow-scripts" allowfullscreen="allowfullscreen" style="position: absolute; width: 100%; height: 100%; left: 0; top: 0;"> </iframe></div><br>';
-                $iframes .= $iframe;
-            }
+        foreach ($videos as $video) {
+            $query = isset($video[2]) ? 'bvid=BV' . $video[2] : 'avid=' . $video[1];
+            $url = 'https://player.bilibili.com/player.html?' . $query . '&page=1&autoplay=0&danmaku=0';
+            $iframes .= sprintf(
+                '<div style="position:relative;padding:30%% 45%%;"><iframe src="%s" title="Bilibili %s" '
+                . 'sandbox="allow-top-navigation allow-same-origin allow-forms allow-scripts" allowfullscreen '
+                . 'style="position:absolute;width:100%%;height:100%%;left:0;top:0;border:0;"></iframe></div><br>',
+                esc_url($url),
+                esc_attr($video[0])
+            );
         }
         return $iframes;
     }
 
     add_shortcode('vbilibili', function ($atts, $content = null) {
         return iro_render_bilibili($content);
-     });
+    });
 
-     register_block_type('sakurairo/vbilibili', [
+    register_block_type('sakurairo/vbilibili', [
         'render_callback' => 'iro_render_bilibili_block',
     ]);
     function iro_render_bilibili_block($attributes, $content) {
@@ -3311,7 +3237,7 @@ function register_shortcodes() {
             return in_array(strtolower((string) $value), array('1', 'true', 'yes', 'on'), true);
         };
 
-        $id = $atts['id'] !== '' ? sanitize_html_class($atts['id']) : wp_unique_id('iro-checkbox-');
+        $id = sanitize_html_class($atts['id']) ?: wp_unique_id('iro-checkbox-');
         $classes = array('checkbox-code', 'shortcodestyle');
         if ($is_true($atts['inline'])) {
             $classes[] = 'inline';
@@ -3343,8 +3269,9 @@ function register_shortcodes() {
         }
 
         return sprintf(
-            '<div class="%1$s"><input%2$s><span>%3$s</span></div>',
-            esc_attr(implode(' ', array_filter($classes))),
+            '<label class="%1$s" for="%2$s"><input%3$s><span>%4$s</span></label>',
+            esc_attr(implode(' ', $classes)),
+            esc_attr($id),
             $attribute_html,
             wp_kses_post($label_content)
         );
@@ -3386,7 +3313,7 @@ function register_shortcodes() {
         return sprintf(
             '<span class="%1$s">%2$s</span>',
             esc_attr(implode(' ', $classes)),
-            wp_kses_post(do_shortcode((string) $content))
+            do_shortcode(wp_kses_post((string) $content))
         );
     }
 
@@ -3408,8 +3335,9 @@ function register_shortcodes() {
         $atts = shortcode_atts(array("color" => "default", "progress" => "100", "label" => ""), $attr);
 
         $progress = is_numeric($atts['progress']) ? floatval($atts['progress']) : 100;
-        $progress = max(0, min(100, $progress));
-        $progress_display = number_format_i18n($progress);
+        $width = round(max(0, min(100, $progress)), 2);
+        $decimals = strlen(explode('.', (string) $width)[1] ?? '');
+        $progress_display = number_format_i18n($width, $decimals);
 
         $color_key = strtolower(trim($atts['color']));
         $color_map = array(
@@ -3433,10 +3361,9 @@ function register_shortcodes() {
         );
         $color_class = $color_map[$color_key] ?? 'bg-default';
 
-        $label = trim($atts['label']) !== '' ? $atts['label'] : trim(do_shortcode((string) $content));
-        $label_markup = $label !== '' ? sprintf("<div class='progress-label'><span>%s</span></div>", esc_html($label)) : '';
-
-        $width = round($progress, 2);
+        $label = trim($atts['label']) !== '' ? $atts['label'] : (string) $content;
+        $label = do_shortcode(wp_kses_post(trim($label)));
+        $label_markup = $label !== '' ? sprintf("<div class='progress-label'><span>%s</span></div>", $label) : '';
 
         return sprintf(
             "<div class='progress-wrapper'>
@@ -3493,38 +3420,22 @@ function register_shortcodes() {
 
         $icon_class = trim($atts['icon']);
 
-        $lines = preg_split('/\r\n|\r|\n/', $raw_content);
-        $entries = array();
-        foreach ($lines as $line_raw) {
-            $line = trim($line_raw);
+        // wpautop 会把换行转换成 br 或 p，短代码和区块使用同一行格式。
+        $lines = preg_split('~\r\n?|\n|<br\s*/?>|</?p(?:\s[^>]*)?>~i', $raw_content);
+        $entries = [];
+        foreach ($lines as $line) {
+            $line = trim(str_replace(['&nbsp;', "\xc2\xa0"], ' ', $line));
             if ($line === '') {
                 continue;
             }
 
-            $line_plain = trim(wp_strip_all_tags(preg_replace('/<br\s*\/?>(\s|&nbsp;)?/i', '', $line)));
-            if ($line_plain === '') {
-                continue;
+            $parts = array_map('trim', explode('|', $line));
+            $time = count($parts) > 1 ? wp_strip_all_tags(array_shift($parts)) : '';
+            $title = wp_strip_all_tags(array_shift($parts));
+            $body = trim(implode("\n", $parts));
+            if ($time !== '' || $title !== '' || $body !== '') {
+                $entries[] = compact('time', 'title', 'body');
             }
-
-            $decoded_line = html_entity_decode($line, ENT_QUOTES, get_bloginfo('charset'));
-            $parts = array_map('trim', explode('|', $decoded_line));
-            if (count($parts) === 0) {
-                continue;
-            }
-
-            $time = array_shift($parts);
-            $title = count($parts) ? array_shift($parts) : '';
-            $body_text = count($parts) ? implode("\n", $parts) : '';
-
-            if ($time === '' && $title === '' && trim($body_text) === '') {
-                continue;
-            }
-
-            $entries[] = array(
-                'time' => $time,
-                'title' => $title,
-                'body' => $body_text,
-            );
         }
 
         if (empty($entries)) {
@@ -3549,8 +3460,7 @@ function register_shortcodes() {
             $title_html = $entry['title'] !== '' ? esc_html($entry['title']) : '';
             $body_html = '';
             if (trim($entry['body']) !== '') {
-                $body_processed = wpautop(do_shortcode($entry['body']));
-                $body_html = wp_kses_post($body_processed);
+                $body_html = wpautop(do_shortcode(wp_kses_post($entry['body'])));
             }
 
             $node = '<div class="timeline-node" role="listitem">';
@@ -3605,7 +3515,7 @@ function register_shortcodes() {
             '<span class="hidden-text %1$s"%2$s>%3$s</span>',
             esc_attr($class),
             $tip_attr,
-            wp_kses_post(do_shortcode((string) $content))
+            do_shortcode(wp_kses_post((string) $content))
         );
     }
 
@@ -3673,7 +3583,9 @@ function register_shortcodes() {
         'render_callback' => 'iro_render_noshortcode_block',
     ]);
     function iro_render_noshortcode_block($attributes, $content) {
-        return iro_render_noshortcode(array(), $attributes['content'] ?? $content);
+        // 区块先于 the_content 中的 do_shortcode 渲染，保留原样显示的方括号。
+        $text = esc_html($attributes['content'] ?? $content);
+        return nl2br(strtr($text, ['[' => '&#x5B;', ']' => '&#x5D;']));
     }
 
     
@@ -4593,14 +4505,15 @@ function sakurairo_record_admin_login() {
 add_action('wp_loaded', 'sakurairo_record_admin_login');
 
 // 添加钩子，在发布/更新文章或者评论时刷新缓存
-function sakurairo_refresh_stats_on_action() {
-    if (current_user_can('edit_post')) {
+function sakurairo_refresh_stats_on_action($id, $object) {
+    $post_id = $object instanceof WP_Comment ? $object->comment_post_ID : $id;
+    if ($post_id && current_user_can('edit_post', $post_id)) {
         delete_transient('sakurairo_site_stats');
     }
 }
-add_action('wp_insert_post', 'sakurairo_refresh_stats_on_action');
-add_action('edit_post', 'sakurairo_refresh_stats_on_action');
-add_action('wp_insert_comment', 'sakurairo_refresh_stats_on_action');
+add_action('wp_insert_post', 'sakurairo_refresh_stats_on_action', 10, 2);
+add_action('edit_post', 'sakurairo_refresh_stats_on_action', 10, 2);
+add_action('wp_insert_comment', 'sakurairo_refresh_stats_on_action', 10, 2);
 
 // 格式化时间差函数 - 将分钟转换为友好的文本格式
 function format_time_diff($minutes) {
