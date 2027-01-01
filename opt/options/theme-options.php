@@ -2852,6 +2852,25 @@ $prefix = 'iro_options';
         'default' => '40'
       ),
 
+      array(
+        'type' => 'subheading',
+        'content' => __('Archive Template Settings','sakurairo_csf'),
+      ),
+
+      array(
+        'id' => 'archive_show_time',
+        'type' => 'switcher',
+        'title' => __('Show Date Archive','sakurairo_csf'),
+        'default' => true
+      ),
+
+      array(
+        'id' => 'archive_show_category',
+        'type' => 'switcher',
+        'title' => __('Show Category Archive','sakurairo_csf'),
+        'default' => true
+      ),
+
     array(
       'type' => 'subheading',
       'content' => __('Bangumi Template Settings','sakurairo_csf'),

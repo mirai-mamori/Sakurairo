@@ -3199,6 +3199,18 @@ msgstr ""
 "調整するスライド、推奨値の範囲は 36 から 48 です。このオプションは、既に設定"
 "されている注目の画像を含むテンプレートページでのみ使用できます。"
 
+#: options/theme-options.php:2857
+msgid "Archive Template Settings"
+msgstr "アーカイブテンプレート設定"
+
+#: options/theme-options.php:2863
+msgid "Show Date Archive"
+msgstr "年別アーカイブを表示"
+
+#: options/theme-options.php:2870
+msgid "Show Category Archive"
+msgstr "カテゴリー別アーカイブを表示"
+
 #: options/theme-options.php:2827
 msgid "Bangumi Template Settings"
 msgstr "バングミテンプレート設定"

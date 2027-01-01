@@ -472,25 +472,11 @@ function customize_query_functions($query) {
             // 保持其他页面的原有逻辑
             $query->set('post_type', array('post', 'shuoshuo'));
         }
-
-        // 在搜索页面中排除分类页和特定类别
-        if ($query->is_search) {
-            $post_types = array('post', 'link','shuoshuo','page');
-            $query->set('post_type', $post_types);
-            $tax_query = array(
-                array(
-                    'taxonomy' => 'category',
-                    'field'    => 'name',
-                    'terms'    => get_search_query(),
-                    'operator' => 'NOT IN'
-                )
-            );
-            $query->set('tax_query', $tax_query);
-        }
     }
 }
 
 add_action('pre_get_posts', 'customize_query_functions');
+require_once __DIR__ . '/inc/search.php';
 
 /**
  * Set the content width in pixels, based on the theme's design and stylesheet.
@@ -551,6 +537,8 @@ function sakura_scripts()
             array(),
             IRO_VERSION
         );
+        wp_enqueue_style('iro-search-results', $core_lib_basepath . '/css/search-results.css', ['iro-css'], IRO_VERSION);
+        wp_enqueue_style('iro-reading', $core_lib_basepath . '/css/reading.css', ['entry-content'], IRO_VERSION);
         if (iro_opt('wave_effects', 'false')){
             wp_enqueue_style('wave', $core_lib_basepath . '/css/wave.css', array(), IRO_VERSION);
         }
@@ -617,6 +605,13 @@ function sakura_scripts()
     }
 }
 add_action('wp_enqueue_scripts', 'sakura_scripts');
+
+// Native blocks share their reading styles between the editor canvas and posts.
+add_action('enqueue_block_assets', function () {
+    if (is_admin()) {
+        wp_enqueue_style('iro-reading-editor', get_template_directory_uri() . '/css/reading.css', [], IRO_VERSION);
+    }
+});
 
 add_action("after_setup_theme",function(){
     if(iro_opt("poi_pjax",true)==true){
@@ -4005,11 +4000,6 @@ function get_archive_info($get_page = false) {
     return $years;
 }
 
-//更新文章后更新缓存
-add_action('save_post', function(){
-    get_archive_info();
-});
-
 /*
  * 友情链接提交功能
  */
@@ -4667,23 +4657,6 @@ function get_site_stats() {
     
     return $stats;
 }
-
-/**
- * 修复 WordPress 搜索结果为空，返回为 200 的问题。
- * @author ivampiresp <im@ivampiresp.com>
- */
-function search_404_fix_template_redirect()
-{
-    if (is_search()) {
-        global $wp_query;
-
-        if ($wp_query->found_posts == 0) {
-            status_header(404);
-        }
-    }
-}
-
-add_action('template_redirect', 'search_404_fix_template_redirect');
 
 // 给上传图片增加时间戳
 add_filter('wp_handle_upload_prefilter', function ($file) {

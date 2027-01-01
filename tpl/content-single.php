@@ -26,7 +26,7 @@ if (iro_opt('article_auto_toc', 'true') && check_title_tags($post->post_content)
 		<h4><i class="fa-solid fa-atom"></i><?php esc_html_e("AI Excerpt", "sakurairo"); ?></h4><?php echo esc_html($ai_excerpt); ?>
 	</div>
 	<?php } ?>
-	<div class="entry-content">
+	<div class="entry-content<?php if (has_blocks()) echo ' iro-reading'; ?>">
 		<?php the_content('', true); ?>
 		<?php
 			wp_link_pages(array(

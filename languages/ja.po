@@ -38,7 +38,7 @@ msgstr ""
 "お探しのページは、削除されたか、名前が変更されたか、一時的に利用できなくなっ"
 "ている可能性があります。"
 
-#: 404.php:202 header.php:194 layouts/sakura_header.php:74 search.php:176
+#: 404.php:202 header.php:194 layouts/sakura_header.php:74 search.php:30
 msgid "Search..."
 msgstr "検索…"
 
@@ -358,7 +358,7 @@ msgstr "コントロールパネル"
 msgid "Want to find something?"
 msgstr "何かを見つけたいですか?"
 
-#: footer.php:84 header.php:260
+#: footer.php:84 header.php:260 search.php:25 search.php:34
 msgid "Search"
 msgstr "検索"
 
@@ -386,7 +386,7 @@ msgstr "フォント B に切り替え"
 msgid "Nav Menus"
 msgstr "メニュー"
 
-#: functions.php:283
+#: functions.php:283 inc/search.php:13
 msgctxt "post type general name"
 msgid "Shuoshuo"
 msgstr "ツイート"
@@ -566,7 +566,7 @@ msgstr "ページの読み込みに失敗しました。HTTP {0}"
 msgid "Glad you come, but we've got nothing left."
 msgstr "あなたが来てうれしいですが、私たちは何も残っていません。"
 
-#: functions.php:584 search.php:85
+#: functions.php:584 inc/search.php:11
 msgid "Post"
 msgstr "投稿"
 
@@ -578,7 +578,7 @@ msgstr "タグ"
 msgid "Category"
 msgstr "カテゴリー"
 
-#: functions.php:587 search.php:96
+#: functions.php:587 inc/search.php:17
 msgid "Page"
 msgstr "ページ"
 
@@ -1822,6 +1822,45 @@ msgstr "前の投稿"
 msgid "Next Post"
 msgstr "次の投稿"
 
+#: search.php:21
+msgid "Search results"
+msgstr "検索結果"
+
+#: search.php:41
+msgid "Filter results"
+msgstr "検索結果を絞り込む"
+
+#: search.php:43
+msgid "All"
+msgstr "すべて"
+
+#. translators: %s: Number of matching search results.
+#: search.php:63
+#, php-format
+msgid "%s result"
+msgid_plural "%s results"
+msgstr[0] "検索結果 %s 件"
+
+#: search.php:76
+msgid "Search results navigation"
+msgstr "検索結果のページ送り"
+
+#: search.php:92
+msgid "No results found"
+msgstr "検索結果がありません"
+
+#: search.php:93
+msgid "Try another keyword or a shorter phrase."
+msgstr "別のキーワードや、より短い語句で検索してみてください。"
+
+#: search.php:95
+msgid "Search all types"
+msgstr "すべての種類を検索"
+
+#: tpl/content-search.php:12
+msgid "Untitled"
+msgstr "無題"
+
 #: search.php:45
 #, php-format
 msgid "Search result: %s"
@@ -1882,9 +1921,9 @@ msgstr[0] "ヒット"
 msgid "Estimate Reading Time"
 msgstr "読み時間の推定"
 
-#: tpl/content-thumbcard.php:167
+#: tpl/content-thumbcard.php:167 tpl/content-search.php:26
 msgid "Sticky"
-msgstr "粘着"
+msgstr "固定表示"
 
 #: tpl/content-thumbcard.php:184
 msgid "Excerpt"
@@ -1989,11 +2028,62 @@ msgstr "以前のツイート"
 msgid "No more Shuoshuo"
 msgstr "これ以上ツイートはありません"
 
-#: archive-shuoshuo.php:111
+#: archive-shuoshuo.php:111 user/page-archive.php:441
 msgid "Loading..."
 msgstr "読み込み中…"
 
-#: user/modules/archive-cache.php:38
+#. translators: %s: number of published posts in a year or category.
+#: user/page-archive.php:31
+#, php-format
+msgid "%s post"
+msgid_plural "%s posts"
+msgstr[0] "投稿 %s 件"
+
+#: user/page-archive.php:372
+msgid "By year"
+msgstr "年別"
+
+#: user/page-archive.php:395
+msgid "By category"
+msgstr "カテゴリー別"
+
+#: user/page-archive.php:438
+msgid "Close"
+msgstr "閉じる"
+
+#: user/page-archive.php:441 user/page-archive.php:467
+msgid "No posts to display."
+msgstr "表示する投稿はありません。"
+
+#: user/page-archive.php:442
+msgid "Unable to load the archive."
+msgstr "アーカイブを読み込めません。"
+
+#: user/page-archive.php:447
+msgctxt "archive statistic"
+msgid "Posts"
+msgstr "投稿数"
+
+#: user/page-archive.php:448
+msgctxt "archive statistic"
+msgid "Views"
+msgstr "閲覧数"
+
+#: user/page-archive.php:449
+msgctxt "archive statistic"
+msgid "Words"
+msgstr "文字数"
+
+#: user/page-archive.php:450
+msgctxt "archive statistic"
+msgid "Comments"
+msgstr "コメント数"
+
+#: user/page-archive.php:460
+msgid "View all posts"
+msgstr "すべての投稿を見る"
+
+#: user/modules/archive-cache.php:55
 msgid "Refresh Archive"
 msgstr "アーカイブを更新"
 

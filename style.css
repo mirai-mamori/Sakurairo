@@ -18,9 +18,15 @@ Tags: AI-assisted reading, Colorful, User-friendly, Well-rounded, Feature-rich
 
 /* Base HTML Element Styles */
 
-* {
-  transition: all 0.4s cubic-bezier(0.07, 0.53, 0.65, 0.95);;
-  -webkit-transition: all 0.4s cubic-bezier(0.07, 0.53, 0.65, 0.95);;
+:root {
+  --iro-ease-out: cubic-bezier(.22, .65, .27, 1);
+  --iro-ease-in: cubic-bezier(.55, 0, .8, .4);
+}
+
+/* Keep layout changes immediate. Only interactive surfaces interpolate. */
+:where(body, a, button, input, select, textarea, img, .stat-capsule, .post-list-thumb, .shuoshuo-item, .bento-item, .open_submenu) {
+  transition: color .18s ease, background-color .2s ease, border-color .2s ease,
+              box-shadow .24s ease, opacity .2s ease, transform .26s var(--iro-ease-out);
 }
 
 i,i:hover{
@@ -197,7 +203,7 @@ a:hover {
 }
 
 .post-list-show {
-  animation: homepage-load-animation .5s;
+  animation: homepage-load-animation .42s var(--iro-ease-out);
   opacity: 1 !important;
   will-change: auto !important;
   content-visibility: auto !important;
@@ -659,6 +665,7 @@ blockquote:after {
 }
 
 .nav-search-wrapper nav {
+  transition: transform .3s var(--iro-ease-out), opacity .2s ease, margin-inline .3s var(--iro-ease-out);
   flex: 0 1 auto;
   min-width: 0;
   height: 100%;
@@ -719,15 +726,16 @@ nav .menu > li {
 
 nav .menu > li .sub-menu {
   position: absolute;
-  right: 0;
+  right: 50%;
   top: 155%;
   min-width: 90px;
   background-color: rgba(255, 255, 255, 0.9);
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   opacity: 0;
   visibility: hidden;
-  transform: translateY(-10px);
-  transition: all 0.4s ease-in-out;
+  transform-origin: 50% 0;
+  transform: translate(50%, -14px) scale(.94);
+  transition: transform .18s var(--iro-ease-in), opacity .16s ease, visibility 0s .18s;
   border-radius: 10px;
   display: flex;
   flex-direction: column;
@@ -736,19 +744,32 @@ nav .menu > li .sub-menu {
   pointer-events: none;
 }
 
-.sub-menu.active {
-  pointer-events: auto !important;
+/* Keep the hover target continuous between the opener and the flyout. */
+nav .menu > li .sub-menu::before,
+.header-user-avatar::after {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  width: 100%;
+  height: 24px;
 }
 
-nav .menu > li .sub-menu:hover {
-  background-color: rgba(255, 255, 255, 0.95);
-  transition: all 0.4s ease-in-out;
+.header-user-avatar::after {
+  top: 100%;
+  bottom: auto;
+  pointer-events: none;
 }
 
-nav .menu > li:hover > .sub-menu {
+.header-user-avatar:hover::after {
+  pointer-events: auto;
+}
+
+nav .menu > li:is(:hover, :focus-within) > .sub-menu {
   opacity: 1;
   visibility: visible;
-  transform: translateY(0);
+  pointer-events: auto;
+  transform: translate(50%, 0) scale(1);
+  transition: transform .24s var(--iro-ease-out), opacity .18s ease, visibility 0s;
 }
 
 nav .menu > li .sub-menu li {
@@ -857,27 +878,19 @@ nav .menu > li .sub-menu a {
   box-shadow: 0 1px 40px -8px rgba(0, 0, 0, .2);
   border-radius: 15px;
   text-align: center;
-  transition: all 0.4s ease-in-out;
-  -webkit-transition: all 0.4s ease-in-out;
+  transition: transform .18s var(--iro-ease-in), opacity .16s ease, visibility 0s .18s;
   opacity: 0;
-  transform: translateY(-10px);
+  transform-origin: 50% 0;
+  transform: translateY(-14px) scale(.94);
   border: 1px solid #f7f7f7;
 }
 
-.header-user-menu::before {
-  content: "";
-  position: fixed;
-  top: 46px;
-  right: 25px;
-  margin-left: -10px;
-}
-
-.header-user-menu:hover,
-.header-user-avatar:hover .header-user-menu {
+.header-user-avatar:is(:hover, :focus-within) .header-user-menu {
   background: rgba(255, 255, 255, 0.95);
   opacity: 1;
-  transform: translateY(0);
+  transform: translateY(0) scale(1);
   visibility: visible;
+  transition: transform .24s var(--iro-ease-out), opacity .18s ease, visibility 0s;
 }
 
 .header-user-name,
@@ -1198,7 +1211,10 @@ nav .menu > li .sub-menu a {
 
 .site-footer {
   position: fixed;
-  bottom: -100%;
+  bottom: 0;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(calc(100% + 16px));
   width: 90%;
   max-width: 820px;
   border-radius: 10px;
@@ -1211,7 +1227,7 @@ nav .menu > li .sub-menu a {
   backdrop-filter: saturate(180%) blur(10px);
   will-change: backdrop-filter; 
   box-shadow: 0 -5px 15px rgba(0, 0, 0, 0.05);
-  transition: all 1s ease-in-out; 
+  transition: opacity .2s ease, transform .26s var(--iro-ease-in), visibility 0s .26s;
 }
 
 body.dark .site-footer {
@@ -1224,8 +1240,10 @@ body.dark .site-footer a {
 }
 
 .site-footer.show {
-  bottom: 0;
-  transition: opacity 0.6s ease-in-out, transform 0.6s ease-in-out, background 0.6s ease-in-out, box-shadow 0.6s ease-in-out, bottom 0.9s cubic-bezier(0.22, 0.84, 0.46, 1.04);
+  visibility: visible;
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity .24s ease, transform .36s var(--iro-ease-out), visibility 0s;
 }
 
 .site-info {
@@ -2465,7 +2483,8 @@ h1.main-title {
   position: absolute;
   top: 100%;
   left: 50%;
-  transform: translateX(-50%) translateY(10px);
+  transform-origin: top center;
+  transform: translateX(-50%) translateY(-8px) scale(.96);
   min-width: max-content;
   height: max-content;
   background-color: rgba(0, 0, 0, 0.3);
@@ -2480,7 +2499,7 @@ h1.main-title {
   visibility: hidden;
   max-height: 0;
   overflow: hidden;
-  transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out, max-height 0.3s ease-in-out, visibility 0.3s ease-in-out;
+  transition: opacity .18s ease, transform .22s var(--iro-ease-out), max-height .22s var(--iro-ease-out), visibility .22s ease;
 }
 
 .top-social .inner span,
@@ -2500,20 +2519,12 @@ h1.main-title {
   padding: 10px;
 }
 
-.top-social li:hover .inner,
-.slider li:hover .inner {
+.top-social li:is(:hover, :focus-within) .inner,
+.slider li:is(:hover, :focus-within) .inner {
   opacity: 1;
   visibility: visible;
   max-height: 121px;
-  transform: translateX(-50%) translateY(0);
-}
-
-.top-social li:not(:hover) .inner,
-.slider li:not(:hover) .inner {
-  opacity: 0;
-  visibility: hidden;
-  max-height: 0;
-  transform: translateX(-50%) translateY(10px);
+  transform: translateX(-50%) translateY(0) scale(1);
 }
 
 .fade-in-left {
@@ -2552,14 +2563,7 @@ h1.main-title {
   border-radius: 20px;
   border: 1px solid rgba(80, 80, 80, 0.12);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
-  opacity: 0;
-  transform: translateY(-32px);
-  transition: opacity .2s ease, transform .2s ease;
-}
-
-.dialog-search-form .search-form.is-active{
-  opacity: 1;
-  transform: translateY(0);
+  transition: none;
 }
 
 .dialog-search-form .search-header {
@@ -2745,11 +2749,11 @@ h1.main-title {
   opacity: 0;
   pointer-events: none;
   transform: translateX(18px);
-  transition: opacity .28s ease, transform .38s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: opacity, transform;
+  transition: opacity .18s ease, transform .26s var(--iro-ease-out), visibility 0s .26s;
 }
 
 .ins-type-container .ins-section.active {
+  transition-delay: 0s;
   position: relative;
   visibility: visible;
   opacity: 1;
@@ -3533,18 +3537,19 @@ iframe {
   background: #fff;
   border: 1px solid #ccc;
   border-radius: 10px;
-  transform: scale(0);
-  transition: transform 0.3s ease-in-out;
+  visibility: hidden;
+  transition: none;
   z-index: 99;
   box-shadow: 0 4px 8px rgba(0,0,0,0.2);
   overflow: hidden;
 }
 
 .emotion-box.open {
-  transform: scale(1);
+  visibility: visible;
 }
 
 .emotion-header {
+  touch-action: none;
   width: 100%;
   background: #f0f0f0;
   padding: 5px;
@@ -3704,6 +3709,10 @@ iframe {
 
 .popup .popuptext {
   visibility: hidden;
+  opacity: 0;
+  transform-origin: bottom center;
+  transform: translateY(6px) scale(.96);
+  transition: opacity .15s ease, transform .2s var(--iro-ease-out), visibility .2s ease;
   width: 160px;
   background-color: #555;
   color: #fff;
@@ -3947,17 +3956,15 @@ td.hljs-ln-numbers {
   justify-content: space-between;
   flex-direction: column;
   z-index: 99;
-  transform: translateY(100%);
-  transition: transform 0.35s ease-in-out;
+  visibility: hidden;
+  transition: none;
   right: 50px;
   max-height: 85%;
   overflow-y: auto;
 }
 
 .skin-menu.show {
-  transform: translateY(0);
-  transition: transform 0.35s cubic-bezier(0.22, 0.84, 0.46, 1.04);
-  right: 50px;
+  visibility: visible;
 }
 
 .skin-menu .row-container {
@@ -5417,8 +5424,8 @@ a.toc-link {
 
 .popup input:focus+.popuptext {
   visibility: visible;
-  -webkit-animation: blur .4s;
-  animation: blur .4s;
+  opacity: 1;
+  transform: translateY(0) scale(1);
 }
 
 .highlight-wrap .copy-code:hover {
@@ -5881,7 +5888,7 @@ a.toc-link {
   border-radius: 8px;
   box-shadow: 0 2px 10px rgba(0,0,0,0.1);
   z-index: 99;
-  max-width: 300px;
+  max-width: min(300px, calc(100vw - 20px));
   display: none;
 }
 
@@ -6503,24 +6510,16 @@ a.toc-link {
     background: rgba(0, 0, 0, 0.7);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
-    display: flex;
+    padding: 0;
     align-items: center;
     justify-content: center;
     z-index: 9999;
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.3s ease, visibility 0.3s ease;
+    transition: none;
     overflow: hidden;
 }
 
-.medal-detail-modal.active {
-    opacity: 1;
-    visibility: visible;
-}
-
-.medal-detail-modal.closing {
-    opacity: 0;
-    visibility: hidden;
+.medal-detail-modal[open] {
+    display: flex;
 }
 
 .medal-modal-content {
@@ -6532,16 +6531,10 @@ a.toc-link {
     padding: 30px 20px;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
     text-align: center;
-    transform: scale(0.8);
-    opacity: 0;
-    transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), opacity 0.4s ease;
+    max-height: 90vh;
+    overflow-y: auto;
     z-index: 2;
-    overflow: hidden;
-}
-
-.medal-detail-modal.active .medal-modal-content {
-    transform: scale(1);
-    opacity: 1;
+    transition: none;
 }
 
 .modal-medal-icon {

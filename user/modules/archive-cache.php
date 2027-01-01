@@ -1,41 +1,59 @@
 <?php
 /**
- * Module: 归档缓存手动刷新
- *
- * - 仅管理员可见「刷新归档」按钮（游客不可见）
- * - 按钮通过 personal_archive_page_footer 输出在归档模板内容区内
- *   （不要挂在 wp_footer：本主题 Pjax 局部刷新时不会重新跑 wp_footer）
- * - 访问 ?flush_archive=1 时删除 time_archive transient 并回跳
+ * 归档页的年份、分类和详情弹窗共用一份文章列表。
  */
 
 if (!defined('ABSPATH')) {
     exit;
 }
 
+function sakurairo_get_archive_years() {
+    $years = get_transient('time_archive');
+    if ($years === false) {
+        $years = get_archive_info();
+        set_transient('time_archive', $years, DAY_IN_SECONDS);
+    }
+    return $years;
+}
+
+// 文章变动时只清缓存，等下次打开归档页再重建。
+add_action('clean_post_cache', function ($id, $post) {
+    if ($post->post_type === 'post') {
+        delete_transient('time_archive');
+    }
+}, 10, 2);
+
+function sakurairo_archive_category_changed($id, $term_ids, $taxonomy) {
+    if ($taxonomy === 'category') {
+        delete_transient('time_archive');
+    }
+}
+add_action('added_term_relationship', 'sakurairo_archive_category_changed', 10, 3);
+add_action('deleted_term_relationships', 'sakurairo_archive_category_changed', 10, 3);
+
 add_action('template_redirect', function () {
-    if (!isset($_GET['flush_archive'])) {
+    if (!isset($_GET['flush_archive']) || !current_user_can('manage_options')) {
         return;
     }
-    if (!current_user_can('manage_options')) {
-        return;
-    }
+    check_admin_referer('sakurairo_flush_archive');
     delete_transient('time_archive');
     delete_transient('sakurairo_site_stats');
-    wp_safe_redirect(remove_query_arg('flush_archive'));
+    wp_safe_redirect(remove_query_arg(['flush_archive', '_wpnonce']));
     exit;
 }, 5);
 
 add_action('personal_archive_page_footer', function () {
-    if (!current_user_can('manage_options')) {
+    if (!current_user_can('manage_options') ||
+        (!iro_opt('archive_show_time', true) && !iro_opt('archive_show_category', true))) {
         return;
     }
-    $url = esc_url(add_query_arg('flush_archive', '1'));
+    $url = wp_nonce_url(add_query_arg('flush_archive', '1'), 'sakurairo_flush_archive');
     ?>
-    <div style="text-align:center;padding:24px 0 8px;">
-        <a href="<?php echo $url; ?>"
-           style="display:inline-block;padding:6px 18px;border-radius:16px;font-size:12px;color:#999;background:rgba(0,0,0,0.03);text-decoration:none;transition:all 0.2s;"
-           onmouseover="this.style.color='#667eea';this.style.background='rgba(102,126,234,0.08)'"
-           onmouseout="this.style.color='#999';this.style.background='rgba(0,0,0,0.03)'">🔄 <?php esc_html_e('Refresh Archive', 'sakurairo'); ?></a>
+    <div class="archive-refresh">
+        <a data-no-pjax href="<?php echo esc_url($url); ?>">
+            <i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i>
+            <?php esc_html_e('Refresh Archive', 'sakurairo'); ?>
+        </a>
     </div>
     <?php
 });

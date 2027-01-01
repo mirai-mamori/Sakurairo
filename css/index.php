@@ -25,12 +25,15 @@ if (isset($_GET['sakura'])) {
     $style_files[] = './content-style/sakura.css';
 }
 
+$style_files[] = 'search-results.css';
+$style_files[] = 'reading.css';
+
 $minify = isset($_GET['minify']); // 是否压缩
 
 function compressCSS($css) {
     // 移除注释、换行和多余空格
     $css = preg_replace("/\/\*.*?\*\//s", "", $css); // 移除注释
-    $css = preg_replace("/\s*([{};:,])\s*/", "$1", $css); // 移除空格
+    $css = preg_replace("/\s*([{};,])\s*/", "$1", $css); // 移除空格
     $css = preg_replace("/;}/", "}", $css); // 修正分号
     return trim($css);
 }

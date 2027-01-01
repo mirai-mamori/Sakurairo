@@ -1,5 +1,5 @@
 const nav = document.querySelector('nav');
-if (!nav.classList.contains('sakura_nav')) {
+if (nav && !nav.classList.contains('sakura_nav') && document.querySelector('.nav-search-wrapper')) {
     init_iro_nav();
 }
 function init_iro_nav() {
@@ -20,7 +20,6 @@ function init_iro_nav() {
     }
 
     document.addEventListener('DOMContentLoaded', initNavWidth);
-    document.addEventListener('pjax:complete', initNavWidth);
 
 // 定义DOM元素
 const DOM = {
@@ -1010,470 +1009,145 @@ const BrowserDetect = {
 //以上仅新版导航栏，以下是通用部分
 document.addEventListener("DOMContentLoaded", () => {
 
-    //防止子菜单量子叠加
-    const menuItems = document.querySelectorAll('nav .menu > li');
-    let activeSubMenu = null;
+    const header = document.querySelector('.site-header');
+    const navButton = header?.querySelector('.mo-nav-button');
+    const tocButton = header?.querySelector('.mo-toc-button');
+    const menu = header?.querySelector('.mobile-nav');
+    const toc = header?.querySelector('.mo_toc_panel');
+    if (!navButton || !tocButton || !menu || !toc) return;
 
-    menuItems.forEach(item => {
-        const subMenu = item.querySelector('.sub-menu');
+    const panels = [[menu, navButton], [toc, tocButton]];
+    const labels = {
+        zh_CN: ['导航菜单', '目录和用户菜单'],
+        zh_TW: ['導覽選單', '目錄與使用者選單'],
+        ja: ['ナビゲーション', '目次とユーザーメニュー'],
+        fr: ['Navigation', 'Sommaire et compte'],
+    }[window._iro?.language] || ['Navigation', 'Contents and account'];
+    navButton.setAttribute('aria-label', labels[0]);
+    tocButton.setAttribute('aria-label', labels[1]);
+    const isOpen = button => button.getAttribute('aria-expanded') === 'true';
+    const anyOpen = () => panels.some(([, button]) => isOpen(button));
 
-        if (!subMenu) return;
-
-        //鼠标移入时激活子菜单
-        item.addEventListener('mouseenter', () => {
-            if (activeSubMenu && activeSubMenu !== subMenu) {
-                //有且仅有一个激活
-                activeSubMenu.classList.remove('active');
+    function setOpen(panel, button, open) {
+        if (isOpen(button) === open) return;
+        if (open) header.classList.add('bg');
+        button.classList.toggle('open', open);
+        const finish = () => {
+            if (!open && panel === menu) {
+                menu.querySelectorAll('.sub-menu.open, .open_submenu.open').forEach(el => el.classList.remove('open'));
             }
-
-            //更新并激活当前子菜单
-            subMenu.classList.add('active');
-            activeSubMenu = subMenu;
-        });
-    });
-    //放叠加结束
-
-    //子菜单对齐
-    const subMenus = document.querySelectorAll("nav .menu > li .sub-menu");
-
-    subMenus.forEach(subMenu => {
-        const MainMenu = subMenu.parentElement;
-
-        // 获取渲染后的宽度
-        const MainMenuWidth = MainMenu.getBoundingClientRect().width;
-        const subMenuWidth = subMenu.getBoundingClientRect().width;
-
-        // 偏移计算，确保子菜单居中
-        const offsetX = (subMenuWidth - MainMenuWidth) / 2;
-
-        // 设置初始样式
-        const BasicSubMenuStyle = `translateY(-10px) translateX(${offsetX}px)`;
-        subMenu.style.transform = BasicSubMenuStyle;
-
-        // 设置偏移量
-        MainMenu.addEventListener("mouseenter", () => {
-            subMenu.style.transform = `translateY(0) translateX(${offsetX}px)`;
-        });
-        MainMenu.addEventListener("mouseleave", () => {
-            subMenu.style.transform = BasicSubMenuStyle;
-        });
-    });
-    //子菜单对齐结束
-
-    //以下是窄屏/移动端通用部分
-    //移动端菜单开关
-    //通用部分
-    let moNavButton = document.querySelector(".mo-nav-button");
-    let moTocButton = document.querySelector(".mo-toc-button");
-    let moNavMenu   = document.querySelector(".mobile-nav");
-    let moTocMenu   = document.querySelector(".mo_toc_panel");
-    let moHeader    = document.querySelector(".site-header");
-    let navTransitionHandler = null;
-    let panelTransitionHandler = null;
-
-    let panelOrderAnime = null;
-
-    moUserMenu = document.querySelector(".mo-user-menu");
-    if (!moUserMenu) {
-        TocButtonStat ();
-
-        function TocButtonStat () {
-            document.addEventListener("tocEvent",function(event){ // page/index.js 目录生成事件
-                
-                let haveToc = document.querySelector("#main-container .toc-container .toc");
-                let haveContent = event.detail;
-
-                if (haveToc && haveContent) { // 下方用户栏和目录二选一，此处是没有用户栏还没有目录的情况
-                    moTocButton.style.transform = 'translateY(0)';
-                } else {
-                    moTocButton.style.transform = 'translateY(-100%)';
-                }
-
-            })
-        }
-
-        document.addEventListener('pjax:complete', function() {
-            TocButtonStat ();
-        });
-    }
-
-    //动画监听
-    function isAnyPanelOpen() {
-        return moNavMenu.classList.contains("open") || moTocMenu.classList.contains("open");
-    }
-
-    function isHeaderHover() {
-        const bgColor = getComputedStyle(moHeader).backgroundColor;
-        return bgColor !== "transparent" && bgColor !== "rgba(0, 0, 0, 0)"; //不透明即视为Hover
-    }
-
-    function openMenu(panel, button) {
-
-        if (isHeaderHover()) { //hover会产生背景动画，干扰相关功能，但是无需判断动画先后，直接呼出即可
-            panel.classList.add("open");
-            button.classList.add("open");
-            moHeader.classList.add("bg");
-            return;
-        }
-
-        if (navTransitionHandler) {
-            moHeader.removeEventListener("transitionend", navTransitionHandler);
-            navTransitionHandler = null;
-            panel.classList.add("open");
-            button.classList.add("open");
-            moHeader.classList.add("bg");
-            return;
-        }
-
-        // 先给导航栏添加背景
-        if (!moHeader.classList.contains("bg")) {
-            moHeader.classList.add("bg");
-            button.classList.add("open");
-            navTransitionHandler = function(e) {
-                if (e.propertyName === "background-color") {
-                    panel.classList.add("open");
-                    moHeader.removeEventListener("transitionend", navTransitionHandler);
-                    navTransitionHandler = null;
-                }
-            };
-            moHeader.addEventListener("transitionend", navTransitionHandler);
-        } else {
-            // 已有背景
-            panel.classList.add("open");
-            button.classList.add("open");
-        }
-    }
-
-    function closeMenu(panel, button,CloseDirect = false) {
-
-        if (CloseDirect){ //直接关闭，hover不需要考虑背景动画顺序
-            panel.classList.remove("open");
-            button.classList.remove("open");
-            moHeader.classList.remove("bg");
-            return;
-        } 
-
-        if (panelTransitionHandler) {
-            panel.removeEventListener("transitionend", panelTransitionHandler);
-            panelTransitionHandler = null;
-            if (!isAnyPanelOpen()) {
-                moHeader.classList.remove("bg");
-            }
-            return;
-        }
-
-        panel.classList.remove("open");
-        button.classList.remove("open");
-    
-        panelTransitionHandler = function(e) {
-            if (e.propertyName === "max-height") {
-                // 所有面板都关闭后才撤销导航栏背景
-                if (!isAnyPanelOpen()) {
-                    moHeader.classList.remove("bg");
-                }
-                panel.removeEventListener("transitionend", panelTransitionHandler);
-                panelTransitionHandler = null;
-            }
+            if (!anyOpen() && window.scrollY < 1) header.classList.remove('bg');
         };
-        panel.addEventListener("transitionend", panelTransitionHandler);
-    }
-
-    function closeThenOpen(oldPanel, newPanel) {
-        let oldButton, newButton;
-        // 根据面板判断对应按钮
-        if (oldPanel === moNavMenu) {
-            oldButton = moNavButton;
-        } else if (oldPanel === moTocMenu) {
-            oldButton = moTocButton;
-        }
-        
-        if (newPanel === moNavMenu) {
-            newButton = moNavButton;
-        } else if (newPanel === moTocMenu) {
-            newButton = moTocButton;
-        }
-
-        closeMenu(oldPanel,oldButton);
-        banAllButton(); //动画期间禁止交互
-        panelOrderAnime = function(e) {
-            if (e.propertyName === "max-height") {
-                oldPanel.removeEventListener("transitionend", panelOrderAnime);
-                openMenu(newPanel, newButton);
-                activeAllButton();
-            }
-        }
-        oldPanel.addEventListener("transitionend", panelOrderAnime);
-    }
-
-    function banAllButton () {
-        moNavButton.style.pointerEvents = "none";
-        moTocButton.style.pointerEvents = "none";
-    }
-    function activeAllButton() {
-        moNavButton.style.pointerEvents = "auto";
-        moTocButton.style.pointerEvents = "auto";
-    }
-
-    // 面板
-    moNavButton.addEventListener("click", function (event) {
-        event.stopPropagation();
-
-        if (moTocMenu.classList.contains("open")) {
-            closeThenOpen(moTocMenu,moNavMenu);
-            return;
-        }
-        if (moNavMenu.classList.contains("open")) {
-            closeMenu(moNavMenu, moNavButton,isHeaderHover());
+        if (window._sakurairo?.togglePanel) {
+            window._sakurairo.togglePanel(panel, button, open, 'open', finish);
         } else {
-            openMenu(moNavMenu, moNavButton);
-        }
-    });
-
-    moTocButton.addEventListener("click", function (event) {
-        event.stopPropagation();
-
-        if (moNavMenu.classList.contains("open")) {
-            closeThenOpen(moNavMenu,moTocMenu);
-            generateMoToc();
-            return;
-        }
-        if (moTocMenu.classList.contains("open")) {
-            closeMenu(moTocMenu, moTocButton,isHeaderHover());
-        } else {
-            openMenu(moTocMenu, moTocButton);
-            generateMoToc();
-        }
-    });
-
-    let moUserOption = document.querySelector(".mo_toc_panel .mo-user-options");
-    function generateMoToc() {
-        //复制菜单
-        let mainToc = document.querySelector("#main-container .toc-container .toc");
-        let headToc = document.querySelector(".site-header .mo_toc_panel .mo_toc");
-
-        if (mainToc && headToc) { //都存在
-            if (mainToc.hasChildNodes()) { //不为空
-                tocContent = mainToc.cloneNode(true); //复制
-                moUserOption.style.display = "none"; //隐藏用户栏并显示目录
-                headToc.style.display = ""; 
-
-                tocContent.querySelectorAll("li").forEach(li => { //遍历层级
-                    let subol = li.querySelector("ol")
-                    if (subol) {
-                        //含子目录
-                        li.classList.add("have-child");
-
-                        subol.classList.remove('is-collapsible');
-                        subol.classList.remove('is-collapsed');
-                    }
-                });
-
-                tocContent.className = "mo-toc-content"; 
-                tocContent.removeAttribute("style");
-                headToc.innerHTML = ""; //清空目标容器，防止重复
-                headToc.appendChild(tocContent);
-                let activeli = headToc.querySelector(".is-active-li") || headToc.querySelector("li"); //滚动至tocbot的高亮进度
-                if (activeli) {
-                    activeli.scrollIntoView({ block: "center" });
-                }
-            } else { //目录为空
-                if (headToc) {
-                    headToc.style.display = "none"; //隐藏目录
-                }
-                moUserOption.style.display = ""; //展示用户栏
-            }
-        } else { //没有目录
-            if (headToc) {
-                headToc.style.display = "none";
-            }
-            moUserOption.style.display = "";
+            button.setAttribute('aria-expanded', String(open));
+            panel.toggleAttribute('inert', !open);
+            panel.setAttribute('aria-hidden', String(!open));
+            panel.classList.toggle('open', open);
+            finish();
         }
     }
 
-    //二级菜单
-    document.querySelectorAll(".open_submenu").forEach(function (toggle) {
-        toggle.addEventListener("click", function (event) {
+    function closeMenus() {
+        for (const [panel, button] of panels) setOpen(panel, button, false);
+    }
+
+    for (const [panel, button] of panels) {
+        panel.setAttribute('inert', '');
+        panel.setAttribute('aria-hidden', 'true');
+        button.setAttribute('aria-expanded', 'false');
+        button.setAttribute('role', 'button');
+        button.tabIndex = 0;
+        button.addEventListener('click', event => {
             event.stopPropagation();
-
-            let parentLi = this.closest("li");
-            let currentSubMenu = parentLi.querySelector(".sub-menu");
-
-            //互斥
-            document.querySelectorAll(".sub-menu.open").forEach(otherSubMenu => {
-                if (otherSubMenu !== currentSubMenu) {
-                    otherSubMenu.classList.remove("open");
-                    let otherToggle = otherSubMenu.closest("li").querySelector(".open_submenu");
-                    if (otherToggle) {
-                        otherToggle.classList.remove("open");
-                    }
+            const open = !isOpen(button);
+            if (open) {
+                for (const [other, otherButton] of panels) {
+                    if (other !== panel) setOpen(other, otherButton, false);
                 }
-            });
-
-            if (currentSubMenu) {
-                currentSubMenu.classList.toggle("open");
-                this.classList.toggle("open");
+                if (panel === toc) generateMoToc();
+            }
+            setOpen(panel, button, open);
+        });
+        button.addEventListener('keydown', event => {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                if (!event.repeat) button.click();
             }
         });
-    });
-
-    // 点击选项关闭
-    document.querySelectorAll(".mobile-nav a, .mo_toc_panel a").forEach(link => {
-        link.addEventListener("click", () => {
-                closeMenu(moNavMenu, moNavButton);
-                closeMenu(moTocMenu, moTocButton);
-        });
-    });
-
-    // 点击空白处关闭
-    document.addEventListener("click", function (event) {
-        let navButton = document.querySelector(".mo-nav-button");
-        let tocButton = document.querySelector(".mo-toc-button");
-
-        if (
-            moNavMenu.classList.contains("open") &&
-            !moNavMenu.contains(event.target) &&
-            !navButton.contains(event.target)
-        ) {
-            closeMenu(moNavMenu, navButton,false);
-
-            moNavMenu.removeEventListener("transitionend", panelOrderAnime);
-            moTocMenu.removeEventListener("transitionend", panelOrderAnime);
-            activeAllButton();
-        }
-
-        if (
-            moTocMenu.classList.contains("open") &&
-            !moTocMenu.contains(event.target) &&
-            !tocButton.contains(event.target)
-        ) {
-            closeMenu(moTocMenu, tocButton,false);
-
-            moNavMenu.removeEventListener("transitionend", panelOrderAnime);
-            moTocMenu.removeEventListener("transitionend", panelOrderAnime);
-            activeAllButton();
-        }
-
-        if (
-            !moNavMenu.contains(event.target) &&
-            !moTocMenu.contains(event.target) &&
-            !navButton.contains(event.target) &&
-            !tocButton.contains(event.target)
-        ) {
-            moNavMenu.classList.remove("open");
-            moTocMenu.classList.remove("open");
-            navButton.classList.remove("open");
-            tocButton.classList.remove("open");
-            moHeader.removeEventListener("transitionend", navTransitionHandler);
-            moNavMenu.removeEventListener("transitionend", panelTransitionHandler);
-            moTocMenu.removeEventListener("transitionend", panelTransitionHandler);
-            navTransitionHandler = null;
-            panelTransitionHandler = null;
-
-            moNavMenu.removeEventListener("transitionend", panelOrderAnime);
-            moTocMenu.removeEventListener("transitionend", panelOrderAnime);
-            activeAllButton();
-        }
-
-        // 关闭所有展开的二级菜单
-        document.querySelectorAll(".sub-menu.open").forEach(function (subMenu) {
-            if (!subMenu.contains(event.target)) {
-                subMenu.classList.remove("open");
-                let submenuToggle = subMenu.closest("li").querySelector(".open_submenu");
-                if (submenuToggle) {
-                    submenuToggle.classList.remove("open");
-                }
-            }
-        });
-    });
-
-    //自动收起搜索界面
-    let moSearchInput = document.querySelector(".mo-menu-search .search-input");
-    if (moSearchInput) {
-        function moSearchClose () {
-            moSearchInput.blur();
-            closeMenu(moNavMenu, moNavButton);
-        }
-        moSearchInput.addEventListener("focus", function() {
-            document.addEventListener('pjax:complete', moSearchClose);
-        });
-        moSearchInput.addEventListener("blur", function() {
-            document.removeEventListener("pjax:complete", moSearchClose);
+        panel.addEventListener('click', event => {
+            if (event.target.closest('a')) closeMenus();
         });
     }
 
-    //下面是自动收起、展开导航栏部分
-    let lastScrollTop = 0;
-    // 阈值
-    const scrollThreshold = document.documentElement.scrollHeight * 0.01;
-    
-    // 滚动恢复检测
-    let isRestoringScroll = false;
-    window.addEventListener('scroll', function restoreScrollCheck() {
-        if (!isRestoringScroll && (window.pageYOffset > 0)) {
-            isRestoringScroll = true;
-            setTimeout(() => {
-                if (window._searchWrapperState) {
-                    window._searchWrapperState.handleScroll();
-                    window._searchWrapperState.show(); // 强制重算宽度
-                }
-            }, 100);
-            window.removeEventListener('scroll', restoreScrollCheck);
+    if (!toc.querySelector('.mo-user-menu')) {
+        const checkToc = () => {
+            const available = !!document.querySelector('#main-container .toc-container .toc a');
+            tocButton.style.visibility = available ? 'visible' : 'hidden';
+            tocButton.style.transform = available ? 'translateY(0)' : 'translateY(-100%)';
+            tocButton.tabIndex = available ? 0 : -1;
+        };
+        checkToc();
+        document.addEventListener('tocEvent', checkToc);
+        document.addEventListener('pjax:complete', checkToc);
+    }
+
+    function generateMoToc() {
+        const source = document.querySelector('#main-container .toc-container .toc');
+        const target = toc.querySelector('.mo_toc');
+        const user = toc.querySelector('.mo-user-options');
+        const hasToc = !!target && !!source?.hasChildNodes();
+        if (user) user.style.display = hasToc ? 'none' : '';
+        if (target) target.style.display = hasToc ? '' : 'none';
+        if (!hasToc) return;
+        const content = source.cloneNode(true);
+        for (const item of content.querySelectorAll('li')) {
+            const children = item.querySelector('ol');
+            if (!children) continue;
+            item.classList.add('have-child');
+            children.classList.remove('is-collapsible', 'is-collapsed');
         }
-    }, { passive: true });
+        content.className = 'mo-toc-content';
+        content.removeAttribute('style');
+        target.replaceChildren(content);
+        const active = content.querySelector('.is-active-li');
+        if (active) content.scrollTop = active.offsetTop - content.clientHeight / 2;
+    }
 
-    window.addEventListener("scroll", function () {
-
-        if (window.innerWidth < 860) {
-
-            let moScrollTop = window.scrollY || document.documentElement.scrollTop;
-
-            if (moScrollTop > scrollThreshold) {
-                if (moScrollTop > lastScrollTop) {
-                    // 向下滚动
-                    if (navTransitionHandler) {
-                        moHeader.removeEventListener("transitionend", navTransitionHandler);
-                        navTransitionHandler = null;
-                    }
-
-                    if (panelTransitionHandler) {
-                        moNavMenu.removeEventListener("transitionend", panelTransitionHandler);
-                        moTocMenu.removeEventListener("transitionend", panelTransitionHandler);
-                        panelTransitionHandler = null;
-                    }
-
-                    moHeader.classList.add("mo-hide");
-                    moHeader.classList.remove("bg");
-                    moNavMenu.classList.remove("open");
-                    moNavButton.classList.remove("open");
-                    moTocMenu.classList.remove("open");
-                    moTocButton.classList.remove("open");
-
-                    moNavMenu.removeEventListener("transitionend", panelOrderAnime); //移除动画监听并重新激活按钮
-                    moTocMenu.removeEventListener("transitionend", panelOrderAnime);
-                    activeAllButton();
-
-                    // 同时关闭所有展开的二级菜单
-                    document.querySelectorAll(".mobile-nav .sub-menu.open").forEach(function (subMenu) {
-                        subMenu.classList.remove("open");
-                    });
-                    document.querySelectorAll(".mobile-nav .open_submenu.open").forEach(function (toggle) {
-                        toggle.classList.remove("open");
-                    });
-                } else {
-                    // 向上滚动
-                    moHeader.classList.remove("mo-hide");
-                    moHeader.classList.add("bg");
-                }
-            } else {
-                // 滚动距离小于阈值
-                moHeader.classList.remove("mo-hide");
-            }
-            if (moScrollTop <= 0 && !isAnyPanelOpen()) {
-                moHeader.classList.remove("bg");
-            }
-            
-            lastScrollTop = moScrollTop;
-        }
+    menu.addEventListener('click', event => {
+        const toggle = event.target.closest('.open_submenu');
+        if (!toggle) return;
+        const sub = toggle.closest('li')?.querySelector('.sub-menu');
+        if (!sub) return;
+        const open = !sub.classList.contains('open');
+        menu.querySelectorAll('.sub-menu.open, .open_submenu.open').forEach(el => el.classList.remove('open'));
+        sub.classList.toggle('open', open);
+        toggle.classList.toggle('open', open);
     });
-    moHeader.classList.remove("bg");
+
+    document.addEventListener('click', event => {
+        if (anyOpen() && !menu.contains(event.target) && !toc.contains(event.target)) closeMenus();
+    });
+    document.addEventListener('keydown', event => {
+        if (event.key !== 'Escape' || !anyOpen()) return;
+        const opener = isOpen(navButton) ? navButton : tocButton;
+        closeMenus();
+        opener.focus({ preventScroll: true });
+    });
+    document.addEventListener('pjax:send', closeMenus);
+    window.matchMedia('(min-width: 860px)').addEventListener?.('change', closeMenus);
+
+    // Keep the header accessible during short touch scrolls and while reading the menu.
+    let lastY = window.scrollY;
+    window.addEventListener('scroll', () => {
+        if (window.innerWidth >= 860) return;
+        const y = Math.max(0, window.scrollY);
+        if (y > header.offsetHeight && Math.abs(y - lastY) < 5) return;
+        const hide = y > header.offsetHeight && y > lastY;
+        if (hide && anyOpen()) closeMenus();
+        header.classList.toggle('mo-hide', hide);
+        header.classList.toggle('bg', !hide && (y > 0 || anyOpen()));
+        lastY = y;
+    }, { passive: true });
 });

@@ -35,7 +35,7 @@ msgid ""
 "or is temporarily unavailable."
 msgstr "你要查找的页面可能已被删除、更名或暂时不可用。"
 
-#: 404.php:202 header.php:194 layouts/sakura_header.php:75 search.php:176
+#: 404.php:202 header.php:194 layouts/sakura_header.php:75 search.php:30
 msgid "Search..."
 msgstr "搜索..."
 
@@ -348,7 +348,7 @@ msgstr "控制面板"
 msgid "Want to find something?"
 msgstr "想要找点什么呢？"
 
-#: footer.php:84 header.php:260
+#: footer.php:84 header.php:260 search.php:25 search.php:34
 msgid "Search"
 msgstr "搜索"
 
@@ -376,7 +376,7 @@ msgstr "切换到字体 B"
 msgid "Nav Menus"
 msgstr "导航菜单"
 
-#: functions.php:283
+#: functions.php:283 inc/search.php:13
 msgctxt "post type general name"
 msgid "Shuoshuo"
 msgstr "说说"
@@ -544,7 +544,7 @@ msgstr "页面加载出错了 HTTP {0}"
 msgid "Glad you come, but we've got nothing left."
 msgstr "很高兴你翻到这里，但是真的没有了..."
 
-#: functions.php:590 search.php:85
+#: functions.php:590 inc/search.php:11
 msgid "Post"
 msgstr "文章"
 
@@ -556,7 +556,7 @@ msgstr "标签"
 msgid "Category"
 msgstr "分类"
 
-#: functions.php:593 search.php:96
+#: functions.php:593 inc/search.php:17
 msgid "Page"
 msgstr "页面"
 
@@ -1952,6 +1952,45 @@ msgstr "上一篇文章"
 msgid "Next Post"
 msgstr "下一篇文章"
 
+#: search.php:21
+msgid "Search results"
+msgstr "搜索结果"
+
+#: search.php:41
+msgid "Filter results"
+msgstr "筛选搜索结果"
+
+#: search.php:43
+msgid "All"
+msgstr "全部"
+
+#. translators: %s: Number of matching search results.
+#: search.php:63
+#, php-format
+msgid "%s result"
+msgid_plural "%s results"
+msgstr[0] "共 %s 条结果"
+
+#: search.php:76
+msgid "Search results navigation"
+msgstr "搜索结果分页导航"
+
+#: search.php:92
+msgid "No results found"
+msgstr "未找到相关结果"
+
+#: search.php:93
+msgid "Try another keyword or a shorter phrase."
+msgstr "试试其他关键词或更短的短语。"
+
+#: search.php:95
+msgid "Search all types"
+msgstr "搜索所有内容类型"
+
+#: tpl/content-search.php:12
+msgid "Untitled"
+msgstr "无标题"
+
 #: search.php:45
 #, php-format
 msgid "Search result: %s"
@@ -2008,7 +2047,7 @@ msgstr[0] "热度"
 msgid "Estimate Reading Time"
 msgstr "预计阅读时间"
 
-#: tpl/content-thumbcard.php:167
+#: tpl/content-thumbcard.php:167 tpl/content-search.php:26
 msgid "Sticky"
 msgstr "置顶"
 
@@ -2117,11 +2156,62 @@ msgstr "更早的说说"
 msgid "No more Shuoshuo"
 msgstr "没有更多了"
 
-#: archive-shuoshuo.php:111
+#: archive-shuoshuo.php:111 user/page-archive.php:441
 msgid "Loading..."
 msgstr "加载中…"
 
-#: user/modules/archive-cache.php:38
+#. translators: %s: number of published posts in a year or category.
+#: user/page-archive.php:31
+#, php-format
+msgid "%s post"
+msgid_plural "%s posts"
+msgstr[0] "%s 篇文章"
+
+#: user/page-archive.php:372
+msgid "By year"
+msgstr "按年份"
+
+#: user/page-archive.php:395
+msgid "By category"
+msgstr "按分类"
+
+#: user/page-archive.php:438
+msgid "Close"
+msgstr "关闭"
+
+#: user/page-archive.php:441 user/page-archive.php:467
+msgid "No posts to display."
+msgstr "暂无文章。"
+
+#: user/page-archive.php:442
+msgid "Unable to load the archive."
+msgstr "无法加载归档。"
+
+#: user/page-archive.php:447
+msgctxt "archive statistic"
+msgid "Posts"
+msgstr "文章数"
+
+#: user/page-archive.php:448
+msgctxt "archive statistic"
+msgid "Views"
+msgstr "阅读量"
+
+#: user/page-archive.php:449
+msgctxt "archive statistic"
+msgid "Words"
+msgstr "字数"
+
+#: user/page-archive.php:450
+msgctxt "archive statistic"
+msgid "Comments"
+msgstr "评论数"
+
+#: user/page-archive.php:460
+msgid "View all posts"
+msgstr "查看全部文章"
+
+#: user/modules/archive-cache.php:55
 msgid "Refresh Archive"
 msgstr "刷新归档"
 

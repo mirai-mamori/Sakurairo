@@ -3076,6 +3076,18 @@ msgid ""
 msgstr ""
 "滑动滑块，推荐数值范围为36-48。此选项仅对已经设置了特色图片的模板页面生效"
 
+#: options/theme-options.php:2857
+msgid "Archive Template Settings"
+msgstr "归档模板设置"
+
+#: options/theme-options.php:2863
+msgid "Show Date Archive"
+msgstr "显示时间归档"
+
+#: options/theme-options.php:2870
+msgid "Show Category Archive"
+msgstr "显示分类归档"
+
 #: options/theme-options.php:2827
 msgid "Bangumi Template Settings"
 msgstr "追番模板设置"

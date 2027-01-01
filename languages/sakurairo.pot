@@ -36,7 +36,7 @@ msgid ""
 "changed, or is temporarily unavailable."
 msgstr ""
 
-#: 404.php:202 header.php:194 layouts/sakura_header.php:74 search.php:176
+#: 404.php:202 header.php:194 layouts/sakura_header.php:74 search.php:30
 msgid "Search..."
 msgstr ""
 
@@ -349,7 +349,7 @@ msgstr ""
 msgid "Want to find something?"
 msgstr ""
 
-#: footer.php:84 header.php:260
+#: footer.php:84 header.php:260 search.php:25 search.php:34
 msgid "Search"
 msgstr ""
 
@@ -377,7 +377,7 @@ msgstr ""
 msgid "Nav Menus"
 msgstr ""
 
-#: functions.php:283
+#: functions.php:283 inc/search.php:13
 msgctxt "post type general name"
 msgid "Shuoshuo"
 msgstr ""
@@ -541,7 +541,7 @@ msgstr ""
 msgid "Glad you come, but we've got nothing left."
 msgstr ""
 
-#: functions.php:584 search.php:85
+#: functions.php:584 inc/search.php:11
 msgid "Post"
 msgstr ""
 
@@ -553,7 +553,7 @@ msgstr ""
 msgid "Category"
 msgstr ""
 
-#: functions.php:587 search.php:96
+#: functions.php:587 inc/search.php:17
 msgid "Page"
 msgstr ""
 
@@ -1763,6 +1763,46 @@ msgstr ""
 msgid "Next Post"
 msgstr ""
 
+#: search.php:21
+msgid "Search results"
+msgstr ""
+
+#: search.php:41
+msgid "Filter results"
+msgstr ""
+
+#: search.php:43
+msgid "All"
+msgstr ""
+
+#. translators: %s: Number of matching search results.
+#: search.php:63
+#, php-format
+msgid "%s result"
+msgid_plural "%s results"
+msgstr[0] ""
+msgstr[1] ""
+
+#: search.php:76
+msgid "Search results navigation"
+msgstr ""
+
+#: search.php:92
+msgid "No results found"
+msgstr ""
+
+#: search.php:93
+msgid "Try another keyword or a shorter phrase."
+msgstr ""
+
+#: search.php:95
+msgid "Search all types"
+msgstr ""
+
+#: tpl/content-search.php:12
+msgid "Untitled"
+msgstr ""
+
 #: search.php:45
 #, php-format
 msgid "Search result: %s"
@@ -1820,7 +1860,7 @@ msgstr[1] ""
 msgid "Estimate Reading Time"
 msgstr ""
 
-#: tpl/content-thumbcard.php:167
+#: tpl/content-thumbcard.php:167 tpl/content-search.php:26
 msgid "Sticky"
 msgstr ""
 
@@ -1926,11 +1966,63 @@ msgstr ""
 msgid "No more Shuoshuo"
 msgstr ""
 
-#: archive-shuoshuo.php:111
+#: archive-shuoshuo.php:111 user/page-archive.php:441
 msgid "Loading..."
 msgstr ""
 
-#: user/modules/archive-cache.php:38
+#. translators: %s: number of published posts in a year or category.
+#: user/page-archive.php:31
+#, php-format
+msgid "%s post"
+msgid_plural "%s posts"
+msgstr[0] ""
+msgstr[1] ""
+
+#: user/page-archive.php:372
+msgid "By year"
+msgstr ""
+
+#: user/page-archive.php:395
+msgid "By category"
+msgstr ""
+
+#: user/page-archive.php:438
+msgid "Close"
+msgstr ""
+
+#: user/page-archive.php:441 user/page-archive.php:467
+msgid "No posts to display."
+msgstr ""
+
+#: user/page-archive.php:442
+msgid "Unable to load the archive."
+msgstr ""
+
+#: user/page-archive.php:447
+msgctxt "archive statistic"
+msgid "Posts"
+msgstr ""
+
+#: user/page-archive.php:448
+msgctxt "archive statistic"
+msgid "Views"
+msgstr ""
+
+#: user/page-archive.php:449
+msgctxt "archive statistic"
+msgid "Words"
+msgstr ""
+
+#: user/page-archive.php:450
+msgctxt "archive statistic"
+msgid "Comments"
+msgstr ""
+
+#: user/page-archive.php:460
+msgid "View all posts"
+msgstr ""
+
+#: user/modules/archive-cache.php:55
 msgid "Refresh Archive"
 msgstr ""
 

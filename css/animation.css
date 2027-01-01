@@ -61,7 +61,7 @@
 @-webkit-keyframes main {
     0% {
         opacity: 0;
-        transform: translateY(50px);
+        transform: translateY(18px);
     }
     100% {
         opacity: 1;
@@ -71,7 +71,7 @@
 @keyframes main {
     0% {
         opacity: 0;
-        transform: translateY(50px);
+        transform: translateY(18px);
     }
     100% {
         opacity: 1;
@@ -101,8 +101,8 @@
 @-webkit-keyframes homepage-load-animation {
     0% {
         opacity: 0;
-        -webkit-transform: translateY(80px);
-        transform: translateY(80px);
+        -webkit-transform: translateY(22px);
+        transform: translateY(22px);
     }
     100% {
         opacity: 1;
@@ -113,8 +113,8 @@
 @keyframes homepage-load-animation {
     0% {
         opacity: 0;
-        -webkit-transform: translateY(80px);
-        transform: translateY(80px);
+        -webkit-transform: translateY(22px);
+        transform: translateY(22px);
     }
     100% {
         opacity: 1;
@@ -726,5 +726,118 @@
 @keyframes shimmer {
     100% {
         transform: translateX(100%);
+    }
+}
+
+@keyframes iro-medal-drift {
+  to { transform: translate(var(--drift-x), var(--drift-y)); }
+}
+/* 环境光效果动画 - 更明显的强度和位置变化 */
+@keyframes ambient-light {
+    0% { opacity: 0.4; background-position: 20% 20%; background-size: 140% 140%; }
+    20% { opacity: 0.7; background-position: 45% 30%; background-size: 165% 165%; }
+    40% { opacity: 0.5; background-position: 50% 45%; background-size: 155% 155%; }
+    60% { opacity: 0.75; background-position: 15% 40%; background-size: 170% 170%; }
+    80% { opacity: 0.6; background-position: 25% 15%; background-size: 160% 160%; }
+    100% { opacity: 0.4; background-position: 20% 20%; background-size: 140% 140%; }
+}
+/* 环境光颜色变化动画 - 更强烈的颜色变化效果 */
+@keyframes ambient-color {
+    0% { filter: hue-rotate(0deg) brightness(1) contrast(1); }
+    25% { filter: hue-rotate(8deg) brightness(1.15) contrast(1.05); }
+    50% { filter: hue-rotate(3deg) brightness(1.1) contrast(0.98); }
+    75% { filter: hue-rotate(-6deg) brightness(0.95) contrast(1.08); }
+    100% { filter: hue-rotate(0deg) brightness(1) contrast(1); }
+}
+/* 光斑动画 - 更强烈的闪烁与变换 */
+@keyframes light-fleck-1 {
+    0%, 100% { opacity: 0.4; transform: scale(1) translate(0, 0); filter: brightness(1); }
+    20% { opacity: 0.75; transform: scale(1.04) translate(2px, -1px); filter: brightness(1.15); }
+    50% { opacity: 0.5; transform: scale(0.98) translate(-1px, -2px); filter: brightness(0.95); }
+    80% { opacity: 0.65; transform: scale(1.02) translate(1px, 2px); filter: brightness(1.1); }
+}
+@keyframes light-fleck-2 {
+    0%, 100% { opacity: 0.45; transform: scale(1) translate(0, 0); filter: brightness(1.05); }
+    30% { opacity: 0.6; transform: scale(1.03) translate(-2px, 2px); filter: brightness(1.15); }
+    60% { opacity: 0.4; transform: scale(0.97) translate(2px, 1px); filter: brightness(0.98); }
+    85% { opacity: 0.7; transform: scale(1.01) translate(-1px, -2px); filter: brightness(1.2); }
+}
+@keyframes pulse-animation {
+    0%, 100% { transform: scale(1); opacity: 0.7; background-position: 30% 30%; }
+    25% { transform: scale(1.04); opacity: 0.8; background-position: 45% 25%; }
+    50% { transform: scale(1.06); opacity: 0.85; background-position: 50% 45%; }
+    75% { transform: scale(1.03); opacity: 0.75; background-position: 25% 50%; }
+}
+
+/* The motion controller keeps the final geometry available for measurement. */
+.site-header .mobile-nav,
+.site-header .mo_toc_panel,
+.site-header .mobile-nav.open,
+.site-header .mo_toc_panel.open {
+    transition: none;
+}
+.site-header .mobile-nav.open,
+.site-header .mo_toc_panel.open {
+    max-height: calc(100vh - 50px);
+    max-height: calc(100dvh - 50px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+.site-header .mobile-nav .sub-menu {
+    transition: max-height .22s var(--iro-ease-out);
+}
+.site-header .open_submenu {
+    display: inline-block;
+    transform-origin: center;
+}
+.site-header :is(.mo-nav-button, .mo-toc-button).open i {
+    color: var(--theme-skin-matching);
+    border-color: var(--theme-skin-matching);
+}
+
+#linkModal .link-modal-content,
+dialog.video-modal,
+dialog.video-modal .video-modal-container,
+body .emotion-box,
+body .emotion-box.open {
+    transition: none !important;
+    animation: none;
+}
+dialog.video-modal.active .video-modal-container {
+    opacity: 1;
+    transform: none;
+}
+dialog.video-modal:not([open]) {
+    display: none;
+}
+.dialog-search-form::backdrop,
+.medal-detail-modal::backdrop,
+.video-modal::backdrop {
+    background: transparent;
+    backdrop-filter: none;
+}
+.site-header [aria-hidden="true"][inert],
+.emotion-box[inert],
+.skin-menu[inert] {
+    pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root,
+    *,
+    *::before,
+    *::after,
+    *::backdrop {
+        scroll-behavior: auto !important;
+        animation: none !important;
+        transition-delay: 0s !important;
+        transition-duration: .01ms !important;
+    }
+    .post-list-thumb,
+    .shuoshuo-item,
+    .stat-capsule,
+    .bento-item {
+        opacity: 1;
+        content-visibility: auto;
     }
 }

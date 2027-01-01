@@ -3076,6 +3076,18 @@ msgid ""
 msgstr ""
 "滑動滑塊，推薦數值範圍為36-48。此選項僅對已經設定了特色圖像的模板頁面生效"
 
+#: options/theme-options.php:2857
+msgid "Archive Template Settings"
+msgstr "彙整範本設定"
+
+#: options/theme-options.php:2863
+msgid "Show Date Archive"
+msgstr "顯示日期彙整"
+
+#: options/theme-options.php:2870
+msgid "Show Category Archive"
+msgstr "顯示分類彙整"
+
 #: options/theme-options.php:2827
 msgid "Bangumi Template Settings"
 msgstr "動漫模板設置"

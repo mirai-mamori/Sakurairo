@@ -13,11 +13,12 @@ EOS;
         $more = 1;
         $output = array();
 
-        $publish = ['post', 'shuoshuo', 'page'];
+        $publish = array_keys(sakurairo_search_types());
         $posts = get_posts([
             'posts_per_page' => -1,
             'post_status' => 'publish',
             'post_type' => $publish,
+            'post__not_in' => wp_parse_id_list(iro_opt('custom_exclude_search_results', '')),
         ]);
         
         foreach ($posts as $post) {
@@ -53,8 +54,11 @@ EOS;
         //         "text" => ""
         //     );
         // }
-        if (iro_opt('live_search_comment')) {
-            $comments = get_comments();
+        if (iro_opt('live_search_comment') && $posts) {
+            $comments = get_comments([
+                'post__in' => wp_list_pluck($posts, 'ID'),
+                'status' => 'approve',
+            ]);
             foreach ($comments as $comment) {
                 $is_private = get_comment_meta($comment->comment_ID, '_private', true);
                 $output[] = array(

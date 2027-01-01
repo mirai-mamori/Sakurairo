@@ -20,7 +20,7 @@
 	</header><!-- .entry-header -->
 	<?php } ?>
 	<?php get_template_part('layouts/sidebox'); ?>
-	<div class="entry-content">
+	<div class="entry-content<?php if (has_blocks()) echo ' iro-reading'; ?>">
 		<?php
 			the_content('', true);
 			wp_link_pages([

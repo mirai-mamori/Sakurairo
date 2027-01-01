@@ -136,14 +136,7 @@ add_action('rest_api_init', function () {
     // 归档页信息
     register_rest_route('sakura/v1', '/archive_info', array(
         'methods' => 'GET',
-        'callback' => function (){
-            $time_archive = get_transient('time_archive');
-            if (!$time_archive) {
-                $time_archive = get_archive_info();
-                set_transient('time_archive',$time_archive,30);
-            }
-            return $time_archive;
-        },
+        'callback' => 'sakurairo_get_archive_years',
         'permission_callback' => '__return_true'
     )
     ); 
@@ -320,17 +313,18 @@ function cache_search_json(WP_REST_Request $request)
         );
         $result = new WP_REST_Response($output, 403);
     } else {
-        $output = get_transient('cache_search');
-        if (!$output) {
+        $cache_key = 'cache_search_' . sakurairo_search_scope();
+        $output = get_transient($cache_key);
+        if ($output === false) {
             $output = Cache::search_json();
-            set_transient('cache_search', $output, 3600);
+            set_transient($cache_key, $output, HOUR_IN_SECONDS);
         }
         $result = new WP_REST_Response($output, 200);
     }
     $result->set_headers(
         array(
             'Content-Type' => 'application/json',
-            'Cache-Control' => 'max-age=3600', // json 缓存控制
+            'Cache-Control' => 'private, max-age=3600', // json 缓存控制
         )
     );
     return $result;

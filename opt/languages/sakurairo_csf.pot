@@ -2781,6 +2781,18 @@ msgid ""
 "Slide to adjust, recommended value range is 36-48. This option is only available for template pages with featured images already set"
 msgstr ""
 
+#: options/theme-options.php:2857
+msgid "Archive Template Settings"
+msgstr ""
+
+#: options/theme-options.php:2863
+msgid "Show Date Archive"
+msgstr ""
+
+#: options/theme-options.php:2870
+msgid "Show Category Archive"
+msgstr ""
+
 #: options/theme-options.php:2827
 msgid "Bangumi Template Settings"
 msgstr ""
