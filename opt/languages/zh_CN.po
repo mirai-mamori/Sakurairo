@@ -3428,6 +3428,46 @@ msgid ""
 "stored in the database"
 msgstr "开启之后评论位置信息将存储在数据库中"
 
+#: options/theme-options.php:3176
+msgid "API To Parse Geographical Location"
+msgstr "解析地理位置的接口"
+
+#: options/theme-options.php:3178
+msgid "IP-API"
+msgstr ""
+
+#: options/theme-options.php:3179
+msgid "InternetData"
+msgstr ""
+
+#: options/theme-options.php:3181
+msgid ""
+"IP-API: provided by <a target=\"_blank\" "
+"href=\"https://ip-api.com/\">ip-api.com</a>; InternetData: provided by <a "
+"target=\"_blank\" href=\"https://internetdata.io/\">internetdata.io</a>, "
+"shows the country in English without a key"
+msgstr ""
+"IP-API：由 <a target=\"_blank\" href=\"https://ip-api.com/\">ip-api.com</a> "
+"提供；InternetData：由 <a target=\"_blank\" "
+"href=\"https://internetdata.io/\">internetdata.io</a> 提供，不填写密钥时只显示英文国家名称"
+
+#: options/theme-options.php:3188
+msgid "InternetData API Key"
+msgstr "InternetData API密钥"
+
+#: options/theme-options.php:3190
+msgid ""
+"Optional. A paid key also shows the region and city. Get a key at <a "
+"target=\"_blank\" "
+"href=\"https://app.internetdata.io\">app.internetdata.io</a>, see the <a "
+"target=\"_blank\" href=\"https://internetdata.io/terms\">terms</a> and <a "
+"target=\"_blank\" href=\"https://internetdata.io/privacy\">privacy policy</a>"
+msgstr ""
+"可选。使用付费密钥时还会显示地区和城市。可在 <a target=\"_blank\" "
+"href=\"https://app.internetdata.io\">app.internetdata.io</a> 获取密钥，详见<a "
+"target=\"_blank\" href=\"https://internetdata.io/terms\">服务条款</a>和<a "
+"target=\"_blank\" href=\"https://internetdata.io/privacy\">隐私政策</a>"
+
 #: options/theme-options.php:3148
 msgid "Private Comment Function"
 msgstr "私人评论功能"

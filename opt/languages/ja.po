@@ -3566,6 +3566,48 @@ msgid ""
 msgstr ""
 "有効にすると、コメント投稿者のIP地理的位置情報がデータベースに保存されます。"
 
+#: options/theme-options.php:3176
+msgid "API To Parse Geographical Location"
+msgstr "位置情報の解析に使用するAPI"
+
+#: options/theme-options.php:3178
+msgid "IP-API"
+msgstr ""
+
+#: options/theme-options.php:3179
+msgid "InternetData"
+msgstr ""
+
+#: options/theme-options.php:3181
+msgid ""
+"IP-API: provided by <a target=\"_blank\" "
+"href=\"https://ip-api.com/\">ip-api.com</a>; InternetData: provided by <a "
+"target=\"_blank\" href=\"https://internetdata.io/\">internetdata.io</a>, "
+"shows the country in English without a key"
+msgstr ""
+"IP-API：<a target=\"_blank\" href=\"https://ip-api.com/\">ip-api.com</a> "
+"が提供します。InternetData：<a target=\"_blank\" "
+"href=\"https://internetdata.io/\">internetdata.io</a> "
+"が提供します。キーなしでは英語の国名のみ表示されます"
+
+#: options/theme-options.php:3188
+msgid "InternetData API Key"
+msgstr "InternetData APIキー"
+
+#: options/theme-options.php:3190
+msgid ""
+"Optional. A paid key also shows the region and city. Get a key at <a "
+"target=\"_blank\" "
+"href=\"https://app.internetdata.io\">app.internetdata.io</a>, see the <a "
+"target=\"_blank\" href=\"https://internetdata.io/terms\">terms</a> and <a "
+"target=\"_blank\" href=\"https://internetdata.io/privacy\">privacy policy</a>"
+msgstr ""
+"任意です。有料キーを使うと地域と市区町村も表示されます。キーは <a target=\"_blank\" "
+"href=\"https://app.internetdata.io\">app.internetdata.io</a> で取得できます。<a "
+"target=\"_blank\" href=\"https://internetdata.io/terms\">利用規約</a>と<a "
+"target=\"_blank\" "
+"href=\"https://internetdata.io/privacy\">プライバシーポリシー</a>もご確認ください"
+
 #: options/theme-options.php:3148
 msgid "Private Comment Function"
 msgstr "プライベートコメント機能"

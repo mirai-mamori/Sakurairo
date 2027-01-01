@@ -3171,6 +3171,26 @@ $prefix = 'iro_options';
       ),
 
       array(
+        'id' => 'location_provider',
+        'type' => 'select',
+        'title' => __('API To Parse Geographical Location','sakurairo_csf'),
+        'options' => array(
+          'ip-api' => __('IP-API','sakurairo_csf'),
+          'internetdata' => __('InternetData','sakurairo_csf'),
+        ),
+        'desc' => __('IP-API: provided by <a target="_blank" href="https://ip-api.com/">ip-api.com</a>; InternetData: provided by <a target="_blank" href="https://internetdata.io/">internetdata.io</a>, shows the country in English without a key','sakurairo_csf'),
+        'default' => 'ip-api'
+      ),
+
+      array(
+        'id' => 'internetdata_api_key',
+        'type' => 'text',
+        'title' => __('InternetData API Key','sakurairo_csf'),
+        'dependency' => array( 'location_provider', '==', 'internetdata', '', 'true' ),
+        'desc' => __('Optional. A paid key also shows the region and city. Get a key at <a target="_blank" href="https://app.internetdata.io">app.internetdata.io</a>, see the <a target="_blank" href="https://internetdata.io/terms">terms</a> and <a target="_blank" href="https://internetdata.io/privacy">privacy policy</a>','sakurairo_csf'),
+      ),
+
+      array(
         'id' => 'comment_private_message',
         'type' => 'switcher',
         'title' => __('Private Comment Function','sakurairo_csf'),
