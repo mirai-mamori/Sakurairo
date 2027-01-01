@@ -423,7 +423,7 @@ msgstr "新增"
 msgid "Add New Shuoshuo"
 msgstr "新增說說"
 
-#: functions.php:289
+#: functions.php:299 user/modules/shuoshuo.php:91
 msgid "New Shuoshuo"
 msgstr "新說說"
 
@@ -556,6 +556,10 @@ msgstr ""
 "檔案名=> {0}\n"
 "錯誤碼=> {1}\n"
 "{2}"
+
+#: comments.php:164
+msgid "Upload image"
+msgstr "上傳圖片"
 
 #: functions.php:587
 msgid "Upload failed, please retry."

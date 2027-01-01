@@ -253,7 +253,8 @@ function upload_image(WP_REST_Request $request)
     $images = new \Sakura\API\Images();
     $files = $request->get_file_params();
     // 验证上传文件存在且可读
-    if (empty($files['cmt_img_file']['tmp_name']) || !is_readable($files['cmt_img_file']['tmp_name'])) {
+    if (!empty($files['cmt_img_file']['error']) || empty($files['cmt_img_file']['tmp_name']) ||
+        !is_readable($files['cmt_img_file']['tmp_name'])) {
         return new WP_REST_Response(array(
             'status' => 400,
             'success' => false,
@@ -266,17 +267,21 @@ function upload_image(WP_REST_Request $request)
             $API_Request = $images->Imgur_API($image);
             break;
         case 'smms':
-            $image = $files;
-            $API_Request = $images->SMMS_API($image);
+            $API_Request = $images->SMMS_API($files);
             break;
         case 'chevereto':
             $image = file_get_contents($files["cmt_img_file"]["tmp_name"]);
             $API_Request = $images->Chevereto_API($image);
             break;
         case 'lsky':
-            $image = $files;
-            $API_Request = $images->LSKY_API($image);
+            $API_Request = $images->LSKY_API($files);
             break;
+        default:
+            return new WP_REST_Response(array(
+                'status' => 400,
+                'success' => false,
+                'message' => __('Upload failed, please retry.', 'sakurairo')
+            ), 400);
     }
 
     $result = new WP_REST_Response($API_Request, $API_Request['status']);

@@ -433,7 +433,7 @@ msgstr "新規追加"
 msgid "Add New Shuoshuo"
 msgstr "新しいツイートを追加"
 
-#: functions.php:289
+#: functions.php:299 user/modules/shuoshuo.php:91
 msgid "New Shuoshuo"
 msgstr "新しいツイート"
 
@@ -569,6 +569,10 @@ msgstr ""
 "ファイル名=> {0}\n"
 "コード=> {1}\n"
 "{2}"
+
+#: comments.php:164
+msgid "Upload image"
+msgstr "画像をアップロード"
 
 #: functions.php:581
 msgid "Upload failed, please retry."

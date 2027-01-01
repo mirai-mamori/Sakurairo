@@ -3241,7 +3241,7 @@ $prefix = 'iro_options';
         'options' => array(
           'off' => __('Off','sakurairo_csf'),
           'imgur'  => 'Imgur (https://imgur.com)',
-          'smms'  => 'SM.MS (https://sm.ms)',
+          'smms'  => 'S.EE (SM.MS)',
           'chevereto'  => 'Chevereto (https://chevereto.com)',
           'lsky'  =>  'Lsky Pro (https://www.lsky.pro)',
         ),
@@ -3277,11 +3277,12 @@ $prefix = 'iro_options';
       ),
 
       array(
-        'id' => 'smms_client_id',
+        'id' => 'see_api_key',
         'type' => 'text',
-        'title' => __('SM.MS Secret Token','sakurairo_csf'),
+        'title' => __('S.EE API key','sakurairo_csf'),
+        'attributes' => array( 'type' => 'password', 'autocomplete' => 'new-password' ),
         'dependency' => array( 'img_upload_api', '==', 'smms', '', 'true' ),
-        'desc' => __('Fill in your Key here, to get it please visit https://sm.ms/home/apitoken','sakurairo_csf'),
+        'desc' => __('SM.MS has moved to S.EE. Enter a new key from <a href="https://s.ee/user/developers/" target="_blank" rel="noopener noreferrer">S.EE</a> to enable uploads. Existing image links stay unchanged.','sakurairo_csf'),
       ),
 
       array(
@@ -3301,11 +3302,34 @@ $prefix = 'iro_options';
       ),
 
       array(
+        'id' => 'lsky_api_version',
+        'type' => 'select',
+        'title' => __('Lsky Pro API version','sakurairo_csf'),
+        'dependency' => array( 'img_upload_api', '==', 'lsky', '', 'true' ),
+        'options' => array( 'V1' => 'V1', 'V2' => 'V2' ),
+        'default' => 'V1',
+      ),
+
+      array(
         'id' => 'lsky_api_key',
         'type' => 'text',
-        'title' => __('Lsky Pro v1 Token','sakurairo_csf'),
+        'title' => __('Lsky Pro token','sakurairo_csf'),
+        'attributes' => array( 'type' => 'password', 'autocomplete' => 'new-password' ),
         'dependency' => array( 'img_upload_api', '==', 'lsky', '', 'true' ),
-        'desc' => __('Fill in the Token here, Please note that there is no "Bearer " at first, to get please visit your Lsky Pro home page address/api','sakurairo_csf'),
+        'desc' => __('Enter the token without the Bearer prefix. Leave blank for guest uploads if your server allows them.','sakurairo_csf'),
+      ),
+
+      array(
+        'id' => 'lsky_storage_id',
+        'type' => 'number',
+        'min' => 1,
+        'step' => 1,
+        'title' => __('Lsky Pro storage ID','sakurairo_csf'),
+        'dependency' => array(
+          array( 'img_upload_api', '==', 'lsky', '', 'true' ),
+          array( 'lsky_api_version', '==', 'V2', '', 'true' ),
+        ),
+        'desc' => __('Enter the numeric storage ID for your Lsky Pro V2 user group.','sakurairo_csf'),
       ),
 
       array(

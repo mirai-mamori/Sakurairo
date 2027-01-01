@@ -158,11 +158,11 @@ function get_smilies_panel() {
                             </div>';
             }
             $img_upload = '';
-            if (is_user_logged_in() && current_user_can('upload_files') && iro_opt('img_upload_api', false) !== 'off') {
+            if (is_user_logged_in() && current_user_can('upload_files') && \Sakura\API\Images::uploads_enabled()) {
                 $img_upload = '<label class="insert-image-tips popup">
                                     <i class="fa-regular fa-image"></i>
-                                    <span class="insert-img-popuptext" id="uploadTipPopup">上传图片</span>
-                                    <input id="upload-img-file" type="file" accept="image/*" multiple="multiple" class="insert-image-button">
+                                    <span class="insert-img-popuptext" id="uploadTipPopup">' . esc_html__('Upload image', 'sakurairo') . '</span>
+                                    <input id="upload-img-file" type="file" aria-labelledby="uploadTipPopup" accept="image/*" multiple="multiple" class="insert-image-button">
                                 </label>';
             }
             function custom_comment_logged_in_as($defaults) { //移除表头以xx身份登录提示

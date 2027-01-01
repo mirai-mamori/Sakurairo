@@ -424,7 +424,7 @@ msgstr ""
 msgid "Add New Shuoshuo"
 msgstr ""
 
-#: functions.php:289
+#: functions.php:299 user/modules/shuoshuo.php:91
 msgid "New Shuoshuo"
 msgstr ""
 
@@ -543,6 +543,10 @@ msgid ""
 "File Name=> {0}\n"
 "code=> {1}\n"
 "{2}"
+msgstr ""
+
+#: comments.php:164
+msgid "Upload image"
 msgstr ""
 
 #: functions.php:581

@@ -451,7 +451,7 @@ msgstr "Ajouter Nouveau"
 msgid "Add New Shuoshuo"
 msgstr "Ajouter Nouveau Shuoshuo"
 
-#: functions.php:289
+#: functions.php:299 user/modules/shuoshuo.php:91
 msgid "New Shuoshuo"
 msgstr "Nouveau Shuoshuo"
 
@@ -588,6 +588,10 @@ msgstr ""
 "Nom du fichier => {0}\n"
 "code => {1}\n"
 "{2}"
+
+#: comments.php:164
+msgid "Upload image"
+msgstr "Envoyer une image"
 
 #: functions.php:581
 msgid "Upload failed, please retry."
