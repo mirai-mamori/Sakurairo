@@ -1420,6 +1420,26 @@ msgstr "酷狗音樂（可能無法使用）"
 msgid "QQ Music(may not be available)"
 msgstr "QQ音樂（可能無法使用）"
 
+#: options/theme-options.php:902
+msgid "Use Local Music Library"
+msgstr "使用本機音樂庫"
+
+#: options/theme-options.php:903
+msgid "Play local audio files instead of the online source selected above."
+msgstr "啟用後播放本機音訊，忽略上方選取的線上音源。"
+
+#: options/theme-options.php:910
+msgid "Local Music Library Path"
+msgstr "本機音樂庫路徑"
+
+#: options/theme-options.php:911
+msgid "Enter an absolute server path, e.g. /var/www/html/wp-content/bgm. Supported formats are MP3, FLAC, M4A, OGG and WAV. A matching .lrc file takes priority over embedded lyrics. Embedded artwork takes priority over a matching JPG, PNG or WebP file."
+msgstr "請填寫伺服器上的絕對路徑，例如 /var/www/html/wp-content/bgm。支援 MP3、FLAC、M4A、OGG 和 WAV。歌詞優先讀取同名的 .lrc 檔案，其次讀取內嵌歌詞。封面優先使用內嵌圖片，其次使用同名的 JPG、PNG 或 WebP 圖片。"
+
+#: options/theme-options.php:913
+msgid "Customize the playlist with playlist.json"
+msgstr "使用 playlist.json 自訂播放清單"
+
 #: options/theme-options.php:898
 msgid "Use custom Meting API or playlist"
 msgstr "使用自訂 Meting API 或歌單"
@@ -1626,6 +1646,14 @@ msgid ""
 msgstr ""
 "開啟之後將在前台實現實時搜尋，調用 Rest API 每小時更新一次快取，可在 api.php "
 "里手動設定快取時間"
+
+#: options/theme-options.php:1114
+msgid "Enable Search Content Preview"
+msgstr "啟用搜尋內容預覽"
+
+#: options/theme-options.php:1116
+msgid "Show preview text in live search results"
+msgstr "在即時搜尋結果中顯示內容摘要"
 
 #: options/theme-options.php:1093
 msgid "Live Search Comment Support"
@@ -3651,9 +3679,17 @@ msgstr ""
 msgid "Fill in your Vaptcha KEY"
 msgstr "填寫你的Vaptcha KEY"
 
-#: options/theme-options.php:3367
-msgid "Vaptcha Scene"
-msgstr "Vaptcha場景"
+#: options/theme-options.php:3397
+msgid "Vaptcha Language"
+msgstr "Vaptcha 語言"
+
+#: options/theme-options.php:3400
+msgid "Simplified Chinese"
+msgstr "簡體中文"
+
+#: options/theme-options.php:3401
+msgid "English"
+msgstr "英文"
 
 #: options/theme-options.php:3383
 msgid "Turnstile Site Key"

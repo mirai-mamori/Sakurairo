@@ -8,7 +8,8 @@
 
 get_header();
 global $wp_query;
-$max_pages = $wp_query->max_num_pages;
+$max_pages = (int) $wp_query->max_num_pages;
+$current_page = max(1, (int) get_query_var('paged'));
 ?>
 
 <div id="primary" class="content-area">
@@ -17,14 +18,14 @@ $max_pages = $wp_query->max_num_pages;
 <?php if (have_posts()) : ?>
 
     <header class="page-header" style="text-align:center;padding:30px 0 10px;">
-        <p style="color:#999;font-size:14px;margin:0;">共 <?php echo $wp_query->found_posts; ?> 条动态</p>
+        <p style="color:#999;font-size:14px;margin:0;"><?php echo esc_html(personal_shuoshuo_count_label($wp_query->found_posts)); ?></p>
     </header>
 
     <div class="shuoshuo-timeline" id="shuoshuo-timeline">
         <?php
         $current_year_month = '';
         while (have_posts()) : the_post();
-            $this_year_month = get_the_date('Y年n月');
+            $this_year_month = get_the_date(_x('F Y', 'Shuoshuo archive month format', 'sakurairo'));
             $is_new_month = ($this_year_month !== $current_year_month);
             $current_year_month = $this_year_month;
 
@@ -48,11 +49,11 @@ $max_pages = $wp_query->max_num_pages;
                 <div class="timeline-content">
                     <div class="timeline-meta">
                         <div class="timeline-avatar">
-                            <img src="<?php echo esc_url(get_avatar_profile_url(get_the_author_meta('ID'))); ?>" alt="" width="36" height="36">
+                            <img src="<?php echo esc_url(get_avatar_url(get_the_author_meta('ID'), array('size' => 36))); ?>" alt="" width="36" height="36">
                         </div>
                         <div>
                             <span class="timeline-author"><?php the_author(); ?></span>
-                            <span class="timeline-date"><?php the_time('n月j日 H:i'); ?></span>
+                            <span class="timeline-date"><?php echo esc_html(get_the_time(_x('M j, H:i', 'Shuoshuo timestamp format', 'sakurairo'))); ?></span>
                         </div>
                     </div>
                     <?php if (!empty($text_content)): ?>
@@ -75,12 +76,12 @@ $max_pages = $wp_query->max_num_pages;
         <?php endwhile; ?>
     </div>
 
-    <?php if ($max_pages > 1): ?>
+    <?php if ($current_page < $max_pages): ?>
     <div id="shuoshuo-loadmore" style="text-align:center;padding:30px 0;">
-        <span id="shuoshuo-loadmore-btn" style="display:inline-block;background:#667eea;color:#fff;padding:10px 28px;border-radius:24px;font-size:14px;cursor:pointer;">更早的说说</span>
+        <span id="shuoshuo-loadmore-btn" style="display:inline-block;background:#667eea;color:#fff;padding:10px 28px;border-radius:24px;font-size:14px;cursor:pointer;"><?php esc_html_e('Older Shuoshuo', 'sakurairo'); ?></span>
     </div>
     <?php endif; ?>
-    <div id="shuoshuo-end" style="text-align:center;padding:30px 0;display:none;color:#999;font-size:13px;">— 没有更多了 —</div>
+    <div id="shuoshuo-end" style="text-align:center;padding:30px 0;display:none;color:#999;font-size:13px;">— <?php esc_html_e('No more Shuoshuo', 'sakurairo'); ?> —</div>
 
     <!-- 图片灯箱 -->
     <div id="shuoshuo-lightbox" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.85);z-index:99999;cursor:pointer;align-items:center;justify-content:center;" onclick="this.style.display='none'">
@@ -94,19 +95,20 @@ $max_pages = $wp_query->max_num_pages;
     }
 
     (function(){
-        var page = 1, maxPage = <?php echo $max_pages; ?>, loading = false;
-        var month = '<?php echo esc_js($current_year_month); ?>';
+        var page = <?php echo $current_page; ?>, maxPage = <?php echo $max_pages; ?>, loading = false;
+        var month = <?php echo wp_json_encode($current_year_month); ?>;
         var btn = document.getElementById('shuoshuo-loadmore-btn');
         var endMsg = document.getElementById('shuoshuo-end');
         var wrap = document.getElementById('shuoshuo-loadmore');
         var timeline = document.getElementById('shuoshuo-timeline');
 
         if (!btn) return;
+        var loadMoreLabel = btn.textContent;
 
         btn.addEventListener('click', function() {
             if (loading || page >= maxPage) return;
             loading = true;
-            btn.textContent = '加载中...';
+            btn.textContent = <?php echo wp_json_encode(__('Loading...', 'sakurairo')); ?>;
             btn.style.opacity = '0.6';
 
             var xhr = new XMLHttpRequest();
@@ -126,7 +128,7 @@ $max_pages = $wp_query->max_num_pages;
                                 endMsg.style.display = 'block';
                                 wrap.style.display = 'none';
                             } else {
-                                btn.textContent = '更早的说说';
+                                btn.textContent = loadMoreLabel;
                                 btn.style.opacity = '1';
                             }
                         } else {
@@ -134,11 +136,11 @@ $max_pages = $wp_query->max_num_pages;
                             wrap.style.display = 'none';
                         }
                     } catch(e) {
-                        btn.textContent = '更早的说说';
+                        btn.textContent = loadMoreLabel;
                         btn.style.opacity = '1';
                     }
                 } else {
-                    btn.textContent = '更早的说说';
+                    btn.textContent = loadMoreLabel;
                     btn.style.opacity = '1';
                 }
             };
@@ -150,7 +152,7 @@ $max_pages = $wp_query->max_num_pages;
 <?php else : ?>
     <div style="text-align:center;padding:80px 0;color:#999;">
         <p style="font-size:48px;">📝</p>
-        <p>还没有说说~</p>
+        <p><?php esc_html_e('No shuoshuo found.', 'sakurairo'); ?></p>
     </div>
 <?php endif; ?>
 

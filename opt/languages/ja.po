@@ -1451,6 +1451,26 @@ msgstr "KuGouミュージック(利用できない場合あり)"
 msgid "QQ Music(may not be available)"
 msgstr "QQミュージック(利用できない場合があります)"
 
+#: options/theme-options.php:902
+msgid "Use Local Music Library"
+msgstr "ローカルの音楽ライブラリを使用"
+
+#: options/theme-options.php:903
+msgid "Play local audio files instead of the online source selected above."
+msgstr "上で選択したオンライン音源の代わりに、ローカルの音声ファイルを再生します。"
+
+#: options/theme-options.php:910
+msgid "Local Music Library Path"
+msgstr "ローカル音楽ライブラリのパス"
+
+#: options/theme-options.php:911
+msgid "Enter an absolute server path, e.g. /var/www/html/wp-content/bgm. Supported formats are MP3, FLAC, M4A, OGG and WAV. A matching .lrc file takes priority over embedded lyrics. Embedded artwork takes priority over a matching JPG, PNG or WebP file."
+msgstr "サーバー上の絶対パス（例：/var/www/html/wp-content/bgm）を入力してください。MP3、FLAC、M4A、OGG、WAV に対応しています。歌詞は同名の .lrc ファイルを優先し、なければ埋め込み歌詞を使います。カバー画像は埋め込み画像を優先し、なければ同名の JPG、PNG、WebP ファイルを使います。"
+
+#: options/theme-options.php:913
+msgid "Customize the playlist with playlist.json"
+msgstr "playlist.json でプレイリストをカスタマイズ"
+
 #: options/theme-options.php:898
 msgid "Use custom Meting API or playlist"
 msgstr "カスタム Meting API またはプレイリストを使用"
@@ -1666,6 +1686,14 @@ msgid ""
 msgstr ""
 "フロントエンドでライブ検索を有効にした後、Rest API を呼び出して 1 時間に 1 回"
 "キャッシュを更新します。api でキャッシュ時間を手動で設定できます.php"
+
+#: options/theme-options.php:1114
+msgid "Enable Search Content Preview"
+msgstr "検索結果のプレビューを有効にする"
+
+#: options/theme-options.php:1116
+msgid "Show preview text in live search results"
+msgstr "リアルタイム検索の結果に本文の抜粋を表示します。"
 
 #: options/theme-options.php:1093
 msgid "Live Search Comment Support"
@@ -3808,9 +3836,17 @@ msgstr "Vaptcha KEY"
 msgid "Fill in your Vaptcha KEY"
 msgstr "Vaptcha KEYを入力する"
 
-#: options/theme-options.php:3367
-msgid "Vaptcha Scene"
-msgstr "Vaptchaシーン"
+#: options/theme-options.php:3397
+msgid "Vaptcha Language"
+msgstr "Vaptcha の言語"
+
+#: options/theme-options.php:3400
+msgid "Simplified Chinese"
+msgstr "中国語（簡体字）"
+
+#: options/theme-options.php:3401
+msgid "English"
+msgstr "英語"
 
 #: options/theme-options.php:3383
 msgid "Turnstile Site Key"

@@ -595,7 +595,7 @@ function personal_local_music_rest(WP_REST_Request $request) {
         $lrc = personal_local_music_decode_entities($lrc);
         $lrc = personal_local_music_normalize_lrc($lrc);
         if ($lrc === '') {
-            $lrc = "[00:00.000]此歌曲暂无歌词，请您欣赏";
+            $lrc = '[00:00.000]' . __('No lyrics available for this track.', 'sakurairo');
         }
         $response = new WP_REST_Response();
         $response->set_headers(array(

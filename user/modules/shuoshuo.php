@@ -26,6 +26,16 @@ add_filter('register_post_type_args', function ($args, $post_type) {
     return $args;
 }, 10, 2);
 
+// 归档与“加载更多”必须使用相同的分页和排序，同一秒发布的说说按 ID 排序。
+function personal_shuoshuo_archive_args() {
+    return array(
+        'post_type'      => array('shuoshuo'),
+        'post_status'    => 'publish',
+        'posts_per_page' => 10,
+        'orderby'        => array('date' => 'DESC', 'ID' => 'DESC'),
+    );
+}
+
 /**
  * 前台查询：
  * - 说说归档：只出说说，走 archive-shuoshuo.php 时间轴
@@ -51,8 +61,13 @@ add_action('pre_get_posts', function ($query) {
     }
 
     if ($query->get('personal_is_shuoshuo_archive')) {
-        $query->set('post_type', array('shuoshuo'));
-        $query->set('posts_per_page', 10);
+        if ($query->is_post_type_archive()) {
+            foreach (personal_shuoshuo_archive_args() as $key => $value) {
+                $query->set($key, $value);
+            }
+        } else {
+            $query->set('post_type', array('shuoshuo'));
+        }
         return;
     }
 
@@ -71,16 +86,18 @@ add_action('pre_get_posts', function ($query) {
 
 add_action('admin_menu', function () {
     add_menu_page(
-        '说说',
-        '说说',
+        esc_html_x('Shuoshuo', 'admin menu', 'sakurairo'),
+        esc_html_x('Shuoshuo', 'admin menu', 'sakurairo'),
         'publish_posts',
         'shuoshuo-quick',
         'shuoshuo_quick_post_page',
         'dashicons-format-status',
         6
     );
-    add_submenu_page('shuoshuo-quick', '快速发送说说', '快速发送说说', 'publish_posts', 'shuoshuo-quick');
-    add_submenu_page('shuoshuo-quick', '管理说说', '管理说说', 'publish_posts', 'shuoshuo-manage', 'shuoshuo_manage_page');
+    $quick = esc_html__('Quick Post', 'sakurairo');
+    $manage = esc_html__('Manage Shuoshuo', 'sakurairo');
+    add_submenu_page('shuoshuo-quick', $quick, $quick, 'publish_posts', 'shuoshuo-quick');
+    add_submenu_page('shuoshuo-quick', $manage, $manage, 'publish_posts', 'shuoshuo-manage', 'shuoshuo_manage_page');
 });
 
 /**
@@ -128,9 +145,14 @@ function personal_shuoshuo_parse_content($raw) {
     );
 }
 
+function personal_shuoshuo_count_label($count) {
+    /* translators: %s: Number of Shuoshuo posts. */
+    return sprintf(_n('%s Shuoshuo post', '%s Shuoshuo posts', $count, 'sakurairo'), number_format_i18n($count));
+}
+
 function shuoshuo_quick_post_page() {
     if (!current_user_can('publish_posts')) {
-        wp_die('权限不足');
+        wp_die(esc_html__('You do not have permission to do this.', 'sakurairo'));
     }
 
     $message = '';
@@ -142,7 +164,7 @@ function shuoshuo_quick_post_page() {
         $images = array_slice($images, 0, 9);
 
         if (empty(trim($text)) && empty($images)) {
-            $error = '内容不能为空！';
+            $error = __('Enter some text or add an image.', 'sakurairo');
         } else {
             $post_id = wp_insert_post(array(
                 'post_type'    => 'shuoshuo',
@@ -151,15 +173,15 @@ function shuoshuo_quick_post_page() {
                 'post_title'   => '',
             ));
             if ($post_id) {
-                $message = '发布成功！';
+                $message = __('Shuoshuo published.', 'sakurairo');
             } else {
-                $error = '发布失败，请重试。';
+                $error = __('Could not publish Shuoshuo. Please try again.', 'sakurairo');
             }
         }
     }
     ?>
     <div class="wrap">
-        <h1>📝 快速发送说说</h1>
+        <h1>📝 <?php esc_html_e('Quick Post', 'sakurairo'); ?></h1>
         <?php if ($message): ?>
             <div class="notice notice-success"><p><?php echo esc_html($message); ?></p></div>
         <?php endif; ?>
@@ -168,17 +190,17 @@ function shuoshuo_quick_post_page() {
         <?php endif; ?>
         <form method="post" style="max-width: 700px; margin-top: 20px;">
             <?php wp_nonce_field('shuoshuo_quick_post'); ?>
-            <label style="font-weight:600;display:block;margin-bottom:6px;">文字内容</label>
-            <textarea name="shuoshuo_content" rows="5" style="width:100%;font-size:15px;padding:10px;border:1px solid #ddd;border-radius:4px;" placeholder="写点什么..."></textarea>
+            <label style="font-weight:600;display:block;margin-bottom:6px;"><?php esc_html_e('Text', 'sakurairo'); ?></label>
+            <textarea name="shuoshuo_content" rows="5" style="width:100%;font-size:15px;padding:10px;border:1px solid #ddd;border-radius:4px;" placeholder="<?php esc_attr_e('Write something...', 'sakurairo'); ?>"></textarea>
 
             <div style="margin-top:16px;">
-                <label style="font-weight:600;display:block;margin-bottom:6px;">图片（最多9张，填URL链接）</label>
+                <label style="font-weight:600;display:block;margin-bottom:6px;"><?php esc_html_e('Image URLs (up to 9)', 'sakurairo'); ?></label>
                 <div id="shuoshuo-image-fields"></div>
-                <button type="button" id="shuoshuo-add-img" class="button" style="margin-top:8px;">＋ 添加图片</button>
+                <button type="button" id="shuoshuo-add-img" class="button" style="margin-top:8px;">＋ <?php esc_html_e('Add Image', 'sakurairo'); ?></button>
             </div>
 
             <p style="margin-top: 20px;">
-                <input type="submit" name="shuoshuo_submit" class="button button-primary button-hero" value="发布说说" />
+                <input type="submit" name="shuoshuo_submit" class="button button-primary button-hero" value="<?php esc_attr_e('Publish Shuoshuo', 'sakurairo'); ?>" />
             </p>
         </form>
     </div>
@@ -199,7 +221,7 @@ function shuoshuo_quick_post_page() {
 
         addBtn.addEventListener('click', function() {
             if (container.children.length >= 9) {
-                alert('最多9张图片');
+                alert(<?php echo wp_json_encode(__('You can add up to 9 images.', 'sakurairo')); ?>);
                 return;
             }
             var row = document.createElement('div');
@@ -222,7 +244,7 @@ function shuoshuo_quick_post_page() {
 
 function shuoshuo_manage_page() {
     if (!current_user_can('publish_posts')) {
-        wp_die('权限不足');
+        wp_die(esc_html__('You do not have permission to do this.', 'sakurairo'));
     }
 
     if (isset($_POST['shuoshuo_bulk_delete']) && check_admin_referer('shuoshuo_manage')) {
@@ -237,7 +259,9 @@ function shuoshuo_manage_page() {
                 wp_delete_post($id, true);
                 $deleted++;
             }
-            echo '<div class="notice notice-success"><p>已删除 ' . esc_html($deleted) . ' 条说说。</p></div>';
+            /* translators: %s: Number of Shuoshuo posts deleted. */
+            $message = sprintf(_n('Deleted %s Shuoshuo post.', 'Deleted %s Shuoshuo posts.', $deleted, 'sakurairo'), number_format_i18n($deleted));
+            echo '<div class="notice notice-success"><p>' . esc_html($message) . '</p></div>';
         }
     }
 
@@ -254,17 +278,17 @@ function shuoshuo_manage_page() {
     $total_pages = $query->max_num_pages;
     ?>
     <div class="wrap">
-        <h1>管理说说 <a href="?page=shuoshuo-quick" class="page-title-action">发布新说说</a></h1>
-        <p style="color:#666;">共 <?php echo esc_html($total); ?> 条说说</p>
+        <h1><?php esc_html_e('Manage Shuoshuo', 'sakurairo'); ?> <a href="?page=shuoshuo-quick" class="page-title-action"><?php esc_html_e('Add New Shuoshuo', 'sakurairo'); ?></a></h1>
+        <p style="color:#666;"><?php echo esc_html(personal_shuoshuo_count_label($total)); ?></p>
         <form method="post" id="shuoshuo-manage-form">
             <?php wp_nonce_field('shuoshuo_manage'); ?>
             <table class="wp-list-table widefat fixed striped" style="max-width: 900px;">
                 <thead>
                     <tr>
                         <th style="width:40px;"><input type="checkbox" onclick="jQuery('.shuoshuo-cb').prop('checked',this.checked)"></th>
-                        <th>内容</th>
-                        <th style="width:160px;">发布时间</th>
-                        <th style="width:100px;">操作</th>
+                        <th><?php esc_html_e('Content', 'sakurairo'); ?></th>
+                        <th style="width:160px;"><?php esc_html_e('Published', 'sakurairo'); ?></th>
+                        <th style="width:100px;"><?php esc_html_e('Actions', 'sakurairo'); ?></th>
                     </tr>
                 </thead>
                 <tbody>
@@ -275,7 +299,7 @@ function shuoshuo_manage_page() {
                     $edit_imgs = $parsed['images'];
                     $preview = mb_strlen($text_only) > 100 ? mb_substr($text_only, 0, 100) . '...' : $text_only;
                     if (!empty($edit_imgs)) {
-                        $preview .= ' [图' . count($edit_imgs) . ']';
+                        $preview .= ' [' . sprintf(__('Images: %d', 'sakurairo'), count($edit_imgs)) . ']';
                     }
                     ?>
                     <tr id="shuoshuo-row-<?php the_ID(); ?>">
@@ -283,17 +307,17 @@ function shuoshuo_manage_page() {
                         <td class="shuoshuo-cell-content"><span class="shuoshuo-preview"><?php echo esc_html($preview); ?></span></td>
                         <td class="shuoshuo-cell-date"><?php echo esc_html(get_the_date('Y-m-d H:i')); ?></td>
                         <td>
-                            <a href="javascript:void(0)" class="shuoshuo-edit-btn" data-id="<?php the_ID(); ?>">快速编辑</a> |
-                            <a href="<?php echo esc_url(get_delete_post_link()); ?>" onclick="return confirm('确定删除？')">删除</a>
+                            <a href="javascript:void(0)" class="shuoshuo-edit-btn" data-id="<?php the_ID(); ?>"><?php esc_html_e('Quick Edit', 'sakurairo'); ?></a> |
+                            <a href="<?php echo esc_url(get_delete_post_link()); ?>" data-confirm="<?php esc_attr_e('Delete this Shuoshuo?', 'sakurairo'); ?>" onclick="return confirm(this.dataset.confirm)"><?php esc_html_e('Delete', 'sakurairo'); ?></a>
                         </td>
                     </tr>
                     <tr id="shuoshuo-edit-<?php the_ID(); ?>" class="shuoshuo-edit-row" style="display:none;">
                         <td colspan="4" style="padding:12px 16px;background:#f9f9f9;">
                             <div style="max-width:700px;">
-                                <label style="font-weight:600;display:block;margin-bottom:6px;">文字内容</label>
+                                <label style="font-weight:600;display:block;margin-bottom:6px;"><?php esc_html_e('Text', 'sakurairo'); ?></label>
                                 <textarea class="shuoshuo-edit-text" rows="3" style="width:100%;font-size:13px;padding:8px;border:1px solid #ddd;border-radius:4px;"><?php echo esc_textarea($text_only); ?></textarea>
                                 <div style="margin-top:10px;">
-                                    <label style="font-weight:600;display:block;margin-bottom:6px;">图片链接</label>
+                                    <label style="font-weight:600;display:block;margin-bottom:6px;"><?php esc_html_e('Image URLs', 'sakurairo'); ?></label>
                                     <div class="shuoshuo-edit-img-list">
                                         <?php $img_idx = 0; foreach ($edit_imgs as $url): $img_idx++; ?>
                                         <div style="display:flex;gap:6px;align-items:center;margin-bottom:4px;">
@@ -303,16 +327,16 @@ function shuoshuo_manage_page() {
                                         </div>
                                         <?php endforeach; ?>
                                     </div>
-                                    <button type="button" class="button shuoshuo-add-img-btn" data-id="<?php the_ID(); ?>" data-count="<?php echo count($edit_imgs); ?>" style="margin-top:4px;font-size:12px;">＋ 添加图片</button>
+                                    <button type="button" class="button shuoshuo-add-img-btn" data-id="<?php the_ID(); ?>" data-count="<?php echo count($edit_imgs); ?>" style="margin-top:4px;font-size:12px;">＋ <?php esc_html_e('Add Image', 'sakurairo'); ?></button>
                                 </div>
                                 <div style="display:flex;gap:12px;align-items:center;margin-top:12px;flex-wrap:wrap;">
                                     <div>
-                                        <label style="font-weight:600;">发布时间</label>
+                                        <label style="font-weight:600;"><?php esc_html_e('Published', 'sakurairo'); ?></label>
                                         <input type="datetime-local" class="shuoshuo-edit-date" value="<?php echo esc_attr(get_the_date('Y-m-d\TH:i')); ?>" style="padding:6px 8px;border:1px solid #ddd;border-radius:4px;">
                                     </div>
                                     <div style="display:flex;gap:8px;align-items:flex-end;margin-left:auto;">
-                                        <button type="button" class="button button-primary shuoshuo-save-btn" data-id="<?php the_ID(); ?>">保存</button>
-                                        <button type="button" class="button shuoshuo-cancel-btn" data-id="<?php the_ID(); ?>">取消</button>
+                                        <button type="button" class="button button-primary shuoshuo-save-btn" data-id="<?php the_ID(); ?>"><?php esc_html_e('Save', 'sakurairo'); ?></button>
+                                        <button type="button" class="button shuoshuo-cancel-btn" data-id="<?php the_ID(); ?>"><?php esc_html_e('Cancel', 'sakurairo'); ?></button>
                                         <span class="shuoshuo-save-status" id="shuoshuo-status-<?php the_ID(); ?>" style="font-size:12px;color:#46b450;margin-left:8px;"></span>
                                     </div>
                                 </div>
@@ -320,12 +344,12 @@ function shuoshuo_manage_page() {
                         </td>
                     </tr>
                 <?php endwhile; else: ?>
-                    <tr><td colspan="4" style="text-align:center;padding:30px;">还没有说说，去<a href="?page=shuoshuo-quick">发布</a>一条吧~</td></tr>
+                    <tr><td colspan="4" style="text-align:center;padding:30px;"><?php esc_html_e('No shuoshuo found.', 'sakurairo'); ?> <a href="?page=shuoshuo-quick"><?php esc_html_e('Add New Shuoshuo', 'sakurairo'); ?></a></td></tr>
                 <?php endif; wp_reset_postdata(); ?>
                 </tbody>
             </table>
             <p style="margin-top:15px;">
-                <input type="submit" name="shuoshuo_bulk_delete" class="button" value="批量删除选中" onclick="return confirm('确定删除选中的说说？')">
+                <input type="submit" name="shuoshuo_bulk_delete" class="button" value="<?php esc_attr_e('Delete Selected', 'sakurairo'); ?>" data-confirm="<?php esc_attr_e('Delete the selected Shuoshuo posts?', 'sakurairo'); ?>" onclick="return confirm(this.dataset.confirm)">
             </p>
         </form>
         <?php if ($total_pages > 1): ?>
@@ -360,7 +384,7 @@ function shuoshuo_manage_page() {
         $(document).on('click', '.shuoshuo-add-img-btn', function() {
             var list = $(this).siblings('.shuoshuo-edit-img-list');
             var cnt = list.find('input').length;
-            if (cnt >= 9) { alert('最多9张'); return; }
+            if (cnt >= 9) { alert(<?php echo wp_json_encode(__('You can add up to 9 images.', 'sakurairo')); ?>); return; }
             var num = cnt + 1;
             list.append('<div style="display:flex;gap:6px;align-items:center;margin-bottom:4px;">' +
                 '<span class="shuoshuo-img-idx" style="color:#999;font-size:12px;min-width:24px;">#' + num + '</span>' +
@@ -385,7 +409,8 @@ function shuoshuo_manage_page() {
                 if (v) imgs.push(v);
             });
 
-            btn.prop('disabled', true).text('保存中...');
+            var saveLabel = btn.text();
+            btn.prop('disabled', true).text(<?php echo wp_json_encode(__('Saving...', 'sakurairo')); ?>);
             status.text('');
 
             $.post('<?php echo esc_js(admin_url('admin-ajax.php')); ?>', {
@@ -396,13 +421,13 @@ function shuoshuo_manage_page() {
                 date: date,
                 _wpnonce: '<?php echo esc_js(wp_create_nonce('shuoshuo_inline_save')); ?>'
             }, function(res) {
-                btn.prop('disabled', false).text('保存');
+                btn.prop('disabled', false).text(saveLabel);
                 if (res.success) {
-                    status.text('✓ 已保存').css('color', '#46b450');
+                    status.text('✓ ' + <?php echo wp_json_encode(__('Saved', 'sakurairo')); ?>).css('color', '#46b450');
                     setTimeout(function() {
                         var preview = text.trim();
                         if (preview.length > 100) preview = preview.substring(0, 100) + '...';
-                        if (imgs.length) preview += ' [图' + imgs.length + ']';
+                        if (imgs.length) preview += ' [' + <?php echo wp_json_encode(__('Images: %d', 'sakurairo')); ?>.replace('%d', imgs.length) + ']';
                         $('#shuoshuo-row-' + id + ' .shuoshuo-preview').text(preview);
                         var d = new Date(date);
                         var m = d.getMonth() + 1, dy = d.getDate();
@@ -412,11 +437,11 @@ function shuoshuo_manage_page() {
                         $('#shuoshuo-row-' + id).show();
                     }, 600);
                 } else {
-                    status.text('✗ 保存失败').css('color', '#dc3232');
+                    status.text('✗ ' + <?php echo wp_json_encode(__('Save failed!', 'sakurairo')); ?>).css('color', '#dc3232');
                 }
             }).fail(function() {
-                btn.prop('disabled', false).text('保存');
-                status.text('✗ 网络错误').css('color', '#dc3232');
+                btn.prop('disabled', false).text(saveLabel);
+                status.text('✗ ' + <?php echo wp_json_encode(__('Network error', 'sakurairo')); ?>).css('color', '#dc3232');
             });
         });
     });
@@ -430,14 +455,7 @@ function shuoshuo_load_more() {
     $paged = isset($_POST['paged']) ? max(1, intval($_POST['paged'])) : 1;
     $current_month = isset($_POST['current_month']) ? sanitize_text_field(wp_unslash($_POST['current_month'])) : '';
 
-    $query = new WP_Query(array(
-        'post_type'      => 'shuoshuo',
-        'post_status'    => 'publish',
-        'posts_per_page' => 20,
-        'paged'          => $paged,
-        'orderby'        => 'date',
-        'order'          => 'DESC',
-    ));
+    $query = new WP_Query(personal_shuoshuo_archive_args() + array('paged' => $paged));
     $html = '';
     $last_month = $current_month;
 
@@ -445,7 +463,7 @@ function shuoshuo_load_more() {
         ob_start();
         while ($query->have_posts()) {
             $query->the_post();
-            $this_year_month = get_the_date('Y年n月');
+            $this_year_month = get_the_date(_x('F Y', 'Shuoshuo archive month format', 'sakurairo'));
             $is_new_month = ($this_year_month !== $current_month);
             $current_month = $this_year_month;
             $last_month = $this_year_month;
@@ -462,11 +480,11 @@ function shuoshuo_load_more() {
                 <div class="timeline-content">
                     <div class="timeline-meta">
                         <div class="timeline-avatar">
-                            <img src="<?php echo esc_url(get_avatar_profile_url(get_the_author_meta('ID'))); ?>" alt="" width="36" height="36">
+                            <img src="<?php echo esc_url(get_avatar_url(get_the_author_meta('ID'), array('size' => 36))); ?>" alt="" width="36" height="36">
                         </div>
                         <div>
                             <span class="timeline-author"><?php the_author(); ?></span>
-                            <span class="timeline-date"><?php the_time('n月j日 H:i'); ?></span>
+                            <span class="timeline-date"><?php echo esc_html(get_the_time(_x('M j, H:i', 'Shuoshuo timestamp format', 'sakurairo'))); ?></span>
                         </div>
                     </div>
                     <?php if (!empty($text_content)): ?>
@@ -503,14 +521,14 @@ add_action('wp_ajax_nopriv_shuoshuo_load_more', 'shuoshuo_load_more');
 
 function shuoshuo_inline_save() {
     if (!current_user_can('publish_posts')) {
-        wp_send_json_error('权限不足');
+        wp_send_json_error(__('You do not have permission to do this.', 'sakurairo'));
     }
     check_ajax_referer('shuoshuo_inline_save');
 
     $id = isset($_POST['id']) ? intval($_POST['id']) : 0;
     $post = get_post($id);
     if (!$post || $post->post_type !== 'shuoshuo' || !current_user_can('edit_post', $id)) {
-        wp_send_json_error('权限不足');
+        wp_send_json_error(__('You do not have permission to do this.', 'sakurairo'));
     }
     $text = isset($_POST['text']) ? wp_kses_post(wp_unslash($_POST['text'])) : '';
     $images = isset($_POST['images']) ? array_map('esc_url_raw', array_filter((array) wp_unslash($_POST['images']))) : array();

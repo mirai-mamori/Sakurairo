@@ -35,7 +35,7 @@ add_action('personal_archive_page_footer', function () {
         <a href="<?php echo $url; ?>"
            style="display:inline-block;padding:6px 18px;border-radius:16px;font-size:12px;color:#999;background:rgba(0,0,0,0.03);text-decoration:none;transition:all 0.2s;"
            onmouseover="this.style.color='#667eea';this.style.background='rgba(102,126,234,0.08)'"
-           onmouseout="this.style.color='#999';this.style.background='rgba(0,0,0,0.03)'">🔄 刷新归档</a>
+           onmouseout="this.style.color='#999';this.style.background='rgba(0,0,0,0.03)'">🔄 <?php esc_html_e('Refresh Archive', 'sakurairo'); ?></a>
     </div>
     <?php
 });

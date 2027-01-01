@@ -388,6 +388,7 @@ msgid "Shuoshuo"
 msgstr ""
 
 #: functions.php:285
+#: user/modules/shuoshuo.php:89 user/modules/shuoshuo.php:90
 msgctxt "admin menu"
 msgid "Shuoshuo"
 msgstr ""
@@ -403,6 +404,7 @@ msgid "Add New"
 msgstr ""
 
 #: functions.php:288
+#: user/modules/shuoshuo.php:281 user/modules/shuoshuo.php:347
 msgid "Add New Shuoshuo"
 msgstr ""
 
@@ -431,6 +433,7 @@ msgid "Parent Shuoshuo:"
 msgstr ""
 
 #: functions.php:295
+#: archive-shuoshuo.php:155 user/modules/shuoshuo.php:347
 msgid "No shuoshuo found."
 msgstr ""
 
@@ -985,6 +988,7 @@ msgid "Attempting to save test data to post %d..."
 msgstr ""
 
 #: inc/chatgpt/aigc-manage.php:59
+#: user/modules/shuoshuo.php:440
 msgid "Save failed!"
 msgstr ""
 
@@ -1132,6 +1136,7 @@ msgstr ""
 
 #: inc/chatgpt/aigc-manage.php:163 inc/chatgpt/aigc-manage.php:255
 #: inc/link-status.php:108
+#: user/modules/shuoshuo.php:291
 msgid "Actions"
 msgstr ""
 
@@ -1201,6 +1206,7 @@ msgid "Save Annotations"
 msgstr ""
 
 #: inc/chatgpt/aigc-manage.php:283 inc/chatgpt/aigc-manage.php:318
+#: user/modules/shuoshuo.php:311
 msgid "Delete"
 msgstr ""
 
@@ -1869,6 +1875,154 @@ msgstr ""
 
 #: user/page-timearchive.php:621
 msgid "Posts"
+msgstr ""
+
+#: archive-shuoshuo.php:28 user/modules/shuoshuo.php:466
+msgctxt "Shuoshuo archive month format"
+msgid "F Y"
+msgstr ""
+
+#: archive-shuoshuo.php:56 user/modules/shuoshuo.php:487
+msgctxt "Shuoshuo timestamp format"
+msgid "M j, H:i"
+msgstr ""
+
+#: archive-shuoshuo.php:81
+msgid "Older Shuoshuo"
+msgstr ""
+
+#: archive-shuoshuo.php:84
+msgid "No more Shuoshuo"
+msgstr ""
+
+#: archive-shuoshuo.php:111
+msgid "Loading..."
+msgstr ""
+
+#: user/modules/archive-cache.php:38
+msgid "Refresh Archive"
+msgstr ""
+
+#: user/modules/local-music.php:598
+msgid "No lyrics available for this track."
+msgstr ""
+
+#: user/modules/shuoshuo.php:97 user/modules/shuoshuo.php:184
+msgid "Quick Post"
+msgstr ""
+
+#: user/modules/shuoshuo.php:98 user/modules/shuoshuo.php:281
+msgid "Manage Shuoshuo"
+msgstr ""
+
+#. translators: %s: Number of Shuoshuo posts.
+#: user/modules/shuoshuo.php:150
+#, php-format
+msgid "%s Shuoshuo post"
+msgid_plural "%s Shuoshuo posts"
+msgstr[0] ""
+msgstr[1] ""
+
+#: user/modules/shuoshuo.php:155 user/modules/shuoshuo.php:247
+#: user/modules/shuoshuo.php:524 user/modules/shuoshuo.php:531
+msgid "You do not have permission to do this."
+msgstr ""
+
+#: user/modules/shuoshuo.php:167
+msgid "Enter some text or add an image."
+msgstr ""
+
+#: user/modules/shuoshuo.php:176
+msgid "Shuoshuo published."
+msgstr ""
+
+#: user/modules/shuoshuo.php:178
+msgid "Could not publish Shuoshuo. Please try again."
+msgstr ""
+
+#: user/modules/shuoshuo.php:193 user/modules/shuoshuo.php:317
+msgid "Text"
+msgstr ""
+
+#: user/modules/shuoshuo.php:194
+msgid "Write something..."
+msgstr ""
+
+#: user/modules/shuoshuo.php:197
+msgid "Image URLs (up to 9)"
+msgstr ""
+
+#: user/modules/shuoshuo.php:199 user/modules/shuoshuo.php:330
+msgid "Add Image"
+msgstr ""
+
+#: user/modules/shuoshuo.php:203
+msgid "Publish Shuoshuo"
+msgstr ""
+
+#: user/modules/shuoshuo.php:224 user/modules/shuoshuo.php:387
+msgid "You can add up to 9 images."
+msgstr ""
+
+#. translators: %s: Number of Shuoshuo posts deleted.
+#: user/modules/shuoshuo.php:263
+#, php-format
+msgid "Deleted %s Shuoshuo post."
+msgid_plural "Deleted %s Shuoshuo posts."
+msgstr[0] ""
+msgstr[1] ""
+
+#: user/modules/shuoshuo.php:289
+msgid "Content"
+msgstr ""
+
+#: user/modules/shuoshuo.php:290 user/modules/shuoshuo.php:334
+msgid "Published"
+msgstr ""
+
+#: user/modules/shuoshuo.php:302 user/modules/shuoshuo.php:430
+#, php-format
+msgid "Images: %d"
+msgstr ""
+
+#: user/modules/shuoshuo.php:310
+msgid "Quick Edit"
+msgstr ""
+
+#: user/modules/shuoshuo.php:311
+msgid "Delete this Shuoshuo?"
+msgstr ""
+
+#: user/modules/shuoshuo.php:320
+msgid "Image URLs"
+msgstr ""
+
+#: user/modules/shuoshuo.php:338
+msgid "Save"
+msgstr ""
+
+#: user/modules/shuoshuo.php:339
+msgid "Cancel"
+msgstr ""
+
+#: user/modules/shuoshuo.php:352
+msgid "Delete Selected"
+msgstr ""
+
+#: user/modules/shuoshuo.php:352
+msgid "Delete the selected Shuoshuo posts?"
+msgstr ""
+
+#: user/modules/shuoshuo.php:413
+msgid "Saving..."
+msgstr ""
+
+#: user/modules/shuoshuo.php:426
+msgid "Saved"
+msgstr ""
+
+#: user/modules/shuoshuo.php:444
+msgid "Network error"
 msgstr ""
 
 #. Theme Name of the plugin/theme

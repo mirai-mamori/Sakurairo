@@ -2425,8 +2425,8 @@ h1.main-title {
   width: 100%;
 }
 
-.prev,
-.next {
+.slider-container .prev,
+.slider-container .next {
   width: 35px;
   height: 35px;
   cursor: pointer;
@@ -2435,6 +2435,7 @@ h1.main-title {
 }
 
 .slider-wrapper {
+  min-width: 0;
   flex-grow: 1;
 }
 

@@ -397,6 +397,7 @@ msgid "Shuoshuo"
 msgstr "ツイート"
 
 #: functions.php:285
+#: user/modules/shuoshuo.php:89 user/modules/shuoshuo.php:90
 msgctxt "admin menu"
 msgid "Shuoshuo"
 msgstr "ツイート"
@@ -412,6 +413,7 @@ msgid "Add New"
 msgstr "新規追加"
 
 #: functions.php:288
+#: user/modules/shuoshuo.php:281 user/modules/shuoshuo.php:347
 msgid "Add New Shuoshuo"
 msgstr "新しいツイートを追加"
 
@@ -440,6 +442,7 @@ msgid "Parent Shuoshuo:"
 msgstr "ペアレントツイート"
 
 #: functions.php:295
+#: archive-shuoshuo.php:155 user/modules/shuoshuo.php:347
 msgid "No shuoshuo found."
 msgstr "ツイートは見つからなかった。"
 
@@ -1029,6 +1032,7 @@ msgid "Attempting to save test data to post %d..."
 msgstr "テスト・データをポスト %d に保存しようとしています。"
 
 #: inc/chatgpt/aigc-manage.php:59
+#: user/modules/shuoshuo.php:440
 msgid "Save failed!"
 msgstr "保存に失敗しました！"
 
@@ -1181,6 +1185,7 @@ msgstr "注釈数"
 
 #: inc/chatgpt/aigc-manage.php:163 inc/chatgpt/aigc-manage.php:255
 #: inc/link-status.php:108
+#: user/modules/shuoshuo.php:291
 msgid "Actions"
 msgstr "操作"
 
@@ -1250,6 +1255,7 @@ msgid "Save Annotations"
 msgstr "注釈の保存"
 
 #: inc/chatgpt/aigc-manage.php:283 inc/chatgpt/aigc-manage.php:318
+#: user/modules/shuoshuo.php:311
 msgid "Delete"
 msgstr "削除"
 
@@ -1933,6 +1939,152 @@ msgstr "認証コード"
 #: user/page-timearchive.php:621
 msgid "Posts"
 msgstr "投稿"
+
+#: archive-shuoshuo.php:28 user/modules/shuoshuo.php:466
+msgctxt "Shuoshuo archive month format"
+msgid "F Y"
+msgstr "Y年n月"
+
+#: archive-shuoshuo.php:56 user/modules/shuoshuo.php:487
+msgctxt "Shuoshuo timestamp format"
+msgid "M j, H:i"
+msgstr "n月j日 H:i"
+
+#: archive-shuoshuo.php:81
+msgid "Older Shuoshuo"
+msgstr "以前のツイート"
+
+#: archive-shuoshuo.php:84
+msgid "No more Shuoshuo"
+msgstr "これ以上ツイートはありません"
+
+#: archive-shuoshuo.php:111
+msgid "Loading..."
+msgstr "読み込み中…"
+
+#: user/modules/archive-cache.php:38
+msgid "Refresh Archive"
+msgstr "アーカイブを更新"
+
+#: user/modules/local-music.php:598
+msgid "No lyrics available for this track."
+msgstr "この曲には歌詞がありません。"
+
+#: user/modules/shuoshuo.php:97 user/modules/shuoshuo.php:184
+msgid "Quick Post"
+msgstr "クイック投稿"
+
+#: user/modules/shuoshuo.php:98 user/modules/shuoshuo.php:281
+msgid "Manage Shuoshuo"
+msgstr "ツイートを管理"
+
+#. translators: %s: Number of Shuoshuo posts.
+#: user/modules/shuoshuo.php:150
+#, php-format
+msgid "%s Shuoshuo post"
+msgid_plural "%s Shuoshuo posts"
+msgstr[0] "ツイート %s 件"
+
+#: user/modules/shuoshuo.php:155 user/modules/shuoshuo.php:247
+#: user/modules/shuoshuo.php:524 user/modules/shuoshuo.php:531
+msgid "You do not have permission to do this."
+msgstr "この操作を行う権限がありません。"
+
+#: user/modules/shuoshuo.php:167
+msgid "Enter some text or add an image."
+msgstr "テキストを入力するか、画像を追加してください。"
+
+#: user/modules/shuoshuo.php:176
+msgid "Shuoshuo published."
+msgstr "ツイートを投稿しました。"
+
+#: user/modules/shuoshuo.php:178
+msgid "Could not publish Shuoshuo. Please try again."
+msgstr "ツイートを投稿できませんでした。もう一度お試しください。"
+
+#: user/modules/shuoshuo.php:193 user/modules/shuoshuo.php:317
+msgid "Text"
+msgstr "本文"
+
+#: user/modules/shuoshuo.php:194
+msgid "Write something..."
+msgstr "いまどうしてる？"
+
+#: user/modules/shuoshuo.php:197
+msgid "Image URLs (up to 9)"
+msgstr "画像の URL（最大9枚）"
+
+#: user/modules/shuoshuo.php:199 user/modules/shuoshuo.php:330
+msgid "Add Image"
+msgstr "画像を追加"
+
+#: user/modules/shuoshuo.php:203
+msgid "Publish Shuoshuo"
+msgstr "ツイートを投稿"
+
+#: user/modules/shuoshuo.php:224 user/modules/shuoshuo.php:387
+msgid "You can add up to 9 images."
+msgstr "画像は9枚まで追加できます。"
+
+#. translators: %s: Number of Shuoshuo posts deleted.
+#: user/modules/shuoshuo.php:263
+#, php-format
+msgid "Deleted %s Shuoshuo post."
+msgid_plural "Deleted %s Shuoshuo posts."
+msgstr[0] "ツイートを %s 件削除しました。"
+
+#: user/modules/shuoshuo.php:289
+msgid "Content"
+msgstr "内容"
+
+#: user/modules/shuoshuo.php:290 user/modules/shuoshuo.php:334
+msgid "Published"
+msgstr "公開日時"
+
+#: user/modules/shuoshuo.php:302 user/modules/shuoshuo.php:430
+#, php-format
+msgid "Images: %d"
+msgstr "画像%d枚"
+
+#: user/modules/shuoshuo.php:310
+msgid "Quick Edit"
+msgstr "クイック編集"
+
+#: user/modules/shuoshuo.php:311
+msgid "Delete this Shuoshuo?"
+msgstr "このツイートを削除しますか？"
+
+#: user/modules/shuoshuo.php:320
+msgid "Image URLs"
+msgstr "画像の URL"
+
+#: user/modules/shuoshuo.php:338
+msgid "Save"
+msgstr "保存"
+
+#: user/modules/shuoshuo.php:339
+msgid "Cancel"
+msgstr "キャンセル"
+
+#: user/modules/shuoshuo.php:352
+msgid "Delete Selected"
+msgstr "選択した項目を削除"
+
+#: user/modules/shuoshuo.php:352
+msgid "Delete the selected Shuoshuo posts?"
+msgstr "選択したツイートを削除しますか？"
+
+#: user/modules/shuoshuo.php:413
+msgid "Saving..."
+msgstr "保存中…"
+
+#: user/modules/shuoshuo.php:426
+msgid "Saved"
+msgstr "保存しました"
+
+#: user/modules/shuoshuo.php:444
+msgid "Network error"
+msgstr "ネットワークエラー"
 
 #. Theme Name of the plugin/theme
 msgid "Sakurairo"

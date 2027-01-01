@@ -899,16 +899,18 @@ $prefix = 'iro_options';
       array(
         'id' => 'aplayer_use_local',
         'type' => 'switcher',
-        'title' => '使用本地曲库',
-        'label' => '开启后播放本地音频，忽略上方在线歌源',
+        'title' => __('Use Local Music Library','sakurairo_csf'),
+        'label' => __('Play local audio files instead of the online source selected above.','sakurairo_csf'),
         'default' => false,
       ),
 
       array(
         'id' => 'local_music_dir',
         'type' => 'text',
-        'title' => '本地音乐库路径',
-        'desc' => '服务器绝对路径，例如 /var/www/html/wp-content/bgm。支持 mp3/flac/m4a/ogg/wav；同名 .lrc 为歌词，其次读内嵌标签；封面优先内嵌标签，再同名图（jpg/png/webp）；可选 <a href="' . esc_url(get_template_directory_uri() . '/user/modules/PLAYLIST.html') . '" target="_blank" rel="noopener">playlist.json 自定义列表</a>。',
+        'title' => __('Local Music Library Path','sakurairo_csf'),
+        'desc' => esc_html__('Enter an absolute server path, e.g. /var/www/html/wp-content/bgm. Supported formats are MP3, FLAC, M4A, OGG and WAV. A matching .lrc file takes priority over embedded lyrics. Embedded artwork takes priority over a matching JPG, PNG or WebP file.', 'sakurairo_csf')
+          . ' <a href="' . esc_url(get_template_directory_uri() . '/user/modules/PLAYLIST.html') . '" target="_blank" rel="noopener">'
+          . esc_html__('Customize the playlist with playlist.json', 'sakurairo_csf') . '</a>',
         'default' => '/var/www/html/wp-content/bgm',
         'dependency' => array( 'aplayer_use_local', '==', 'true', '', 'true' ),
       ),

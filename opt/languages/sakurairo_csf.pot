@@ -1325,6 +1325,26 @@ msgstr ""
 msgid "QQ Music(may not be available)"
 msgstr ""
 
+#: options/theme-options.php:902
+msgid "Use Local Music Library"
+msgstr ""
+
+#: options/theme-options.php:903
+msgid "Play local audio files instead of the online source selected above."
+msgstr ""
+
+#: options/theme-options.php:910
+msgid "Local Music Library Path"
+msgstr ""
+
+#: options/theme-options.php:911
+msgid "Enter an absolute server path, e.g. /var/www/html/wp-content/bgm. Supported formats are MP3, FLAC, M4A, OGG and WAV. A matching .lrc file takes priority over embedded lyrics. Embedded artwork takes priority over a matching JPG, PNG or WebP file."
+msgstr ""
+
+#: options/theme-options.php:913
+msgid "Customize the playlist with playlist.json"
+msgstr ""
+
 #: options/theme-options.php:898
 msgid "Use custom Meting API or playlist"
 msgstr ""
@@ -1496,6 +1516,14 @@ msgstr ""
 msgid ""
 "After turning on the live search in the frontend, call Rest API to update the cache once an hour. You can set the cache time manually "
 "in api.php"
+msgstr ""
+
+#: options/theme-options.php:1114
+msgid "Enable Search Content Preview"
+msgstr ""
+
+#: options/theme-options.php:1116
+msgid "Show preview text in live search results"
 msgstr ""
 
 #: options/theme-options.php:1093
@@ -3280,8 +3308,16 @@ msgstr ""
 msgid "Fill in your Vaptcha KEY"
 msgstr ""
 
-#: options/theme-options.php:3362
-msgid "Vaptcha Scene"
+#: options/theme-options.php:3397
+msgid "Vaptcha Language"
+msgstr ""
+
+#: options/theme-options.php:3400
+msgid "Simplified Chinese"
+msgstr ""
+
+#: options/theme-options.php:3401
+msgid "English"
 msgstr ""
 
 #: options/theme-options.php:3378

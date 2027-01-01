@@ -387,6 +387,7 @@ msgid "Shuoshuo"
 msgstr "说说"
 
 #: functions.php:285
+#: user/modules/shuoshuo.php:89 user/modules/shuoshuo.php:90
 msgctxt "admin menu"
 msgid "Shuoshuo"
 msgstr "说说"
@@ -402,6 +403,7 @@ msgid "Add New"
 msgstr "添加"
 
 #: functions.php:288
+#: user/modules/shuoshuo.php:281 user/modules/shuoshuo.php:347
 msgid "Add New Shuoshuo"
 msgstr "添加新说说"
 
@@ -430,6 +432,7 @@ msgid "Parent Shuoshuo:"
 msgstr "父级说说:"
 
 #: functions.php:295
+#: archive-shuoshuo.php:155 user/modules/shuoshuo.php:347
 msgid "No shuoshuo found."
 msgstr "这里没有说说。"
 
@@ -1022,6 +1025,7 @@ msgid "Attempting to save test data to post %d..."
 msgstr "正在尝试将测试数据保存到 %d..."
 
 #: inc/chatgpt/aigc-manage.php:73
+#: user/modules/shuoshuo.php:440
 msgid "Save failed!"
 msgstr "保存失败！"
 
@@ -1142,6 +1146,7 @@ msgstr "注释数量"
 
 #: inc/chatgpt/aigc-manage.php:169 inc/chatgpt/aigc-manage.php:261
 #: inc/chatgpt/aigc-manage.php:713 inc/link-status.php:108
+#: user/modules/shuoshuo.php:291
 msgid "Actions"
 msgstr "操作"
 
@@ -1212,6 +1217,7 @@ msgstr "保存注释"
 
 #: inc/chatgpt/aigc-manage.php:289 inc/chatgpt/aigc-manage.php:324
 #: inc/chatgpt/aigc-manage.php:736
+#: user/modules/shuoshuo.php:311
 msgid "Delete"
 msgstr "删除"
 
@@ -1372,10 +1378,9 @@ msgid "Save Summary"
 msgstr ""
 
 #: inc/chatgpt/aigc-manage.php:799
-#, fuzzy
-#| msgid "Uploading..."
+#: user/modules/shuoshuo.php:413
 msgid "Saving..."
-msgstr "上传中..."
+msgstr "保存中…"
 
 #: inc/chatgpt/aigc-manage.php:810
 #, fuzzy
@@ -2062,6 +2067,148 @@ msgstr "邮箱地址"
 #: user/page-links.php:575
 msgid "Verification Code"
 msgstr "验证码"
+
+#: archive-shuoshuo.php:28 user/modules/shuoshuo.php:466
+msgctxt "Shuoshuo archive month format"
+msgid "F Y"
+msgstr "Y年n月"
+
+#: archive-shuoshuo.php:56 user/modules/shuoshuo.php:487
+msgctxt "Shuoshuo timestamp format"
+msgid "M j, H:i"
+msgstr "n月j日 H:i"
+
+#: archive-shuoshuo.php:81
+msgid "Older Shuoshuo"
+msgstr "更早的说说"
+
+#: archive-shuoshuo.php:84
+msgid "No more Shuoshuo"
+msgstr "没有更多了"
+
+#: archive-shuoshuo.php:111
+msgid "Loading..."
+msgstr "加载中…"
+
+#: user/modules/archive-cache.php:38
+msgid "Refresh Archive"
+msgstr "刷新归档"
+
+#: user/modules/local-music.php:598
+msgid "No lyrics available for this track."
+msgstr "此歌曲暂无歌词，请您欣赏"
+
+#: user/modules/shuoshuo.php:97 user/modules/shuoshuo.php:184
+msgid "Quick Post"
+msgstr "快速发送说说"
+
+#: user/modules/shuoshuo.php:98 user/modules/shuoshuo.php:281
+msgid "Manage Shuoshuo"
+msgstr "管理说说"
+
+#. translators: %s: Number of Shuoshuo posts.
+#: user/modules/shuoshuo.php:150
+#, php-format
+msgid "%s Shuoshuo post"
+msgid_plural "%s Shuoshuo posts"
+msgstr[0] "共 %s 条说说"
+
+#: user/modules/shuoshuo.php:155 user/modules/shuoshuo.php:247
+#: user/modules/shuoshuo.php:524 user/modules/shuoshuo.php:531
+msgid "You do not have permission to do this."
+msgstr "你没有权限执行此操作。"
+
+#: user/modules/shuoshuo.php:167
+msgid "Enter some text or add an image."
+msgstr "请输入文字或添加图片。"
+
+#: user/modules/shuoshuo.php:176
+msgid "Shuoshuo published."
+msgstr "说说发布成功！"
+
+#: user/modules/shuoshuo.php:178
+msgid "Could not publish Shuoshuo. Please try again."
+msgstr "说说发布失败，请重试。"
+
+#: user/modules/shuoshuo.php:193 user/modules/shuoshuo.php:317
+msgid "Text"
+msgstr "文字内容"
+
+#: user/modules/shuoshuo.php:194
+msgid "Write something..."
+msgstr "写点什么…"
+
+#: user/modules/shuoshuo.php:197
+msgid "Image URLs (up to 9)"
+msgstr "图片链接（最多 9 张）"
+
+#: user/modules/shuoshuo.php:199 user/modules/shuoshuo.php:330
+msgid "Add Image"
+msgstr "添加图片"
+
+#: user/modules/shuoshuo.php:203
+msgid "Publish Shuoshuo"
+msgstr "发布说说"
+
+#: user/modules/shuoshuo.php:224 user/modules/shuoshuo.php:387
+msgid "You can add up to 9 images."
+msgstr "最多可添加 9 张图片。"
+
+#. translators: %s: Number of Shuoshuo posts deleted.
+#: user/modules/shuoshuo.php:263
+#, php-format
+msgid "Deleted %s Shuoshuo post."
+msgid_plural "Deleted %s Shuoshuo posts."
+msgstr[0] "已删除 %s 条说说。"
+
+#: user/modules/shuoshuo.php:289
+msgid "Content"
+msgstr "内容"
+
+#: user/modules/shuoshuo.php:290 user/modules/shuoshuo.php:334
+msgid "Published"
+msgstr "发布时间"
+
+#: user/modules/shuoshuo.php:302 user/modules/shuoshuo.php:430
+#, php-format
+msgid "Images: %d"
+msgstr "图%d"
+
+#: user/modules/shuoshuo.php:310
+msgid "Quick Edit"
+msgstr "快速编辑"
+
+#: user/modules/shuoshuo.php:311
+msgid "Delete this Shuoshuo?"
+msgstr "确定删除这条说说？"
+
+#: user/modules/shuoshuo.php:320
+msgid "Image URLs"
+msgstr "图片链接"
+
+#: user/modules/shuoshuo.php:338
+msgid "Save"
+msgstr "保存"
+
+#: user/modules/shuoshuo.php:339
+msgid "Cancel"
+msgstr "取消"
+
+#: user/modules/shuoshuo.php:352
+msgid "Delete Selected"
+msgstr "删除选中项"
+
+#: user/modules/shuoshuo.php:352
+msgid "Delete the selected Shuoshuo posts?"
+msgstr "确定删除选中的说说？"
+
+#: user/modules/shuoshuo.php:426
+msgid "Saved"
+msgstr "已保存"
+
+#: user/modules/shuoshuo.php:444
+msgid "Network error"
+msgstr "网络错误"
 
 #. Theme Name of the plugin/theme
 msgid "Sakurairo"
