@@ -867,9 +867,16 @@ nav .menu > li .sub-menu a {
   -webkit-transition: all 0.4s ease-in-out;
 }
 
+.header-user-avatar .header-user-menu {
+  width: max-content;
+  min-width: 110px;
+  max-width: 168px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
 .header-user-menu {
   position: absolute;
-  width: 110px;
   right: -105%;
   background: rgba(255, 255, 255, 0.9);
   top: 50px;
@@ -914,7 +921,7 @@ nav .menu > li .sub-menu a {
   display: block;
   padding: 6px 10px;
   margin: 2px 0;
-  width: 110px;
+  width: 100%;
   text-align: center;
   font-size: 13px;
   font-weight: var(--global-font-weight);
@@ -931,7 +938,7 @@ nav .menu > li .sub-menu a {
 .header-user-menu .user-menu-option {
   padding: 5px 0;
   border-radius: 0 0 4px 4px;
-  width: 130px;
+  width: 100%;
 }
 
 .site-content {

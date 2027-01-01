@@ -117,6 +117,14 @@ msgstr "導覽列用戶選單"
 msgid "It is on by default. The user avatar and menu will be displayed."
 msgstr "預設開啟，將顯示使用者頭像和選單"
 
+#: customizer.php:292
+msgid "Shuoshuo shortcut"
+msgstr "說說捷徑"
+
+#: customizer.php:293
+msgid "Show Quick Post in the user menu for people who can publish posts."
+msgstr "可發佈文章的使用者可透過使用者選單快速發佈說說。"
+
 #: customizer.php:293
 msgid "Nav Menu Search"
 msgstr "導航欄搜索"

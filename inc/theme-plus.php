@@ -385,20 +385,20 @@ function header_user_menu()
   global $current_user;
   wp_get_current_user();
   if (is_user_logged_in()) {
-    $ava = iro_opt('personal_avatar') ? iro_opt('personal_avatar') : get_avatar_url($current_user->user_email);
   ?>
-    <div class="header-user-avatar">
-      <img alt="header_user_avatar" src="<?php echo get_avatar_url($current_user->ID,  [64]);/*$ava;*/ ?>" width="35" height="35">
+    <div class="header-user-avatar" role="group" tabindex="0" aria-label="<?php echo esc_attr($current_user->display_name); ?>">
+      <img alt="" src="<?php echo esc_url(get_avatar_url($current_user->ID, ['size' => 64])); ?>" width="35" height="35">
       <div class="header-user-menu">
         <div class="header-user-name">
           <?php _e("Signed in as", "sakurairo") ?>
-          <div class="header-user-name-u"><?php echo $current_user->display_name; ?></div>
+          <div class="header-user-name-u"><?php echo esc_html($current_user->display_name); ?></div>
         </div>
         <div class="user-menu-option">
           <?php if (current_user_can('manage_options')) { ?>
             <a href="<?php bloginfo('url'); ?>/wp-admin/" target="_blank"><?php _e('Dashboard', 'sakurairo')/*管理中心*/ ?></a>
             <a href="<?php bloginfo('url'); ?>/wp-admin/post-new.php" target="_blank"><?php _e('New post', 'sakurairo')/*撰写文章*/ ?></a>
           <?php } ?>
+          <?php sakurairo_shuoshuo_menu_link(); ?>
           <a href="<?php bloginfo('url'); ?>/wp-admin/profile.php" target="_blank"><?php _e('Profile', 'sakurairo')/*个人资料*/ ?></a>
           <a href="<?php echo wp_logout_url(get_bloginfo('url')); ?>" target="_top" data-no-pjax><?php _e('Sign out', 'sakurairo')/*退出登录*/ ?></a>
         </div>

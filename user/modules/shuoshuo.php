@@ -82,6 +82,16 @@ add_action('pre_get_posts', function ($query) {
     }
 }, 20);
 
+// 桌面和移动端都使用说说快速发布页的权限和地址。
+function sakurairo_shuoshuo_menu_link() {
+    if (!iro_opt('nav_user_menu', true) || !iro_opt('nav_user_menu_shuoshuo', false) || !current_user_can('publish_posts')) {
+        return;
+    }
+    ?>
+    <a class="shuoshuo-quick-link" href="<?php echo esc_url(admin_url('admin.php?page=shuoshuo-quick')); ?>" target="_blank" rel="noopener" data-no-pjax><?php esc_html_e('New Shuoshuo', 'sakurairo'); ?></a>
+    <?php
+}
+
 // ========== 后台：说说管理 ==========
 
 add_action('admin_menu', function () {

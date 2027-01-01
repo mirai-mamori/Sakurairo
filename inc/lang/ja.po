@@ -118,6 +118,14 @@ msgstr "ナビゲーションバーのユーザーメニュー"
 msgid "It is on by default. The user avatar and menu will be displayed."
 msgstr "デフォルトで有効になっており、ユーザーアバターとメニューが表示されます"
 
+#: customizer.php:292
+msgid "Shuoshuo shortcut"
+msgstr "ツイートのショートカット"
+
+#: customizer.php:293
+msgid "Show Quick Post in the user menu for people who can publish posts."
+msgstr "記事を公開できるユーザーのメニューにツイートのクイック投稿を表示します。"
+
 #: customizer.php:293
 msgid "Nav Menu Search"
 msgstr "ナビメニュー検索"

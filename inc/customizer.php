@@ -287,6 +287,21 @@ $sections = [
 			],
 			[
 				'type'     => 'switch',
+				'settings' => 'nav_user_menu_shuoshuo',
+				'iro_key'  => 'nav_user_menu_shuoshuo',
+				'label'    => esc_html__( 'Shuoshuo shortcut', 'Sakurairo_C' ),
+				'description' => esc_html__( 'Show Quick Post in the user menu for people who can publish posts.', 'Sakurairo_C' ),
+				'default' => false,
+				'active_callback' => [
+					[
+						'setting'  => 'nav_user_menu',
+						'operator' => '==',
+						'value'    => true,
+					],
+				],
+			],
+			[
+				'type'     => 'switch',
 				'settings' => 'nav_menu_search',
 				'iro_key'  => 'nav_menu_search',
 				'label'    => esc_html__( 'Nav Menu Search', 'Sakurairo_C' ),
@@ -2282,7 +2297,7 @@ foreach ( $sections as $section ) {
 				$setting_id    = $args['settings'];
 				$iro_key       = $args['iro_key'];
 				$type_default  = $args['default'];
-				$iro_default   = $GLOBALS['iro_options'][$iro_key];
+				$iro_default   = $GLOBALS['iro_options'][$iro_key] ?? $type_default;
 				$iro_subkey    = isset( $args['iro_subkey'] ) ? $args['iro_subkey'] : '';
 
 				if ( ! isset( $args['transport'] ) ) { // 没设置预览方式的默认请求php渲染

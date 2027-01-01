@@ -569,6 +569,15 @@ $prefix = 'iro_options';
       ),
   
       array(
+        'id'    => 'nav_user_menu_shuoshuo',
+        'type'  => 'switcher',
+        'title' => __('Shuoshuo shortcut', 'sakurairo_csf'),
+        'label' => __('Show Quick Post in the user menu for people who can publish posts.', 'sakurairo_csf'),
+        'dependency' => array( 'nav_user_menu', '==', 'true', '', 'true' ),
+        'default' => false
+      ),
+
+      array(
         'id'     => 'unlisted_avatar',
         'type'  => 'upload',
         'title' => __('Nav Menu Unlisted User Avatar','sakurairo_csf'),

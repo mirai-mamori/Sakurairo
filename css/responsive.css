@@ -211,6 +211,9 @@
 .mo-user-name {
   font-weight: bold;
   font-size: 16px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  max-width: 8em;
 }
 
 /* 书签面板样式 */
@@ -277,8 +280,13 @@
   font-size: 1em;
   padding: 8px 4px;
   border-radius: 4px;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
   transition: color 0.3s, text-shadow 0.3s;
+}
+
+.mo_toc_panel .user-menu-option .shuoshuo-quick-link {
+  width: 100%;
 }
 
 .mo_toc_panel .user-menu-option a::after {

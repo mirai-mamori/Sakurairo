@@ -117,6 +117,14 @@ msgstr "导航栏用户菜单"
 msgid "It is on by default. The user avatar and menu will be displayed."
 msgstr "默认开启，会在导航栏显示用户头像和菜单"
 
+#: customizer.php:292
+msgid "Shuoshuo shortcut"
+msgstr "说说快捷入口"
+
+#: customizer.php:293
+msgid "Show Quick Post in the user menu for people who can publish posts."
+msgstr "允许发布文章的用户可从用户菜单快速发布说说。"
+
 #: customizer.php:293
 msgid "Nav Menu Search"
 msgstr "导航栏搜索"
