@@ -94,6 +94,93 @@ class IpLocation
     }
 
     /**
+     * 通过IP2Location.io接口获取IP地理位置
+     * 接口文档：https://www.ip2location.io/ip2location-documentation
+     * 免费方案需要署名，见设置项说明；未填入密钥时不会走到这里
+     *
+     * @return boolean 成功返回true，失败返回false
+     */
+    private function getIpLocationByIp2Location()
+    {
+        if (empty($this->ip)) {
+            return false;
+        }
+
+        // 检查速率限制，与IP-API的退避分开记录，避免两套接口互相影响
+        $isLimit = get_transient('ip_location_ip2location_rate_limit');
+        if ($isLimit) {
+            trigger_error('通过IP2Location.io获取IP地理位置：获取失败，超过接口速率限制', E_USER_WARNING);
+            return false;
+        }
+
+        $apiKey = trim((string) iro_opt('ip2location_api_key', ''));
+        if ($apiKey === '') {
+            trigger_error('通过IP2Location.io获取IP地理位置失败：未填写密钥', E_USER_WARNING);
+            return false;
+        }
+
+        $url = 'https://api.ip2location.io/?'
+            . http_build_query(array(
+                'key' => $apiKey,
+                'ip' => $this->ip,
+                'format' => 'json',
+            ));
+        $response = wp_remote_get($url, array('timeout' => 10));
+        // 检查响应
+        if (is_wp_error($response)) {
+            $errorMessage = $response->get_error_message();
+            trigger_error('通过IP2Location.io获取IP地理位置失败：' . $errorMessage, E_USER_WARNING);
+            return false;
+        }
+
+        $statusCode = (int) wp_remote_retrieve_response_code($response);
+        if ($statusCode === 429) {
+            // 次数用尽，有Retry-After就按它退避，没有就等十分钟
+            $retryAfter = (int) wp_remote_retrieve_header($response, 'retry-after');
+            set_transient('ip_location_ip2location_rate_limit', 'is_limit', $retryAfter > 0 ? $retryAfter : 10 * MINUTE_IN_SECONDS);
+            trigger_error('通过IP2Location.io获取IP地理位置失败：请求次数已用尽', E_USER_WARNING);
+            return false;
+        }
+
+        // 处理响应数据
+        $data = json_decode(wp_remote_retrieve_body($response), true);
+        if (!is_array($data)) {
+            trigger_error('通过IP2Location.io获取IP地理位置失败：返回的数据不是json格式', E_USER_WARNING);
+            return false;
+        }
+        if ($statusCode !== 200 || !empty($data['error'])) {
+            $message = $statusCode;
+            if (!empty($data['error']) && is_array($data['error'])) {
+                $message = isset($data['error']['error_message']) ? $data['error']['error_message'] : (isset($data['error']['error_code']) ? $data['error']['error_code'] : $statusCode);
+            }
+            trigger_error("通过IP2Location.io获取IP地理位置失败：$message", E_USER_WARNING);
+            return false;
+        }
+
+        $this->country = isset($data['country_name']) ? (string) $data['country_name'] : '';
+        $this->region = isset($data['region_name']) ? (string) $data['region_name'] : '';
+        $this->city = isset($data['city_name']) ? (string) $data['city_name'] : '';
+        return true;
+    }
+
+    /**
+     * 决定这次查询实际使用的接口
+     * 默认ip-api；只有站点开启IP2Location.io并且填入了密钥时才切换
+     *
+     * @return string ip-api 或 ip2location
+     */
+    private function getLocationProvider()
+    {
+        if (iro_opt('location_provider', 'ip-api') !== 'ip2location') {
+            return 'ip-api';
+        }
+        if (trim((string) iro_opt('ip2location_api_key', '')) === '') {
+            return 'ip-api';
+        }
+        return 'ip2location';
+    }
+
+    /**
      * 输出地理位置信息
      *
      * @return array 地理位置信息数组
@@ -161,8 +248,18 @@ class IpLocation
             return false;
         }
 
-        $this->getIpLocationByIpApi();
-        
+        if ($this->getLocationProvider() === 'ip2location') {
+            if (!$this->getIpLocationByIp2Location()) {
+                // IP2Location.io失败时回落到ip-api，保证评论区仍能拿到位置
+                $this->country = '';
+                $this->region = '';
+                $this->city = '';
+                $this->getIpLocationByIpApi();
+            }
+        } else {
+            $this->getIpLocationByIpApi();
+        }
+
         $data = $this->outputLocation();
         if ($this->checkCompleteness($data)) {
             return $data;

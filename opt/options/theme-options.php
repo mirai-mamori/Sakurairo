@@ -3171,6 +3171,26 @@ $prefix = 'iro_options';
       ),
 
       array(
+        'id' => 'location_provider',
+        'type' => 'select',
+        'title' => __('API To Parse Geographical Location','sakurairo_csf'),
+        'options' => array(
+          'ip-api' => __('IP-API (default)','sakurairo_csf'),
+          'ip2location' => __('IP2Location.io','sakurairo_csf'),
+        ),
+        'desc' => __('IP-API is provided by <a target="_blank" href="https://ip-api.com/">ip-api.com</a>. IP2Location.io is provided by <a target="_blank" href="https://www.ip2location.io/">ip2location.io</a> and is only used when an API key is filled in; its free plans require attribution','sakurairo_csf'),
+        'default' => 'ip-api'
+      ),
+
+      array(
+        'id' => 'ip2location_api_key',
+        'type' => 'text',
+        'title' => __('IP2Location.io API Key','sakurairo_csf'),
+        'dependency' => array( 'location_provider', '==', 'ip2location', '', 'true' ),
+        'desc' => __('Leave it blank to keep using IP-API. Get a key and read the free plan attribution requirement at <a target="_blank" href="https://www.ip2location.io/ip2location-documentation">ip2location.io</a>','sakurairo_csf'),
+      ),
+
+      array(
         'id' => 'comment_private_message',
         'type' => 'switcher',
         'title' => __('Private Comment Function','sakurairo_csf'),
