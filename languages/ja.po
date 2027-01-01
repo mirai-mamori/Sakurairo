@@ -38,7 +38,7 @@ msgstr ""
 "お探しのページは、削除されたか、名前が変更されたか、一時的に利用できなくなっ"
 "ている可能性があります。"
 
-#: 404.php:202 header.php:194 layouts/sakura_header.php:74 search.php:30
+#: 404.php:214 tpl/search-field.php:20
 msgid "Search..."
 msgstr "検索…"
 
@@ -354,13 +354,29 @@ msgstr "このページのトップへ"
 msgid "Control Panel"
 msgstr "コントロールパネル"
 
-#: footer.php:75 footer.php:83
+#: tpl/search-field.php:20
 msgid "Want to find something?"
 msgstr "何かを見つけたいですか?"
 
-#: footer.php:84 header.php:260 search.php:25 search.php:34
+#: footer.php:81 header.php:239 tpl/search-field.php:13 tpl/search-field.php:24
 msgid "Search"
 msgstr "検索"
+
+#: footer.php:91
+msgid "Close Search"
+msgstr "検索を閉じる"
+
+#: tpl/search-field.php:22
+msgid "Submit Search"
+msgstr "検索を実行"
+
+#: footer.php:84
+msgid "Toggle Details"
+msgstr "詳細表示を切り替える"
+
+#: footer.php:85
+msgid "Show longer previews"
+msgstr "より長いプレビューを表示"
 
 #: footer.php:103
 msgid "Light Mode"
@@ -1845,11 +1861,11 @@ msgstr[0] "検索結果 %s 件"
 msgid "Search results navigation"
 msgstr "検索結果のページ送り"
 
-#: search.php:92
+#: footer.php:102 search.php:86
 msgid "No results found"
 msgstr "検索結果がありません"
 
-#: search.php:93
+#: footer.php:103 search.php:87
 msgid "Try another keyword or a shorter phrase."
 msgstr "別のキーワードや、より短い語句で検索してみてください。"
 

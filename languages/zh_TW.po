@@ -35,7 +35,7 @@ msgid ""
 "or is temporarily unavailable."
 msgstr "你要尋找的頁面可能已被移除、改名或暫時無法使用。"
 
-#: 404.php:202 header.php:194 layouts/sakura_header.php:75 search.php:30
+#: 404.php:214 tpl/search-field.php:20
 msgid "Search..."
 msgstr "搜尋..."
 
@@ -344,13 +344,29 @@ msgstr "回到頂端"
 msgid "Control Panel"
 msgstr "控制面板"
 
-#: footer.php:75 footer.php:83
+#: tpl/search-field.php:20
 msgid "Want to find something?"
 msgstr "想要找點什麼呢？"
 
-#: footer.php:84 header.php:260 search.php:25 search.php:34
+#: footer.php:81 header.php:239 tpl/search-field.php:13 tpl/search-field.php:24
 msgid "Search"
 msgstr "搜尋"
+
+#: footer.php:91
+msgid "Close Search"
+msgstr "關閉搜尋"
+
+#: tpl/search-field.php:22
+msgid "Submit Search"
+msgstr "開始搜尋"
+
+#: footer.php:84
+msgid "Toggle Details"
+msgstr "切換詳細資訊顯示"
+
+#: footer.php:85
+msgid "Show longer previews"
+msgstr "顯示更長的摘要"
 
 #: footer.php:103
 msgid "Light Mode"
@@ -1987,11 +2003,11 @@ msgstr[0] "共 %s 筆結果"
 msgid "Search results navigation"
 msgstr "搜尋結果分頁導覽"
 
-#: search.php:92
+#: footer.php:102 search.php:86
 msgid "No results found"
 msgstr "找不到符合的結果"
 
-#: search.php:93
+#: footer.php:103 search.php:87
 msgid "Try another keyword or a shorter phrase."
 msgstr "請試試其他關鍵字或更短的詞組。"
 

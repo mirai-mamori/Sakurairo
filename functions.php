@@ -587,6 +587,7 @@ function sakura_scripts()
                 '页面加载出错了 HTTP {0}' => __("Page Load failed. HTTP {0}", 'sakurairo'),
                 '很高兴你翻到这里，但是真的没有了...' => __("Glad you come, but we've got nothing left.", 'sakurairo'),
                 "文章" => __("Post", 'sakurairo'),
+                "说说" => _x('Shuoshuo', 'post type general name', 'sakurairo'),
                 "标签" => __("Tag", 'sakurairo'),
                 "分类" => __("Category", 'sakurairo'),
                 "页面" => __("Page", 'sakurairo'),

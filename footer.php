@@ -69,30 +69,39 @@ $reception_background = iro_opt('reception_background');
   <button id="changskin" title="<?php esc_attr_e('Control Panel', 'sakurairo'); ?>"><i class="fa-solid fa-compass-drafting fa-lg fa-flip"></i></button>
 
   <!-- search start -->
-  <dialog class="dialog-search-form">
-    <form class="js-search search-form" method="get" action="<?php echo esc_url(home_url()); ?>" role="search">
+  <dialog class="dialog-search-form" aria-labelledby="iro-search-title">
+    <form class="js-search search-form" method="get" action="<?php echo esc_url(home_url('/')); ?>" role="search">
       <div class="search-header">
-        <h2 class="search-title"><?php esc_html_e('Search', 'sakurairo'); ?></h2>
-        <button type="button" class="search-close" aria-label="<?php esc_attr_e('Close Search', 'sakurairo'); ?>">
-          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
-        </button>
-      </div>
-      <div class="search-input">
-        <label class="screen-reader-text" for="search-input"><?php esc_html_e('Search', 'sakurairo'); ?></label>
-        <div class="search-icon"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></div>
-        <input id="search-input" class="text-input" type="search" name="s" placeholder="<?php esc_attr_e('Want to find something?', 'sakurairo'); ?>" autocomplete="off" required>
-        <button type="submit" class="search-submit" aria-label="<?php esc_attr_e('Submit Search', 'sakurairo'); ?>">
-          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-        </button>
-        <?php if (iro_opt('live_search') && iro_opt('live_search_preview', true)): ?>
-          <button type="button" class="search-detail" aria-label="<?php esc_attr_e('Toggle Details', 'sakurairo'); ?>" aria-pressed="false">
-            <i class="fa-solid fa-list" aria-hidden="true"></i>
+        <h2 class="search-title" id="iro-search-title">
+          <svg aria-hidden="true" width="24" height="24" viewBox="0 0 32 32" fill="currentColor">
+            <?php for ($angle = 0; $angle < 360; $angle += 72) : ?>
+              <path transform="rotate(<?php echo $angle; ?> 16 16)" d="M16 14C9 10 10 4 14 1l2 3 2-3c4 3 5 9-2 13Z"/>
+            <?php endfor; ?>
+          </svg>
+          <?php esc_html_e('Search', 'sakurairo'); ?>
+        </h2>
+        <?php if (iro_opt('live_search') && iro_opt('live_search_preview', true)) : ?>
+          <button type="button" class="search-detail" aria-label="<?php esc_attr_e('Toggle Details', 'sakurairo'); ?>"
+              title="<?php esc_attr_e('Show longer previews', 'sakurairo'); ?>" aria-pressed="false" aria-controls="PostlistBox">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none">
+              <path d="M4 5h16M4 9h10M4 15h16M4 19h10"/>
+            </svg>
           </button>
         <?php endif; ?>
+        <button type="button" class="search-close" aria-label="<?php esc_attr_e('Close Search', 'sakurairo'); ?>">
+          <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" fill="none">
+            <path d="m6 6 12 12M18 6 6 18"/>
+          </svg>
+        </button>
       </div>
-      <?php if (iro_opt('live_search')): ?>
+      <?php get_template_part('tpl/search-field', null, ['variant' => 'dialog']); ?>
+      <?php if (iro_opt('live_search')) : ?>
         <div class="ins-section-wrapper">
           <div class="ins-section-container" id="PostlistBox"></div>
+          <div class="search-no-match" role="status">
+            <strong><?php esc_html_e('No results found', 'sakurairo'); ?></strong>
+            <p><?php esc_html_e('Try another keyword or a shorter phrase.', 'sakurairo'); ?></p>
+          </div>
         </div>
       <?php endif; ?>
     </form>

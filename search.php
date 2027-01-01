@@ -22,16 +22,10 @@ $all_url = get_search_link($search);
         <?php endif; ?>
 
         <form class="iro-search__form" method="get" action="<?php echo esc_url(home_url('/')); ?>" role="search">
-            <label class="screen-reader-text" for="iro-search-query"><?php esc_html_e('Search', 'sakurairo'); ?></label>
-            <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-                <circle cx="10.25" cy="10.25" r="7.25"/><path d="m16 16 5 5"/>
-            </svg>
-            <input id="iro-search-query" name="s" type="search" value="<?php echo esc_attr($search); ?>"
-                placeholder="<?php esc_attr_e('Search...', 'sakurairo'); ?>" required>
+            <?php get_template_part('tpl/search-field', null, ['variant' => 'results', 'query' => $search]); ?>
             <?php if ($filtered) : ?>
                 <input type="hidden" name="content_type" value="<?php echo esc_attr(implode(',', $selected)); ?>">
             <?php endif; ?>
-            <button type="submit"><?php esc_html_e('Search', 'sakurairo'); ?></button>
         </form>
 
         <div class="iro-search__bar">
