@@ -837,7 +837,7 @@ function set_post_views()
 
 add_action('get_header', 'set_post_views');
 
-function get_post_views($post_id)
+function get_post_views($post_id, $format = true)
 {
     // 检查传入的参数是否有效
     if (empty($post_id) || !is_numeric($post_id)) {
@@ -854,8 +854,8 @@ function get_post_views($post_id)
         if(empty($views)){
             return 0;
         }
-        // 格式化浏览量
-        return restyle_text(intval($views));
+        // 归档和首页统计需要原始整数，不能累加格式化后的展示文本。
+        return $format ? restyle_text((int) $views) : (int) $views;
     }
 }
 
@@ -914,20 +914,30 @@ function get_the_link_items($id = null)
 }
 
 function get_link_items() {
-    // 获取链接分类并按优先级降序排列
-    $linkcats = get_terms(array(
-        'taxonomy'   => 'link_category',
-        'meta_key'   => 'term_priority', // 优先级字段
-        'orderby'    => 'meta_value_num', 
-        'order'      => 'DESC', 
-        'hide_empty' => false
-    ));
-
-    // 检查是否返回错误或空结果
-    if (is_wp_error($linkcats) || empty($linkcats)) {
-        return get_the_link_items(); // 友链无分类或出错，直接返回全部列表  
+    // 按 meta_key 查询会漏掉尚未设置优先级的旧分类。
+    $linkcats = get_terms([
+        'taxonomy' => 'link_category',
+        'hide_empty' => false,
+    ]);
+    if (is_wp_error($linkcats) || !$linkcats) {
+        return get_the_link_items();
     }
-    
+
+    $priorities = [];
+    foreach ($linkcats as $term) {
+        $value = get_term_meta($term->term_id, 'term_priority', true);
+        // 显式设置的 0 也排在未设置的分类之前。
+        $priorities[$term->term_id] = $value === '' ? null : (int) $value;
+    }
+    usort($linkcats, static function ($a, $b) use ($priorities) {
+        $left = $priorities[$a->term_id];
+        $right = $priorities[$b->term_id];
+        return (is_null($left) <=> is_null($right))
+            ?: ($right <=> $left)
+            ?: strcasecmp($a->name, $b->name)
+            ?: ($a->term_id <=> $b->term_id);
+    });
+
     $result = '';
     $pending_cat_name = __('Pending Links', 'sakurairo'); // 未审核链接分类名称
     
@@ -937,12 +947,16 @@ function get_link_items() {
             continue;
         }
         
+        $items = get_the_link_items($linkcat->term_id);
+        if ($items === '') {
+            continue;
+        }
         $result .= '<h3 class="link-title"><span class="link-fix">' . $linkcat->name . '</span></h3>';
         if ($linkcat->description) {
             $result .= '<div class="link-description">' . $linkcat->description . '</div>';
         }
 
-        $result .= get_the_link_items($linkcat->term_id);
+        $result .= $items;
     }
     return $result;
 }
@@ -1360,43 +1374,10 @@ function comment_status_changed_notify($comment_id, $comment_status) {
     }
 }
 
-/*
- * 链接新窗口打开
- */
+// 评论外链默认在新窗口打开，保留已有的 target 和 rel。
 function rt_add_link_target($content)
 {
-    $content = str_replace('<a', '<a rel="nofollow"', $content);
-    // use the <a> tag to split into segments
-    $bits = explode('<a ', $content);
-    // loop though the segments
-    foreach ($bits as $key => $bit) {
-        // fix the target="_blank" bug after the link
-        if (strpos($bit, 'href') === false) {
-            continue;
-        }
-
-        // fix the target="_blank" bug in the codeblock
-        if (strpos(preg_replace('/code([\s\S]*?)\/code[\s]*/m', 'temp', $content), $bit) === false) {
-            continue;
-        }
-
-        // find the end of each link
-        $pos = strpos($bit, '>');
-        // check if there is an end (only fails with malformed markup)
-        if ($pos !== false) {
-            // get a string with just the link's attibutes
-            $part = substr($bit, 0, $pos);
-            // for comparison, get the current site/network url
-            $siteurl = network_site_url();
-            // if the site url is in the attributes, assume it's in the href and skip, also if a target is present
-            if (strpos($part, $siteurl) === false && strpos($part, 'target=') === false) {
-                // add the target attribute
-                $bits[$key] = 'target="_blank" ' . $bits[$key];
-            }
-        }
-    }
-    // re-assemble the content, and return it
-    return implode('<a ', $bits);
+    return sakurairo_filter_external_links($content, true);
 }
 add_filter('comment_text', 'rt_add_link_target');
 
@@ -3917,36 +3898,9 @@ function get_archive_info($get_page = false) {
         $args['post_type'] = array('post', 'shuoshuo', 'page');
     }
     $posts = get_posts($args);
-    // 统计
     $years = [];
-    $stats = [
-        'total' => [
-            'posts' => 0,
-            'views' => 0,
-            'words' => 0,
-            'comments' => 0
-        ],
-        'shuoshuo' => [
-            'posts' => 0,
-            'views' => 0,
-            'words' => 0,
-            'comments' => 0
-        ],
-        'article' => [
-            'posts' => 0,
-            'views' => 0,
-            'words' => 0,
-            'comments' => 0
-        ],
-        'page' => [
-            'posts' => 0,
-            'views' => 0,
-            'words' => 0,
-            'comments' => 0
-        ]
-    ];
-        foreach ($posts as $post) {
-        $views = get_post_views($post->ID);
+    foreach ($posts as $post) {
+        $views = get_post_views($post->ID, false);
         $words = get_meta_words_count($post->ID);
         $comments = get_comments_number($post->ID);
         
@@ -3958,17 +3912,6 @@ function get_archive_info($get_page = false) {
         } else {
             $post_type = 'page';
         }
-        
-        // 更新统计数据
-        $stats[$post_type]['posts']++;
-        $stats[$post_type]['views'] += intval($views);
-        $stats[$post_type]['words'] += intval($words);
-        $stats[$post_type]['comments'] += intval($comments);
-        
-        $stats['total']['posts']++;
-        $stats['total']['views'] += intval($views);
-        $stats['total']['words'] += intval($words);
-        $stats['total']['comments'] += intval($comments);
         
         $year = date('Y', strtotime($post->post_date));
         $month = date('n', strtotime($post->post_date));
@@ -4495,16 +4438,24 @@ function sakurairo_record_admin_login() {
 }
 add_action('wp_loaded', 'sakurairo_record_admin_login');
 
-// 添加钩子，在发布/更新文章或者评论时刷新缓存
-function sakurairo_refresh_stats_on_action($id, $object) {
-    $post_id = $object instanceof WP_Comment ? $object->comment_post_ID : $id;
-    if ($post_id && current_user_can('edit_post', $post_id)) {
-        delete_transient('sakurairo_site_stats');
-    }
+// 统计只依赖已发布的内容、已审核的评论和可见友链，与当前访客的权限无关。
+function sakurairo_refresh_stats_on_action() {
+    delete_transient('sakurairo_site_stats');
 }
-add_action('wp_insert_post', 'sakurairo_refresh_stats_on_action', 10, 2);
-add_action('edit_post', 'sakurairo_refresh_stats_on_action', 10, 2);
-add_action('wp_insert_comment', 'sakurairo_refresh_stats_on_action', 10, 2);
+add_action('transition_post_status', static function ($new, $old, $post) {
+    if (($new === 'publish' || $old === 'publish') && in_array($post->post_type, ['post', 'page', 'shuoshuo'], true)) {
+        sakurairo_refresh_stats_on_action();
+    }
+}, 10, 3);
+add_action('deleted_post', static function ($id, $post) {
+    if ($post->post_status === 'publish' && in_array($post->post_type, ['post', 'page', 'shuoshuo'], true)) {
+        sakurairo_refresh_stats_on_action();
+    }
+}, 10, 2);
+add_action('wp_update_comment_count', 'sakurairo_refresh_stats_on_action');
+add_action('add_link', 'sakurairo_refresh_stats_on_action');
+add_action('edit_link', 'sakurairo_refresh_stats_on_action');
+add_action('deleted_link', 'sakurairo_refresh_stats_on_action');
 
 // 格式化时间差函数 - 将分钟转换为友好的文本格式
 function format_time_diff($minutes) {
@@ -4525,6 +4476,28 @@ function format_time_diff($minutes) {
         $months = floor($minutes / 43200);
         return sprintf(_n('%d month ago', '%d months ago', $months, 'sakurairo'), $months);
     }
+}
+
+function sakurairo_latest_admin_online_time() {
+    $admins = get_users(['role' => 'administrator']);
+    $latest_time = 0;
+    $latest_admin = null;
+
+    foreach ($admins as $admin) {
+        $last_online = get_user_meta($admin->ID, 'last_online', true);
+        if ($last_online) {
+            $timestamp = strtotime($last_online);
+            if ($timestamp > $latest_time) {
+                $latest_time = $timestamp;
+                $latest_admin = [
+                    'user' => $admin,
+                    'time' => $last_online
+                ];
+            }
+        }
+    }
+
+    return $latest_admin;
 }
 
 // 获取站点统计信息
@@ -4602,29 +4575,7 @@ function get_site_stats() {
         $blog_days = $interval->days;
     }
 
-    function get_latest_admin_online_time() {
-        $admins = get_users(['role' => 'administrator']);
-        $latest_time = 0;
-        $latest_admin = null;
-    
-        foreach ($admins as $admin) {
-            $last_online = get_user_meta($admin->ID, 'last_online', true);
-            if ($last_online) {
-                $timestamp = strtotime($last_online);
-                if ($timestamp > $latest_time) {
-                    $latest_time = $timestamp;
-                    $latest_admin = [
-                        'user' => $admin,
-                        'time' => $last_online
-                    ];
-                }
-            }
-        }
-    
-        return $latest_admin;
-    }
-    
-    $latest_admin_info = get_latest_admin_online_time();
+    $latest_admin_info = sakurairo_latest_admin_online_time();
     
     if (!empty($latest_admin_info)) {
         $admin_last_online = $latest_admin_info['time'];

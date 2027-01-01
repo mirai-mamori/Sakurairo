@@ -525,38 +525,58 @@ add_filter( 'excerpt_length', 'changes_post_excerpt_length', 999 );
 /*
  * SEO优化
  */
-// 外部链接自动加nofollow
-add_filter( 'the_content', 'siren_auto_link_nofollow');
-function siren_auto_link_nofollow( $content ) {
-  $regexp = "<a\s[^>]*href=(\"??)([^\" >]*?)\\1[^>]*>";
-  if(preg_match_all("/$regexp/siU", $content, $matches, PREG_SET_ORDER)) {
-    if( !empty($matches) ) {
-      $srcUrl = get_option('siteurl');
-      foreach($matches as $result){
-        $tag = $result[0];
-        $tag2 = $result[0];
-        $url = $result[0];
-        $noFollow = '';
-        $pattern = '/target\s*=\s*"\s*_blank\s*"/';
-        preg_match($pattern, $tag2, $match, PREG_OFFSET_CAPTURE);
-        if( count($match) < 1 )
-            $noFollow .= ' target="_blank" ';
-        $pattern = '/rel\s*=\s*"\s*[n|d]ofollow\s*"/';
-        preg_match($pattern, $tag2, $match, PREG_OFFSET_CAPTURE);
-        if( count($match) < 1 )
-            $noFollow .= ' rel="nofollow" ';
-        $pos = strpos($url,$srcUrl);
-        if ($pos === false) {
-            $tag = rtrim ($tag,'>');
-            $tag .= $noFollow.'>';
-            $content = str_replace($tag2,$tag,$content);
-        }
-      }
+// 正文的打开方式由编辑器决定，只有评论外链默认在新窗口打开。
+add_filter('the_content', 'siren_auto_link_nofollow');
+function siren_auto_link_nofollow($content) {
+    return sakurairo_filter_external_links($content);
+}
+
+function sakurairo_filter_external_links($content, $comment = false) {
+    if (stripos($content, '<a') === false) {
+        return $content;
     }
-  }
-   
-  $content = str_replace(']]>', ']]>', $content);
-  return $content;
+
+    $hosts = [
+        strtolower((string) wp_parse_url(home_url(), PHP_URL_HOST)),
+        strtolower((string) wp_parse_url(site_url(), PHP_URL_HOST)),
+    ];
+    $is_external = static function ($href) use ($hosts) {
+        $href = trim((string) $href);
+        if (!preg_match('~^(?:https?:)?//~i', $href)) {
+            return false;
+        }
+        $host = wp_parse_url($href, PHP_URL_HOST);
+        return $host && !in_array(strtolower($host), $hosts, true);
+    };
+
+    if (class_exists('WP_HTML_Tag_Processor')) {
+        $tags = new WP_HTML_Tag_Processor($content);
+        while ($tags->next_tag('a')) {
+            if (!$is_external($tags->get_attribute('href'))) {
+                continue;
+            }
+            $rel = trim((string) $tags->get_attribute('rel'));
+            if (!preg_match('/(?:^|\s)nofollow(?:\s|$)/i', $rel)) {
+                $tags->set_attribute('rel', trim($rel . ' nofollow'));
+            }
+            if ($comment && $tags->get_attribute('target') === null) {
+                $tags->set_attribute('target', '_blank');
+            }
+        }
+        return $tags->get_updated_html();
+    }
+
+    // WordPress 6.0–6.1 没有 HTML Tag Processor，使用核心的属性解析与 rel 合并逻辑。
+    return preg_replace_callback('~<a\s+([^>]+)>~i', static function ($match) use ($is_external, $comment) {
+        $attributes = wp_kses_hair($match[1], wp_allowed_protocols());
+        if (!$is_external($attributes['href']['value'] ?? '')) {
+            return $match[0];
+        }
+        if ($comment && !isset($attributes['target'])) {
+            $match[1] .= ' target="_blank"';
+        }
+        return wp_rel_callback($match, 'nofollow');
+    }, $content);
 }
 
 // 图片自动加标题
