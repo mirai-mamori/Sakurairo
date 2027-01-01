@@ -1,73 +1,66 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-SCRIPT_PATH="${BASH_SOURCE[0]:-$0}"
-SCRIPT_DIR="$(cd "$(dirname "$SCRIPT_PATH")" && pwd -P)"
-ROOT_DIR="$(cd "$SCRIPT_DIR/.." && pwd -P)"
-SCRIPTS_DIR="$ROOT_DIR/attached/Sakurairo_Scripts"
-DIST_DIR="$SCRIPTS_DIR/dist"
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)"
+SCRIPTS_DIR="${SAKURAIRO_SCRIPTS_DIR:-$ROOT_DIR/attached/Sakurairo_Scripts}"
 THEME_JS_DIR="$ROOT_DIR/js"
+PINNED_SHA="94287adbbbf69c04f1b54ef3bcc5472659ed2169"
 
 usage() {
     cat <<'EOF'
-Usage: ./_helper/update_js.sh [--install]
+Usage: ./_helper/update_js.sh [--install] [--check]
 
-Build JS assets from attached/Sakurairo_Scripts and sync to ./js.
+Build the preview bundle with Node.js 24.18.0 and pnpm 12.15.0.
+Set SAKURAIRO_SCRIPTS_DIR to a Sakurairo_Scripts checkout, or use
+attached/Sakurairo_Scripts. Set SAKURAIRO_SCRIPTS_SHA to a full commit
+SHA to explicitly test a different revision.
 
 Options:
-  --install   Run yarn install before build
+  --install   Install dependencies from the frozen lockfile before building
+  --check     Compare dist/ with the theme's js/ without copying any files
   -h, --help  Show this help
 EOF
 }
 
 INSTALL_DEPS=0
+CHECK_ONLY=0
 for arg in "$@"; do
     case "$arg" in
-        --install)
-            INSTALL_DEPS=1
-            ;;
-        -h|--help)
-            usage
-            exit 0
-            ;;
-        *)
-            echo "Unknown argument: $arg" >&2
-            usage
-            exit 1
-            ;;
+        --install) INSTALL_DEPS=1 ;;
+        --check) CHECK_ONLY=1 ;;
+        -h|--help) usage; exit 0 ;;
+        *) echo "Unknown argument: $arg" >&2; usage >&2; exit 1 ;;
     esac
 done
 
-if ! command -v yarn >/dev/null 2>&1; then
-    echo "yarn is required but not found in PATH" >&2
+if [[ ! -f "$SCRIPTS_DIR/pnpm-lock.yaml" || ! -f "$SCRIPTS_DIR/webpack.prod.js" ]]; then
+    echo "Set SAKURAIRO_SCRIPTS_DIR to a Sakurairo_Scripts checkout." >&2
     exit 1
 fi
 
-if [[ ! -d "$SCRIPTS_DIR" ]]; then
-    echo "Scripts directory not found: $SCRIPTS_DIR" >&2
-    exit 1
-fi
-
-echo "==> Building assets in $SCRIPTS_DIR"
 cd "$SCRIPTS_DIR"
+expected="${SAKURAIRO_SCRIPTS_SHA:-$PINNED_SHA}"
+actual="$(git rev-parse HEAD)"
+if [[ "$actual" != "$expected" ]]; then
+    echo "Expected Scripts $expected, found $actual in $SCRIPTS_DIR." >&2
+    exit 1
+fi
 
 if [[ "$INSTALL_DEPS" -eq 1 ]]; then
-    echo "==> Installing dependencies"
-    yarn install
+    pnpm install --frozen-lockfile --ignore-scripts
 fi
+pnpm run build
 
-yarn build
+for entry in app.js page.js polyfill.js; do
+    if [[ ! -s "dist/$entry" ]]; then
+        echo "Missing build output: dist/$entry" >&2
+        exit 1
+    fi
+done
 
-if [[ ! -d "$DIST_DIR" ]]; then
-    echo "Build output not found: $DIST_DIR" >&2
-    exit 1
+if [[ "$CHECK_ONLY" -eq 1 ]]; then
+    diff -qr dist "$THEME_JS_DIR"
+else
+    mkdir -p "$THEME_JS_DIR"
+    cp -R dist/. "$THEME_JS_DIR/"
 fi
-
-echo "==> Syncing $DIST_DIR -> $THEME_JS_DIR"
-mkdir -p "$THEME_JS_DIR"
-
-echo "==> Cleaning $THEME_JS_DIR"
-rm -rf "$THEME_JS_DIR"/*
-cp -a "$DIST_DIR"/. "$THEME_JS_DIR"/
-
-echo "==> Done"

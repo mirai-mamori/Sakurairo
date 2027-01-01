@@ -7,6 +7,27 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+// 旧站可能保留 WP_Post 对象、缺少分类和链接的数组或已格式化的浏览数。
+// 更新主题时 WordPress 仍在运行旧代码，因此在新版首次加载时清理一次。
+function sakurairo_upgrade_archive_cache() {
+    if (get_option('sakurairo_archive_cache_schema') === '1') {
+        return;
+    }
+    delete_transient('time_archive');
+    delete_transient('sakurairo_site_stats');
+    update_option('sakurairo_archive_cache_schema', '1');
+}
+add_action('after_setup_theme', 'sakurairo_upgrade_archive_cache', 1);
+
+// 编辑已经使用旧模板的页面时保留原选项，避免保存时丢失模板设置。
+add_filter('theme_page_templates', static function ($templates, $theme, $post) {
+    $legacy = 'user/page-timearchive.php';
+    if ($post && get_page_template_slug($post) === $legacy && !isset($templates[$legacy])) {
+        $templates[$legacy] = 'Timearchive Template';
+    }
+    return $templates;
+}, 10, 3);
+
 function sakurairo_get_archive_years() {
     $years = get_transient('time_archive');
     if ($years === false) {

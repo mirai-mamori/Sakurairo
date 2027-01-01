@@ -35,6 +35,7 @@ $prefix = 'iro_options';
   Sakurairo_CSF::createOptions( $prefix, array(
     'menu_title' => __('iro-Options','sakurairo_csf'),
     'menu_slug'  => 'iro_options',
+    'framework_title' => '<img src="' . esc_url(get_theme_file_uri('assets/3.1/mark.webp')) . '" alt="" width="50" height="50" style="vertical-align:middle;margin-right:12px">iro 主题设置 <small> / Theme Options / テーマの設定</small>',
   ) );
 
   Sakurairo_CSF::createSection($prefix, array(
@@ -3411,7 +3412,7 @@ $prefix = 'iro_options';
         'desc' => __('Set your login screen Logo','sakurairo_csf'),
         'dependency' => array( 'custom_login_switch', '==', 'true', '', 'true' ),
         'library' => 'image',
-        'default' => $vision_resource_basepath . 'series/login_logo.webp'
+        'default' => get_theme_file_uri('assets/3.1/mark.webp')
       ),
 
       array(
@@ -4085,7 +4086,7 @@ $prefix = 'iro_options';
 
       array(
         'type'    => 'content',
-        'content' => __('<img src="https://s.nmxc.ltd/sakurairo_vision/@3.0/series/headlogo.webp"  alt="Theme Information" />','sakurairo_csf'),
+        'content' => '<img src="' . esc_url(get_theme_file_uri('assets/3.1/headlogo.webp')) . '" alt="Sakurairo 3.1" width="472" height="256" style="max-width:100%;height:auto" />',
       ),
 
       array(

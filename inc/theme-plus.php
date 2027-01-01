@@ -619,11 +619,10 @@ function no_category_base_refresh_rules() {
 // Remove category base
 add_action('init', 'no_category_base_permastruct');
 function no_category_base_permastruct() {
-  global $wp_rewrite, $wp_version;
-  if (version_compare($wp_version, '3.4', '<')) {
-    
-  } else {
-    $wp_rewrite -> extra_permastructs['category']['struct'] = '%category%';
+  global $wp_rewrite;
+  // Plain permalinks have no category structure to override.
+  if (isset($wp_rewrite->extra_permastructs['category']['struct'])) {
+    $wp_rewrite->extra_permastructs['category']['struct'] = '%category%';
   }
 }
 // Add our custom category rewrite rules

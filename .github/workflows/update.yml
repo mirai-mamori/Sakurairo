@@ -1,77 +1,72 @@
 name: Update JS Bundle
 
-# Controls when the action will run. 
 on:
   repository_dispatch:
     types: [update]
   workflow_dispatch:
+    inputs:
+      scripts_sha:
+        description: 'Optional full commit SHA from Fuukei/Sakurairo_Scripts'
+        type: string
+        required: false
 
-# A workflow run is made up of one or more jobs that can run sequentially or in parallel
+permissions:
+  contents: write
+
+concurrency:
+  group: sakurairo-preview-bundle
+  cancel-in-progress: false
+
 jobs:
   update:
-    runs-on: ubuntu-latest
-
-    # Steps represent a sequence of tasks that will be executed as part of the job
+    runs-on: ubuntu-24.04
+    env:
+      SCRIPTS_SHA: ${{ inputs.scripts_sha || '94287adbbbf69c04f1b54ef3bcc5472659ed2169' }}
     steps:
-      # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
-      - name: Checkout repo
-        uses: actions/checkout@v4
+      - name: Require an immutable Scripts revision
+        run: '[[ "$SCRIPTS_SHA" =~ ^[0-9a-f]{40}$ ]]'
+
+      - name: Check out Scripts
+        uses: actions/checkout@v7
         with:
           repository: Fuukei/Sakurairo_Scripts
-          path: ./script
+          ref: ${{ env.SCRIPTS_SHA }}
+          path: scripts
+          persist-credentials: false
 
-      - name: Setup Node.js environment
-        uses: actions/setup-node@v4  
-        
-      - name: Cache node modules
-        uses: actions/cache@v4
-        env:
-          cache-name: cache-node-modules
+      - uses: actions/setup-node@v7
         with:
-          # npm cache files are stored in `~/.npm` on Linux/macOS
-          path: ~/.npm
-          key: ${{ runner.os }}-build-${{ env.cache-name }}-${{ hashFiles('**/package-lock.json') }}
-          restore-keys: |
-            ${{ runner.os }}-build-${{ env.cache-name }}-
-            ${{ runner.os }}-build-
-            ${{ runner.os }}-   
-          
-      - name: Install dependencies
+          node-version: '24.18.0'
+
+      - uses: pnpm/action-setup@v6
+        with:
+          version: '12.15.0'
+          cache: true
+          cache_dependency_path: scripts/pnpm-lock.yaml
+
+      - name: Build the locked production bundle
+        working-directory: scripts
         run: |
-          cd $GITHUB_WORKSPACE/script
-          yarn
-        
-      - name: Build bundle
+          pnpm install --frozen-lockfile --ignore-scripts
+          pnpm run build
+          test -s dist/app.js && test -s dist/page.js && test -s dist/polyfill.js
+
+      - name: Check out the theme preview
+        uses: actions/checkout@v7
+        with:
+          ref: preview
+          path: theme
+
+      - name: Sync generated files to preview
+        working-directory: theme
         run: |
-          cd $GITHUB_WORKSPACE/script
-          yarn build
-        
-      - name: Checkout self
-        uses: actions/checkout@v4
-        with:
-          path: ./theme
-        
-      - name: Copy files
-        run:  cp -r $GITHUB_WORKSPACE/script/dist/* $GITHUB_WORKSPACE/theme/js/
-             
-      
-      - name: Make Commit Message (Last Commit)
-        id: generate_commit_message
-        run:  |
-          cd $GITHUB_WORKSPACE/script
-          # Store the commit message directly into a temporary file or an environment variable
-          # for easier access. Using 'echo' and then 'cat' is fine too, but this is a direct approach.
-          COMMIT_MSG=$(git show -s --format=format:"last commit: %h by %aN,%n%B | %ci")
-          echo "::set-output name=message::${COMMIT_MSG}" # Set as an output for the step
-          
-      - name: Commit and Push changes
-        uses: stefanzweifel/git-auto-commit-action@v6
-        with:
-          # Use the output from the previous step as the commit message
-          commit_message: ${{ steps.generate_commit_message.outputs.message }}
-          branch: preview
-          repository: ./theme
-          # The 'push' input defaults to true, so explicit setting is not strictly needed,
-          # but it's good for clarity if you want to be explicit.
-          commit_user_name: GitHub Actions Bot
-          commit_user_email: github-actions[bot]@users.noreply.github.com
+          cp -R ../scripts/dist/. js/
+          git add -- js/
+          if git diff --cached --quiet; then
+            echo "Preview already contains this bundle."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Sync Sakurairo_Scripts ${SCRIPTS_SHA}"
+          git push --no-follow-tags origin HEAD:refs/heads/preview

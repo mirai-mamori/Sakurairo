@@ -4,7 +4,7 @@
 
 [简体中文](README.md) | **繁體中文** | [English](README_en.md) | [日本語](README_ja.md)
 
-[![image](https://s.nmxc.ltd/sakurairo_vision/@3.0/readme/banner-cn.webp)](https://github.com/mirai-mamori/Sakurairo)
+[![Theme Sakurairo 3.1](assets/3.1/banner.svg)](CHANGELOG-3.1.md)
 
 <h1 align="left">Theme Sakurairo </h1>
 
@@ -14,9 +14,11 @@
 
 ![Alt](https://repobeats.axiom.co/api/embed/292776675b642d6dc86f264f4b71ed411ee9be91.svg "Repobeats analytics image")
 
-## 版本宣傳：
+## 3.1 版本亮點
 
-[![image](https://s.nmxc.ltd/sakurairo_vision/@3.0/readme/tw.webp)](https://docs.fuukei.org/)
+依內容類型篩選搜尋結果，按年份或分類瀏覽彙整。使用區塊編輯器插入短代碼，也可以從頭像選單快速發佈說說。
+
+[3.1 更新記錄](CHANGELOG-3.1.md) · [升級指南](UPGRADE-3.1.md)
 
 ## 使用相關：
 

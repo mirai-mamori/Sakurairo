@@ -4,7 +4,7 @@
 
 [简体中文](README.md) | [繁體中文](README_tw.md) | [English](README_en.md) | **日本語**
 
-[![image](https://s.nmxc.ltd/sakurairo_vision/@3.0/readme/banner-en-jp.webp)](https://github.com/mirai-mamori/Sakurairo)
+[![Theme Sakurairo 3.1](assets/3.1/banner.svg)](CHANGELOG-3.1.md)
 
 <h1 align="left">Theme Sakurairo </h1>
 
@@ -14,9 +14,11 @@
 
 ![Alt](https://repobeats.axiom.co/api/embed/292776675b642d6dc86f264f4b71ed411ee9be91.svg "Repobeats analytics image")
 
-## バージョン紹介：
+## 3.1 の主な変更点
 
-[![image](https://s.nmxc.ltd/sakurairo_vision/@3.0/readme/jp.webp)](https://docs.fuukei.org/)
+検索結果を投稿タイプで絞り込めるようになりました。アーカイブでは年別とカテゴリー別の表示を選べます。ブロックエディターからショートコードを挿入でき、アバターメニューからツイートを投稿できます。
+
+[3.1 の変更履歴](CHANGELOG-3.1.md) · [アップグレードガイド](UPGRADE-3.1.md)
 
 ## 活用方法：
 
