@@ -4,7 +4,6 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)"
 SCRIPTS_DIR="${SAKURAIRO_SCRIPTS_DIR:-$ROOT_DIR/attached/Sakurairo_Scripts}"
 THEME_JS_DIR="$ROOT_DIR/js"
-PINNED_SHA="94287adbbbf69c04f1b54ef3bcc5472659ed2169"
 
 usage() {
     cat <<'EOF'
@@ -38,8 +37,17 @@ if [[ ! -f "$SCRIPTS_DIR/pnpm-lock.yaml" || ! -f "$SCRIPTS_DIR/webpack.prod.js" 
     exit 1
 fi
 
+# Use the same default revision as the preview workflow.
+expected="${SAKURAIRO_SCRIPTS_SHA:-}"
+if [[ -z "$expected" ]]; then
+    expected="$(awk -F"'" '/^[[:space:]]*SCRIPTS_SHA:/ { print $2 }' "$ROOT_DIR/.github/workflows/update.yml")"
+fi
+if [[ ! "$expected" =~ ^[0-9a-f]{40}$ ]]; then
+    echo "Expected a full Scripts SHA in update.yml or SAKURAIRO_SCRIPTS_SHA." >&2
+    exit 1
+fi
+
 cd "$SCRIPTS_DIR"
-expected="${SAKURAIRO_SCRIPTS_SHA:-$PINNED_SHA}"
 actual="$(git rev-parse HEAD)"
 if [[ "$actual" != "$expected" ]]; then
     echo "Expected Scripts $expected, found $actual in $SCRIPTS_DIR." >&2
