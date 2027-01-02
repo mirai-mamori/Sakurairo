@@ -1017,12 +1017,13 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!navButton || !tocButton || !menu || !toc) return;
 
     const panels = [[menu, navButton], [toc, tocButton]];
+    const locale = window._iro?.language;
     const labels = {
         zh_CN: ['导航菜单', '目录和用户菜单'],
         zh_TW: ['導覽選單', '目錄與使用者選單'],
         ja: ['ナビゲーション', '目次とユーザーメニュー'],
         fr: ['Navigation', 'Sommaire et compte'],
-    }[window._iro?.language] || ['Navigation', 'Contents and account'];
+    }[locale === 'fr_FR' ? 'fr' : locale] || ['Navigation', 'Contents and account'];
     navButton.setAttribute('aria-label', labels[0]);
     tocButton.setAttribute('aria-label', labels[1]);
     const isOpen = button => button.getAttribute('aria-expanded') === 'true';
