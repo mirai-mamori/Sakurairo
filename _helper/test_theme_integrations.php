@@ -47,6 +47,25 @@ try {
     $GLOBALS['iro_options']['nav_user_menu'] = true;
     $check(str_contains($menu(), 'shuoshuo-quick'), 'Administrator shortcut');
 
+    // Login and registration pages lack the frontend containers required by PJAX.
+    wp_set_current_user(0);
+    $GLOBALS['iro_options']['hide_login_portal'] = false;
+    add_filter('pre_option_users_can_register', '__return_true');
+    try {
+        ob_start();
+        header_user_menu();
+        get_template_part('layouts/mo_toc_menu');
+        $guest_menu = ob_get_clean();
+    } finally {
+        remove_filter('pre_option_users_can_register', '__return_true');
+        wp_set_current_user($initial_user);
+    }
+    preg_match_all('/<a\b[^>]*>/i', $guest_menu, $anchors);
+    $check(count($anchors[0]) === 4, 'Guest avatar, desktop and mobile login, and registration links');
+    foreach ($anchors[0] as $anchor) {
+        $check(str_contains($anchor, 'data-no-pjax'), 'Guest account links use full-page navigation');
+    }
+
     foreach (['../page', '/contact/', '#section', '?s=abc', 'mailto:hello@example.org', 'tel:123',
               home_url('/test'), set_url_scheme(home_url('/test'), 'https')] as $href) {
         $link = '<a href="' . $href . '">Test</a>';

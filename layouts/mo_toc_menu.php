@@ -68,7 +68,7 @@ if ( ! defined( 'ABSPATH' ) ) {
                         </a>
 
                         <?php if ( get_option( 'users_can_register' ) ) : ?>
-                            <a style="font-weight:bold;text-decoration:none" href="<?php echo esc_url( wp_registration_url() ); ?>">
+                            <a style="font-weight:bold;text-decoration:none" href="<?php echo esc_url( wp_registration_url() ); ?>" data-no-pjax>
                                 <?php _e( 'Register' ); ?>
                             </a>
                         <?php endif; ?>

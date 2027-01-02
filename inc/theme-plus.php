@@ -412,7 +412,7 @@ function header_user_menu()
       $login_url = wp_login_url(iro_opt('login_urlskip') ? '' : add_query_arg($wp->query_vars, home_url($wp->request)));
     ?>
       <div class="header-user-avatar">
-        <a href="<?= $login_url ?>">
+        <a href="<?= $login_url ?>" data-no-pjax>
           <?php if ($ava): ?>
             <img alt="header_user_avatar" src="<?= $ava ?>" width="35" height="35">
           <?php else: ?>
