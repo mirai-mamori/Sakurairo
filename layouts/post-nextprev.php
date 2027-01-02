@@ -9,7 +9,7 @@ if (iro_opt('article_nextpre') == '1') {
 	<section class="post-squares nextprev">
 		<?php
 		$classify_display_id = iro_opt('classify_display');
-		$load_svg_url = iro_opt('vision_resource_basepath', 'https://s.nmxc.ltd/sakurairo_vision/@3.0/') . 'basic/puff-load.svg';
+		$load_svg_url = sakurairo_vision_base() . 'basic/puff-load.svg';
 		$prev_link_html = '<div class="background lazyload" style="background-image:url(' . $load_svg_url . ');" data-src="' . get_prev_thumbnail_url() . '"></div>' .
 			'<span class="label">' .
 			__("Previous Post", 'sakurairo') .

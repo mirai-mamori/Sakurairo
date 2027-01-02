@@ -38,9 +38,11 @@ function use_customize_data() { // 模版中加载，解决其他位置获取不
 }
 if ( is_customize_preview() ) { use_customize_data(); } //预览模式将临时值写入theme_mod中的iro_options
 
-$core_lib_basepath = iro_opt('core_library_basepath') ? get_template_directory_uri() : (iro_opt('lib_cdn_path', 'https://fastly.jsdelivr.net/gh/mirai-mamori/Sakurairo@') . IRO_VERSION);
+$fonts_base = sakurairo_google_fonts_base(iro_opt('gfonts_api'));
+$fonts_urls = sakurairo_google_fonts_urls($fonts_base, iro_opt('gfonts_add_name'));
+
+$core_lib_basepath = (iro_opt('dev_mode', false) || iro_opt('core_library_basepath', true)) ? get_template_directory_uri() : (iro_opt('lib_cdn_path', 'https://fastly.jsdelivr.net/gh/mirai-mamori/Sakurairo@') . IRO_VERSION);
 $nav_text_logo = iro_opt('nav_text_logo');
-$vision_resource_basepath = iro_opt('vision_resource_basepath');
 header('X-Frame-Options: SAMEORIGIN');
 ?>
 <!DOCTYPE html>
@@ -63,19 +65,21 @@ header('X-Frame-Options: SAMEORIGIN');
 
     <!-- 优化资源加载 -->
     <meta http-equiv="x-dns-prefetch-control" content="on">
-    <link rel="preconnect" href="https://<?= esc_attr(iro_opt('gfonts_api', 'fonts.googleapis.com')); ?>">
+    <link rel="preconnect" href="<?= esc_url($fonts_base); ?>">
     <link rel="preconnect" href="https://s4.zstatic.net" crossorigin>
 
     <link rel="preload" href="<?php echo (iro_opt('fontawesome_source','https://s4.zstatic.net/ajax/libs/font-awesome/6.7.2/css/all.min.css') ?? 'https://s4.zstatic.net/ajax/libs/font-awesome/6.7.2/css/all.min.css')?>" as="style">
     <link rel="stylesheet" href="<?php echo (iro_opt('fontawesome_source','https://s4.zstatic.net/ajax/libs/font-awesome/6.7.2/css/all.min.css') ?? 'https://s4.zstatic.net/ajax/libs/font-awesome/6.7.2/css/all.min.css')?>" type="text/css" media="all" />
     
-    <link rel="shortcut icon" href="<?= esc_url(iro_opt('favicon_link', '')); ?>" />
+    <link rel="shortcut icon" href="<?= esc_url(iro_opt('favicon_link', get_theme_file_uri('assets/3.1/favicon.ico'))); ?>" />
     
     <?php wp_head(); ?>
     <link rel="alternate" type="application/rss+xml" title="<?php bloginfo('name'); ?>｜<?php bloginfo('description'); ?>" href="<?php bloginfo('rss2_url'); ?>" />
     
-    <link rel="preload" as="style" href="https://<?= esc_attr(iro_opt('gfonts_api', 'fonts.googleapis.com')); ?>/css2?family=Noto+Serif+SC&Noto+Sans+SC&Fira+Code<?= esc_attr(iro_opt('gfonts_add_name')); ?>&display=swap">
-    <link rel="stylesheet" href="https://<?= esc_attr(iro_opt('gfonts_api', 'fonts.googleapis.com')); ?>/css2?family=Noto+Serif+SC&Noto+Sans+SC&Fira+Code<?= esc_attr(iro_opt('gfonts_add_name')); ?>&display=swap" media="all">
+    <?php foreach ($fonts_urls as $fonts_url) : ?>
+        <link rel="preload" as="style" href="<?= esc_url($fonts_url); ?>">
+        <link rel="stylesheet" href="<?= esc_url($fonts_url); ?>" media="all">
+    <?php endforeach; ?>
     <?php if (iro_opt('google_analytics_id')) : ?>
         <!-- Global site tag (gtag.js) - Google Analytics -->
         <script async src="https://www.googletagmanager.com/gtag/js?id=<?= esc_attr(iro_opt('google_analytics_id')); ?>"></script>

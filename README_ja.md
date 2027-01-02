@@ -4,7 +4,7 @@
 
 [简体中文](README.md) | [繁體中文](README_tw.md) | [English](README_en.md) | **日本語**
 
-[![Theme Sakurairo 3.1](assets/3.1/banner.svg)](CHANGELOG-3.1.md)
+[![Sakurairo 3.1 · 春日影](assets/3.1/banner.webp)](CHANGELOG-3.1.md)
 
 <h1 align="left">Theme Sakurairo </h1>
 
@@ -24,7 +24,7 @@
 
 - 本テーマを利用しているサイト：https://docs.fuukei.org/demo/
 
-- [シームレスアップデートプラグイン](https://github.com/mirai-mamori/wp-seamless-update/releases/latest) を利用して、最新の更新をいち早く入手できます
+- [シームレスアップデートプラグイン](https://github.com/Fuukei/wp-seamless-update/releases/latest) を利用して、最新の更新をいち早く入手できます
 
 - 公式通信情報：[QQグループ:784229925](https://jq.qq.com/?_wv=1027&k=U5UJjRik)  ＆  [Telegramグループ:fksakurairo](https://t.me/fksakurairo)
 
@@ -34,9 +34,7 @@
 
 ## 応援してくださる皆さん、ありがとうございます！
 
-<a href="https://liberapay.com/furina/donate"><img alt="liberapay" height="50" src="https://s.nmxc.ltd/sakurairo_vision/@3.0/readme/liberapay.webp"></a><a href="https://app.unifans.io/c/somekawahitomi"><img alt="unifans" height="50" src="https://s.nmxc.ltd/sakurairo_vision/@3.0/readme/unifans.webp"></a>
-
-[![image](https://fuukei-api.nyat.icu/api/sponsors)](https://afdian.com/a/mamori)
+<a href="https://afdian.com/a/mamori"><img alt="Afdian" height="50" src="assets/support/afdian.webp"></a><a href="https://liberapay.com/furina/donate"><img alt="liberapay" height="50" src="assets/support/liberapay.webp"></a><a href="https://app.unifans.io/c/somekawahitomi"><img alt="unifans" height="50" src="assets/support/unifans.webp"></a>
 
 ## テーマの開発者たち：
 

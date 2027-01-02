@@ -4,7 +4,7 @@
 
 **简体中文** | [繁體中文](README_tw.md) | [English](README_en.md) | [日本語](README_ja.md)
 
-[![Theme Sakurairo 3.1](assets/3.1/banner.svg)](CHANGELOG-3.1.md)
+[![Sakurairo 3.1 · 春日影](assets/3.1/banner.webp)](CHANGELOG-3.1.md)
 
 <h1 align="left">Theme Sakurairo </h1>
 
@@ -16,6 +16,8 @@
 
 ## 3.1 版本亮点
 
+[![春日影 · 搜索、归档、说说、区块、歌单和阅读位置](assets/3.1/features-zh.webp)](CHANGELOG-3.1.md)
+
 在搜索结果中按内容类型筛选，按年份或分类浏览归档。用区块编辑器插入短代码，或从头像菜单快速发布说说。
 
 [3.1 更新记录](CHANGELOG-3.1.md) · [升级指南](UPGRADE-3.1.md)
@@ -26,7 +28,7 @@
 
 - 你可以前往 [Github Release](https://github.com/mirai-mamori/Sakurairo/releases/latest) 或 [Gitee 镜像](https://gitee.com/mirai-mamori/Sakurairo) 下载
 
-- 使用 [无缝更新插件](https://github.com/mirai-mamori/wp-seamless-update/releases/latest) 第一时间获取最新更新
+- 使用 [无缝更新插件](https://github.com/Fuukei/wp-seamless-update/releases/latest) 第一时间获取最新更新
 
 - 使用本主题的博客：https://docs.fuukei.org/demo/
 
@@ -39,13 +41,11 @@
 
 ## 赞助商：
 
-<a href="https://waf.pro/"><img src="https://s.nmxc.ltd/sakurairo_vision/@3.0/readme/wafpro.webp" alt="warpro" width="200"></a>  
+<a href="https://waf.pro/"><img src="assets/support/wafpro.webp" alt="WAFPRO" width="200"></a>
 
 ## 感谢每一位支持我们的你：
 
-<a href="https://afdian.com/a/mamori"><img alt="afdian" height="50" src="https://s.nmxc.ltd/sakurairo_vision/@3.0/readme/afdian.webp"></a>
-
-[![image](https://fuukei-api.nyat.icu/api/sponsors)](https://afdian.com/a/mamori)
+<a href="https://afdian.com/a/mamori"><img alt="afdian" height="50" src="assets/support/afdian.webp"></a>
 
 ## 主题贡献：
 

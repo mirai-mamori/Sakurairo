@@ -10,6 +10,8 @@ Use WordPress 6.0 or later and PHP 8.0 or later. Back up the database and the cu
 
 For a preview build, enable local delivery of both critical and other frontend resources under **Resource Control**. Public CDN paths use the exact theme version and may be unavailable until release.
 
+The default Vision directory is `https://s.nmxc.ltd/sakurairo_vision/@3.1/`. The theme upgrades known official defaults once and preserves custom mirrors and custom images. If your mirror is still syncing, you can temporarily use the complete `@3.0/` directory for shared artwork. The theme includes its own login mark, settings logo and favicon.
+
 ### Install and check
 
 1. Open **Appearance → Themes → Add New → Upload Theme**. Choose the supplied ZIP and replace the installed Sakurairo theme. Previous candidates already report 3.1.0, so an automatic update notice may not appear.
@@ -35,6 +37,8 @@ If you need to roll back, restore the previous theme files and database backup t
 请使用 WordPress 6.0 及以上版本和 PHP 8.0 及以上版本。先备份数据库与 Sakurairo 主题目录，单独保存直接修改过的主题文件。建议先在测试站升级。
 
 使用预览版时，请在资源控制中开启两项本地前端资源选项。公共 CDN 路径包含完整版本号，正式发布前可能无法访问。
+
+默认视觉资源目录为 `https://s.nmxc.ltd/sakurairo_vision/@3.1/`。主题仅在升级时迁移已知的官方默认地址，保留自定义镜像与图片。如果镜像还在同步，可先将视觉资源路径设为完整的 `@3.0/` 目录。主题已自带登录页图标、设置页标志和站点图标。
 
 ### 安装与检查
 

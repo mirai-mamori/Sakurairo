@@ -1,4 +1,4 @@
-# Sakurairo 3.1
+# Sakurairo 3.1「春日影」
 
 [升级指南与迁移说明](UPGRADE-3.1.md) · [English](#english) · [Shortcodes and editor blocks](SHORTCODES.md)
 
@@ -25,6 +25,7 @@
 - 保留编辑器设定的链接打开方式。改进评论等级、隐私设置、验证码流程和登录选项。Vaptcha 使用 V4 和语言选择器。
 - 修复追番列表翻页、深色模式加载提示、社交图标切换及预格式文本被误判为代码的问题。
 - 新版首次加载时刷新旧归档与站点统计缓存。后台和项目说明采用 3.1 标志。
+- 更新了手写字标、车窗横幅和站点图标。旧版官方视觉资源路径会迁移到 3.1，自定义镜像地址保留不变。修复了默认字体请求只加载第一款字体的问题。
 
 ## English
 
@@ -49,3 +50,8 @@
 - Links respect the editor’s target. Comment levels, privacy controls, verification flows and login options have been updated. Vaptcha now uses V4 and a language selector.
 - Fixes cover Bangumi pagination, dark loading indicators, social sliders and accidental highlighting of preformatted blocks.
 - The first load refreshes older archive and statistics caches. The theme options and repository pages use the 3.1 artwork.
+- The new handwritten wordmark, train banner and favicon ship with the theme. Existing official Vision defaults move to 3.1. Custom mirrors are preserved. The default Google Fonts request now loads all three families.
+
+### Photography
+
+Spenser Sembrat on Unsplash photographed the [cherry blossoms](https://unsplash.com/photos/4Z4SvuZfzPQ) and the [passing train](https://unsplash.com/photos/UVUfxDQ2KQY).

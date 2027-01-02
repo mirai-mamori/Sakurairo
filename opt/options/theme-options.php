@@ -20,7 +20,7 @@ array(
   "EDIT" => __("Action Edit (only displays while user has sufficient permissions)","sakurairo_csf"),
 ));
 
-$vision_resource_basepath = get_option('iro_options')['vision_resource_basepath'] ?? 'https://s.nmxc.ltd/sakurairo_vision/@3.0/';
+$vision_resource_basepath = sakurairo_vision_base();
 
 $prefix = 'iro_options';
 
@@ -50,12 +50,9 @@ $prefix = 'iro_options';
 
       array(
         'type'    => 'content',
-        'content' => __('<a href="https://afdian.com/a/mamori"><img alt="afdian" height="50" src="https://s.nmxc.ltd/sakurairo_vision/@3.0/readme/afdian.webp"></a><a href="https://liberapay.com/furina/donate"><img alt="liberapay" height="50" src="https://s.nmxc.ltd/sakurairo_vision/@3.0/readme/liberapay.webp"></a><a href="https://app.unifans.io/c/somekawahitomi"><img alt="unifans" height="50" src="https://s.nmxc.ltd/sakurairo_vision/@3.0/readme/unifans.webp"></a>','sakurairo_csf'),
-      ),
-
-      array(
-        'type'    => 'content',
-        'content' => __('<img src="https://fuukei-api.nyat.icu/api/sponsors"  alt="Sponsor" width="100%" height="100%" />','sakurairo_csf'),
+        'content' => '<a href="https://afdian.com/a/mamori"><img alt="Afdian" height="50" src="' . esc_url(get_theme_file_uri('assets/support/afdian.webp')) . '"></a>'
+          . '<a href="https://liberapay.com/furina/donate"><img alt="Liberapay" height="50" src="' . esc_url(get_theme_file_uri('assets/support/liberapay.webp')) . '"></a>'
+          . '<a href="https://app.unifans.io/c/somekawahitomi"><img alt="Unifans" height="50" src="' . esc_url(get_theme_file_uri('assets/support/unifans.webp')) . '"></a>',
       ),
 
     )
@@ -143,7 +140,7 @@ $prefix = 'iro_options';
         'type'  => 'text',
         'title' => __('Site Icon','sakurairo_csf'),
         'desc'   => __('Fill in the address, which decides the icon next to the title above the browser','sakurairo_csf'),
-        'default' => $vision_resource_basepath . 'basic/favicon.ico'
+        'default' => get_theme_file_uri('assets/3.1/favicon.ico')
       ),
 
       array(
@@ -3575,7 +3572,7 @@ $prefix = 'iro_options';
 
       array(
         'type'    => 'content',
-        'content' => __('<img src="https://s.nmxc.ltd/sakurairo_vision/@3.0/options/postchat.webp" width="25%" height="25%"/>','sakurairo_csf'),
+        'content' => '<img src="' . esc_url($vision_resource_basepath . 'options/postchat.webp') . '" alt="PostChat" width="25%" />',
       ),
 
       array(
@@ -4086,7 +4083,7 @@ $prefix = 'iro_options';
 
       array(
         'type'    => 'content',
-        'content' => '<img src="' . esc_url(get_theme_file_uri('assets/3.1/headlogo.webp')) . '" alt="Sakurairo 3.1" width="472" height="256" style="max-width:100%;height:auto" />',
+        'content' => '<img src="' . esc_url(get_theme_file_uri('assets/3.1/headlogo.webp')) . '" alt="Sakurairo 3.1" width="472" height="132" style="max-width:100%;height:auto;aspect-ratio:472/132;object-fit:cover" />',
       ),
 
       array(
@@ -4190,7 +4187,7 @@ $prefix = 'iro_options';
         'type' => 'text',
         'title' => __('Vision Resource Basepath','sakurairo_csf'),
         'desc' => __('This link directory structure needs to be consistent with the <a href="https://github.com/Fuukei/Sakurairo_Vision">Sakurairo Vision</a> repositories officially provided by fuukei, otherwise some resources 404 may appear. The image source officially provided by <a href="https://waf.pro/">WAFPRO</a> is adopted by default.','sakurairo_csf'),
-        'default' => "https://s.nmxc.ltd/sakurairo_vision/@3.0/"
+        'default' => IRO_VISION_URL
       ),
 
       array(
