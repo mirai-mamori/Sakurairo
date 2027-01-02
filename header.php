@@ -128,7 +128,8 @@ header('X-Frame-Options: SAMEORIGIN');
         // Ensure all footnote links jump within the same page
         document.querySelectorAll('a[href^="#"]').forEach(function (link) {
             link.addEventListener('click', function (event) {
-                // Prevent default behavior if unnecessary
+                // PJAX manages fragment history and restores the reading position.
+                if (window._iro && window._iro.pjax && history.state && history.state.pjax != null) return;
                 event.preventDefault();
                 // Find the target element
                 const targetId = this.getAttribute('href').substring(1);
