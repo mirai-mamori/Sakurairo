@@ -64,7 +64,7 @@ msgstr "ナビゲーションメニューの角丸半径"
 
 #: customizer.php:153
 msgid "Classic Nav Style"
-msgstr "ナビゲーションタグ"
+msgstr "クラシックナビゲーションのスタイル"
 
 #: customizer.php:157
 msgid "Loose"
@@ -271,7 +271,7 @@ msgstr "情報バースタイル"
 
 #: customizer.php:661
 msgid "Cover Widget Transparency"
-msgstr "ダークモード透過度"
+msgstr "カバー上のウィジェットの透明度"
 
 #: customizer.php:686
 msgid "Cover Info Bar Avatar Radius"
@@ -511,7 +511,7 @@ msgstr "メタ情報可読性向上"
 
 #: customizer.php:1188
 msgid "Show shuoshuo on home page"
-msgstr "つぶやきを表示"
+msgstr "ホームページにツイートを表示"
 
 #: customizer.php:1194
 msgid "Article Area Card Information Meta Rounded Corners"
@@ -582,23 +582,23 @@ msgstr "テキストフォントサイズ"
 
 #: customizer.php:1377
 msgid "Widgets Panel"
-msgstr "小組件パネル"
+msgstr "ウィジェットパネル"
 
 #: customizer.php:1386
 msgid "Widgets Panel Button Radius"
-msgstr "小組件ボタン角丸"
+msgstr "ウィジェットパネルのボタンの角丸半径"
 
 #: customizer.php:1405
 msgid "Widgets Panel Widget Radius"
-msgstr "小組件角丸"
+msgstr "ウィジェットの角丸半径"
 
 #: customizer.php:1424
 msgid "Widgets Panel Font"
-msgstr "小組件フォント"
+msgstr "ウィジェットパネルのフォント"
 
 #: customizer.php:1430
 msgid "Widgets Panel WP Widget Area"
-msgstr "WP標準小組件表示"
+msgstr "WordPress のウィジェットエリアを表示"
 
 #: customizer.php:1436
 msgid "Widgets Panel Day&Night Switching"
@@ -610,11 +610,11 @@ msgstr "フォント切替設定"
 
 #: customizer.php:1448
 msgid "Global Default Font&Widgets Panel Font Switching A"
-msgstr "メインフォント/小組件フォントA"
+msgstr "既定のフォント／ウィジェットパネルのフォント A"
 
 #: customizer.php:1462
 msgid "Widgets Panel Font Switching B"
-msgstr "小組件フォントB"
+msgstr "ウィジェットパネルのフォント B"
 
 #: customizer.php:1470
 msgid "♡Option Switcher"
@@ -814,10 +814,8 @@ msgid "Placeholder SVG when loading the next page"
 msgstr "次ページ読み込み時のプレースホルダーSVG"
 
 #: customizer.php:1729
-#, fuzzy
-#| msgid "Global Options"
 msgid "Common Options"
-msgstr "共通オプション"
+msgstr "共通設定"
 
 #: customizer.php:1738
 msgid "Page Layout Style"
@@ -836,16 +834,12 @@ msgid "Page Decoration Image"
 msgstr "ページ装飾画像"
 
 #: customizer.php:1754
-#, fuzzy
-#| msgid "Cover Animation"
 msgid "Page Title Animation"
-msgstr "ページタイトルアニメーション"
+msgstr "ページタイトルのアニメーション"
 
 #: customizer.php:1760
-#, fuzzy
-#| msgid "Cover Animation Time"
 msgid "Page Title Animation Time"
-msgstr "ページタイトルアニメーションの時間"
+msgstr "ページタイトルのアニメーション時間（秒）"
 
 #: customizer.php:1791
 msgid "Page Image Placeholder SVG"
@@ -856,15 +850,12 @@ msgid "Posts Pages"
 msgstr "投稿ページ"
 
 #: customizer.php:1807
-#, fuzzy
 msgid "This option is only valid for articles with cover"
-msgstr "このオプションは、表紙が設定されている記事に対してのみ有効です"
+msgstr "カバー画像が設定された記事にのみ適用されます。"
 
 #: customizer.php:1808
-#, fuzzy
-#| msgid "Article Area Title Font Size"
 msgid "Article Page Title Font Size"
-msgstr "記事ページタイトルのフォントサイズ"
+msgstr "記事タイトルのフォントサイズ"
 
 #: customizer.php:1827
 msgid "Article Page Title Underline Animation"
@@ -884,11 +875,9 @@ msgstr "アクション編集（十分な権限がある場合のみ表示）"
 
 #: customizer.php:1851
 msgid "Article Page Auto Show Menu"
-msgstr "記事ページのメニュー自動表示"
+msgstr "記事ページで目次を自動表示"
 
 #: customizer.php:1857
-#, fuzzy
-#| msgid "Display Area Background Color"
 msgid "Inline Code Background Color"
 msgstr "インラインコードの背景色"
 
@@ -905,14 +894,10 @@ msgid "Article Page Function Bar"
 msgstr "記事ページ機能バー"
 
 #: customizer.php:1907
-#, fuzzy
-#| msgid "Article Area"
 msgid "Article License"
-msgstr "記事ライセンス"
+msgstr "記事のライセンス"
 
 #: customizer.php:1909
-#, fuzzy
-#| msgid "Display Area"
 msgid "Not Display"
 msgstr "非表示"
 
@@ -941,8 +926,6 @@ msgid "Article Page Author Avatar"
 msgstr "記事ページの著者アバター"
 
 #: customizer.php:2016
-#, fuzzy
-#| msgid "Article Area"
 msgid "Article Page Author Name"
 msgstr "記事ページの著者名"
 
@@ -955,20 +938,16 @@ msgid "Article Last Update Time"
 msgstr "記事の最終更新時間"
 
 #: customizer.php:2055
-#, fuzzy
-#| msgid "Article Area"
 msgid "Article Tag"
-msgstr "記事タグ"
+msgstr "記事のタグ"
 
 #: customizer.php:2068
 msgid "Article Page Prev/Next Article Switcher"
 msgstr "記事ページの前後記事切り替え機能"
 
 #: customizer.php:2075
-#, fuzzy
-#| msgid "Global Options"
 msgid "Comment Options"
-msgstr "コメントオプション"
+msgstr "コメント設定"
 
 #: customizer.php:2084
 msgid "Page Comment Area Display"
@@ -995,9 +974,8 @@ msgid "Page Comment Area Bottom Right Background Image"
 msgstr "ページコメントエリア右下の背景画像"
 
 #: customizer.php:2120
-#, fuzzy
 msgid "Comment Area Emoticon"
-msgstr "コメントエリアのエモーティコン"
+msgstr "コメント欄の絵文字パック"
 
 #: customizer.php:2121
 msgid "Please go to the backend to configure your custom emoticon pack"

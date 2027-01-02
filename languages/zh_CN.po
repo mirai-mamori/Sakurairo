@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Sakurairo\n"
-"POT-Creation-Date: 2025-09-05 16:56+0800\n"
-"PO-Revision-Date: 2025-09-05 17:00+0800\n"
+"POT-Creation-Date: 2027-01-02 20:35+0900\n"
+"PO-Revision-Date: 2027-01-02 20:38+0900\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: zh_CN\n"
@@ -643,7 +643,7 @@ msgstr "管理后台"
 
 #: functions.php:2293
 msgid "QQ"
-msgstr ""
+msgstr "QQ"
 
 #: functions.php:2395
 msgid "Sidebar"
@@ -651,7 +651,7 @@ msgstr "侧栏"
 
 #: functions.php:2437
 msgid "For security reasons, JavaScript is not allowed in comments."
-msgstr ""
+msgstr "出于安全考虑，评论中不允许使用 JavaScript。"
 
 #: functions.php:2562
 msgid ""
@@ -706,7 +706,7 @@ msgstr "复选框"
 
 #: functions.php:3592
 msgid "It's a secret"
-msgstr ""
+msgstr "这是个秘密"
 
 #: functions.php:3633
 msgid "Invalid request method."
@@ -1034,7 +1034,7 @@ msgstr "未设置"
 
 #: inc/chatgpt/aigc-manage.php:16
 msgid "API Key: "
-msgstr ""
+msgstr "API 密钥："
 
 #: inc/chatgpt/aigc-manage.php:16
 msgid "Set (Length: "
@@ -1347,32 +1347,26 @@ msgstr "该文章的总结已被删除。"
 
 #: inc/chatgpt/aigc-manage.php:624
 msgid "This is a test summary content."
-msgstr ""
+msgstr "这是一段测试用的文章总结。"
 
 #: inc/chatgpt/aigc-manage.php:629
-#, fuzzy
-#| msgid "Save failed!"
 msgid "Test save failed!"
-msgstr "保存失败！"
+msgstr "保存测试数据失败！"
 
 #: inc/chatgpt/aigc-manage.php:632
-#, fuzzy
-#| msgid "Annotations updated successfully"
 msgid "Test data saved successfully!"
-msgstr "注释更新成功"
+msgstr "测试数据已保存！"
 
 #: inc/chatgpt/aigc-manage.php:663
-#, fuzzy
-#| msgid "About Article Annotations"
 msgid "About Article Summaries"
-msgstr "关于文章注释"
+msgstr "关于文章总结"
 
 #: inc/chatgpt/aigc-manage.php:664
 msgid ""
 "This feature uses ChatGPT to generate concise summaries of your articles. "
 "The summaries are stored separately and can be used to display article "
 "excerpts."
-msgstr ""
+msgstr "此功能使用 ChatGPT 为文章生成简短的总结。总结会单独保存，可用作文章摘要。"
 
 #: inc/chatgpt/aigc-manage.php:678
 msgid "Generate Summary for Post"
@@ -1380,13 +1374,11 @@ msgstr "生成文章总结"
 
 #: inc/chatgpt/aigc-manage.php:695
 msgid "Generate Summary"
-msgstr ""
+msgstr "生成总结"
 
 #: inc/chatgpt/aigc-manage.php:696
-#, fuzzy
-#| msgid "Delete"
 msgid "Delete Summary"
-msgstr "删除"
+msgstr "删除总结"
 
 #: inc/chatgpt/aigc-manage.php:696
 msgid "Are you sure you want to delete the summary for this post?"
@@ -1394,13 +1386,11 @@ msgstr "你确定要删除该文章的总结数据吗？"
 
 #: inc/chatgpt/aigc-manage.php:697
 msgid "Save Test Data"
-msgstr ""
+msgstr "保存测试数据"
 
 #: inc/chatgpt/aigc-manage.php:704
-#, fuzzy
-#| msgid "Posts with Generated Annotations"
 msgid "Posts with Generated Summaries"
-msgstr "带有注释的文章"
+msgstr "已生成总结的文章"
 
 #: inc/chatgpt/aigc-manage.php:706
 msgid "Currently, no posts contain summary data."
@@ -1415,18 +1405,16 @@ msgid "View/Edit Summary"
 msgstr "查看/编辑文章总结"
 
 #: inc/chatgpt/aigc-manage.php:735
-#, fuzzy
-#| msgid "Are you sure you want set it private?"
 msgid "Are you sure you want to delete this summary?"
-msgstr "是否要将其设置为私密？"
+msgstr "确定要删除这份总结吗？"
 
 #: inc/chatgpt/aigc-manage.php:751 inc/chatgpt/aigc-manage.php:778
 msgid "Post Summary: "
-msgstr ""
+msgstr "文章总结："
 
 #: inc/chatgpt/aigc-manage.php:756
 msgid "Save Summary"
-msgstr ""
+msgstr "保存总结"
 
 #: inc/chatgpt/aigc-manage.php:799
 #: user/modules/shuoshuo.php:413
@@ -1434,26 +1422,20 @@ msgid "Saving..."
 msgstr "保存中…"
 
 #: inc/chatgpt/aigc-manage.php:810
-#, fuzzy
-#| msgid "Uploaded successfully~"
 msgid "Summary saved successfully!"
-msgstr "上传成功~"
+msgstr "总结已保存！"
 
 #: inc/chatgpt/aigc-manage.php:816
-#, fuzzy
-#| msgid "Save failed!"
 msgid "Save failed"
-msgstr "保存失败！"
+msgstr "保存失败"
 
 #: inc/chatgpt/aigc-manage.php:820
 msgid "Error parsing response"
-msgstr ""
+msgstr "无法解析响应"
 
 #: inc/chatgpt/aigc-manage.php:825
-#, fuzzy
-#| msgid "Save failed!"
 msgid "Request failed"
-msgstr "保存失败！"
+msgstr "请求失败"
 
 #: inc/chatgpt/aigc-manage.php:889
 msgid "This post does not have a summary"
@@ -1461,7 +1443,7 @@ msgstr "该文章没有任何总结数据"
 
 #: inc/chatgpt/aigc-manage.php:918
 msgid "Summary cannot be empty"
-msgstr ""
+msgstr "总结不能为空"
 
 #: inc/chatgpt/aigc-manage.php:924
 msgid "Failed to update summary"
@@ -1473,7 +1455,7 @@ msgstr "总结更新成功"
 
 #: inc/chatgpt/aigc-manage.php:938
 msgid "Article Summary"
-msgstr ""
+msgstr "文章总结"
 
 #: inc/chatgpt/aigc-manage.php:954
 #, php-format
@@ -1486,7 +1468,7 @@ msgstr ""
 
 #: inc/chatgpt/aigc-manage.php:959
 msgid "Summary Preview:"
-msgstr ""
+msgstr "总结预览："
 
 #: inc/chatgpt/aigc-manage.php:962
 msgid "Edit in Summary Management Page"
@@ -1556,7 +1538,7 @@ msgstr "出现了一个错误。"
 
 #: inc/classes/Images.php:24
 msgid "Image Failed to Load"
-msgstr ""
+msgstr "图片加载失败"
 
 #: functions.php:2860 inc/classes/IpLocation.php:246 inc/classes/IpLocation.php:275
 msgid "Unknown"
@@ -1737,7 +1719,7 @@ msgstr "链接名称"
 
 #: inc/link-status.php:103
 msgid "URL"
-msgstr ""
+msgstr "网址"
 
 #: inc/link-status.php:104
 msgid "Status"
@@ -1922,13 +1904,11 @@ msgstr "验证答案貌似不正确呢"
 
 #: inc/theme-plus.php:184
 msgid "Please wait for cloudflare turnstile checking..."
-msgstr ""
+msgstr "正在进行 Cloudflare Turnstile 验证，请稍候…"
 
 #: inc/theme-plus.php:195 inc/theme-plus.php:199
-#, fuzzy
-#| msgid "Security verification failed."
 msgid "Captcha verification failed"
-msgstr "安全验证失败。"
+msgstr "验证码验证失败"
 
 #: inc/theme-plus.php:288 inc/theme-plus.php:341
 #, php-format
@@ -2107,7 +2087,7 @@ msgstr "篇"
 
 #: user/page-archive.php:818
 msgid "article"
-msgstr ""
+msgstr "文章"
 
 #: user/page-bangumi.php:217 user/page-bilibiliFavList.php:652
 #: user/page-followVideos.php:207
@@ -2351,13 +2331,45 @@ msgstr "已保存"
 msgid "Network error"
 msgstr "网络错误"
 
+#: inc/api.php:169
+msgid "Authentication required to upload images."
+msgstr "请登录后再上传图片。"
+
+#: inc/api.php:177
+msgid "Unauthorized client."
+msgstr "客户端未获授权。"
+
+#: inc/api.php:186
+msgid "You are not allowed to upload files."
+msgstr "你没有上传文件的权限。"
+
+#: inc/classes/Captcha.php:125
+msgid "Too many captcha requests. Please try again later."
+msgstr "验证码请求过于频繁，请稍后再试。"
+
+#: inc/theme-plus.php:180
+msgid "This captcha has already been used. Please refresh the captcha and try again."
+msgstr "此验证码已使用，请刷新验证码后重试。"
+
+#: inc/theme-plus.php:227
+msgid "Comment submission failed. Please try again."
+msgstr "评论提交失败，请重试。"
+
+#: search.php:74
+msgid "Previous page"
+msgstr "上一页"
+
+#: search.php:75
+msgid "Next page"
+msgstr "下一页"
+
 #. Theme Name of the plugin/theme
 msgid "Sakurairo"
 msgstr "桜いろ"
 
 #. Theme URI of the plugin/theme
 msgid "https://github.com/mirai-mamori/Sakurairo"
-msgstr ""
+msgstr "https://github.com/mirai-mamori/Sakurairo"
 
 #. Description of the plugin/theme
 msgid ""
@@ -2370,11 +2382,11 @@ msgstr ""
 
 #. Author of the plugin/theme
 msgid "Created by Fuukei"
-msgstr ""
+msgstr "由 Fuukei 创作"
 
 #. Author URI of the plugin/theme
 msgid "https://docs.fuukei.org/"
-msgstr ""
+msgstr "https://docs.fuukei.org/"
 
 #~ msgid "Please do not try to use Javascript in your comments!"
 #~ msgstr "请不要尝试在你的评论中添加JavaScript!"

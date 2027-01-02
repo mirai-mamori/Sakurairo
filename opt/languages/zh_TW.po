@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Codestar Framework Modified by Fuukei\n"
-"POT-Creation-Date: 2025-09-05 16:49+0800\n"
-"PO-Revision-Date: 2025-09-05 16:50+0800\n"
+"POT-Creation-Date: 2027-01-02 20:37+0900\n"
+"PO-Revision-Date: 2027-01-02 20:37+0900\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: zh_TW\n"
@@ -707,23 +707,6 @@ msgstr "哩後！"
 msgid "Thank you to everyone who supports us!"
 msgstr "感謝所有支持我們的人！"
 
-#: options/theme-options.php:52
-msgid ""
-"<a href=\"https://afdian.com/a/mamori\"><img alt=\"afdian\" height=\"50\" "
-"src=\"https://s.nmxc.ltd/sakurairo_vision/@3.0/readme/afdian.webp\"></a><a "
-"href=\"https://liberapay.com/furina/donate\"><img alt=\"liberapay\" "
-"height=\"50\" src=\"https://s.nmxc.ltd/sakurairo_vision/@3.0/readme/"
-"liberapay.webp\"></a><a href=\"https://app.unifans.io/c/"
-"somekawahitomi\"><img alt=\"unifans\" height=\"50\" src=\"https://s.nmxc.ltd/"
-"sakurairo_vision/@3.0/readme/unifans.webp\"></a>"
-msgstr ""
-
-#: options/theme-options.php:57
-msgid ""
-"<img src=\"https://fuukei-api.nyat.icu/api/sponsors\"  alt=\"Sponsor\" "
-"width=\"100%\" height=\"100%\" />"
-msgstr ""
-
 #: options/theme-options.php:65
 msgid "Preliminary Options"
 msgstr "初步設定"
@@ -811,13 +794,21 @@ msgid ""
 "browser"
 msgstr "填寫地址，站點Logo即瀏覽器上方標題旁的圖標"
 
+#: options/theme-options.php:149
+msgid "Auto SEO"
+msgstr "自動 SEO"
+
 #: options/theme-options.php:151
-msgid "Custom Site Keywords and Descriptions"
-msgstr "自定義站點關鍵字和描述"
+msgid "Do not use theme SEO"
+msgstr "不使用佈景主題的 SEO 功能"
 
 #: options/theme-options.php:152
-msgid "After turning on, you can customize the site keywords and descriptions"
-msgstr "開啟之後可自定義填充站點關鍵字和描述"
+msgid "Auto complete SEO"
+msgstr "僅補上缺少的關鍵字和描述"
+
+#: options/theme-options.php:153
+msgid "Always add theme SEO"
+msgstr "一律加入佈景主題的關鍵字和描述"
 
 #: options/theme-options.php:159
 msgid "Site Keywords"
@@ -1113,9 +1104,9 @@ msgstr "導航菜單圆角"
 msgid "Slide to adjust, the recommended value is 50"
 msgstr "滑動滑塊，推薦數值為50"
 
-#: options/theme-options.php:481
+#: options/theme-options.php:483
 msgid "Classic Nav Style"
-msgstr "導航欄樣式"
+msgstr "經典導覽列樣式"
 
 #: options/theme-options.php:487
 msgid "Apperance Style"
@@ -1400,11 +1391,9 @@ msgid ""
 "Add HTML code at the end of the page. Useful for adding customize JavaScript."
 msgstr "在尾頁添加HTML程式碼。可用於添加 JavaScript "
 
-#: options/theme-options.php:878
-#, fuzzy
-#| msgid "Footer Online Music Player"
+#: options/theme-options.php:889
 msgid "Music Player"
-msgstr "頁尾線上音樂播放器"
+msgstr "音樂播放器"
 
 #: options/theme-options.php:884
 msgid "Footer Online Music Player"
@@ -1978,9 +1967,9 @@ msgstr "封面下拉箭頭顏色（深色模式）"
 msgid "Customize the colors, dark colors are recommended"
 msgstr "自定義顏色，建議使用深色系顏色"
 
-#: options/theme-options.php:1522
+#: options/theme-options.php:1559
 msgid "Infos"
-msgstr ""
+msgstr "資訊欄"
 
 #: options/theme-options.php:1528
 msgid "Cover Info Bar"
@@ -2376,37 +2365,37 @@ msgstr "網易云音樂"
 msgid "Weibo"
 msgstr "新浪微博"
 
-#: options/theme-options.php:2027
+#: options/theme-options.php:2064
 msgid "Github"
-msgstr ""
+msgstr "GitHub"
 
-#: options/theme-options.php:2035
+#: options/theme-options.php:2072
 msgid "Telegram"
-msgstr ""
+msgstr "Telegram"
 
-#: options/theme-options.php:2043 options/theme-options.php:2995
+#: options/theme-options.php:2080 options/theme-options.php:3051
 msgid "Steam"
-msgstr ""
+msgstr "Steam"
 
-#: options/theme-options.php:2051
+#: options/theme-options.php:2088
 msgid "Youtube"
-msgstr ""
+msgstr "YouTube"
 
-#: options/theme-options.php:2059
+#: options/theme-options.php:2096
 msgid "Instagram"
-msgstr ""
+msgstr "Instagram"
 
-#: options/theme-options.php:2067
+#: options/theme-options.php:2104
 msgid "Tiktok"
-msgstr ""
+msgstr "抖音"
 
-#: options/theme-options.php:2075
+#: options/theme-options.php:2112
 msgid "YELLOWnote"
-msgstr ""
+msgstr "小紅書"
 
-#: options/theme-options.php:2083
+#: options/theme-options.php:2120
 msgid "Discord"
-msgstr ""
+msgstr "Discord"
 
 #: options/theme-options.php:2091
 msgid "ZhiHu"
@@ -2416,13 +2405,13 @@ msgstr "知乎"
 msgid "Linkedin"
 msgstr "領英"
 
-#: options/theme-options.php:2107
+#: options/theme-options.php:2144
 msgid "Twitter"
-msgstr ""
+msgstr "Twitter"
 
-#: options/theme-options.php:2115
+#: options/theme-options.php:2152
 msgid "Facebook"
-msgstr ""
+msgstr "Facebook"
 
 #: options/theme-options.php:2123
 msgid "Email Username"
@@ -2791,9 +2780,9 @@ msgstr "頁面排版樣式"
 msgid "Default Style"
 msgstr "默認樣式"
 
-#: options/theme-options.php:2518
+#: options/theme-options.php:2555
 msgid "Github Style"
-msgstr "Github樣式"
+msgstr "GitHub 樣式"
 
 #: options/theme-options.php:2526
 msgid "Page Decoration Image"
@@ -2904,15 +2893,15 @@ msgstr "開啟且文章設定了特色圖像之後，文章標題將有下劃線
 msgid "Display Article Meta before the Contents"
 msgstr "文章頁面顯示元素"
 
-#: options/theme-options.php:2633
+#: options/theme-options.php:2670
 msgid "Article Page Auto Show Menu"
-msgstr "文章頁面自動顯示菜單"
+msgstr "文章頁自動顯示目錄"
 
-#: options/theme-options.php:2634
+#: options/theme-options.php:2671
 msgid ""
 "Enabled by default, the article page will automatically show the menu. PHP "
 "extension \"DOM\" is required for this feature."
-msgstr "默認開啟，文章頁面會自動顯示菜單，此功能需要PHP擴展“DOM”。"
+msgstr "預設啟用，在文章頁自動顯示目錄。此功能需要 PHP 的 DOM 擴充功能。"
 
 #: options/theme-options.php:2641
 msgid "Inline Code Background Color"
@@ -3271,21 +3260,21 @@ msgstr "遊戲封面CDN"
 msgid "Select based on your user region"
 msgstr "根據您的用戶地區選擇"
 
-#: options/theme-options.php:2981
+#: options/theme-options.php:3037
 msgid "Steam China"
-msgstr ""
+msgstr "Steam China"
 
-#: options/theme-options.php:2982
+#: options/theme-options.php:3038
 msgid "Steam akamai"
-msgstr ""
+msgstr "Steam Akamai"
 
-#: options/theme-options.php:2983
+#: options/theme-options.php:3039
 msgid "Steam fastly"
-msgstr ""
+msgstr "Steam Fastly"
 
-#: options/theme-options.php:2984
+#: options/theme-options.php:3040
 msgid "Steam cloudflare"
-msgstr ""
+msgstr "Steam Cloudflare"
 
 #: options/theme-options.php:2992
 msgid "Game Store Link"
@@ -3299,9 +3288,9 @@ msgstr "選擇要跳轉到的遊戲商店連結"
 msgid "XiaoHeiHe"
 msgstr "小黑盒"
 
-#: options/theme-options.php:2997
+#: options/theme-options.php:3053
 msgid "SteamDB"
-msgstr ""
+msgstr "SteamDB"
 
 #: options/theme-options.php:3015
 msgid "Comment-related Options"
@@ -3346,9 +3335,9 @@ msgid ""
 "When the user does not type any text, they will appear in the comment box."
 msgstr "當用戶未填寫內容時，它們將預設顯示在評論框中"
 
-#: options/theme-options.php:3047
+#: options/theme-options.php:3103
 msgid "To trace the bright moonlight"
-msgstr ""
+msgstr "循著皎潔的月光"
 
 #: options/theme-options.php:3053
 msgid "Custom Submit Button Content"
@@ -3391,9 +3380,9 @@ msgstr "嗶哩嗶哩表情包"
 msgid "Baidu Tieba Emoticon Pack"
 msgstr "百度貼吧表情包"
 
-#: options/theme-options.php:3079
+#: options/theme-options.php:3135
 msgid "Emoji"
-msgstr ""
+msgstr "顏文字"
 
 #: options/theme-options.php:3080
 msgid "Customized Emoticon Pack"
@@ -3523,9 +3512,9 @@ msgstr "後端解析頭貼接口（高安全性，慢速）"
 msgid "Page Comment Area Upload Image Interface"
 msgstr "頁面留言板上傳圖像接口"
 
-#: options/theme-options.php:3196
+#: options/theme-options.php:3252
 msgid "Maximum image upload size"
-msgstr ""
+msgstr "單張圖片上傳大小上限"
 
 #: options/theme-options.php:3207
 msgid "Imgur Client ID"
@@ -3652,13 +3641,13 @@ msgstr "其他設定"
 msgid "Login Screen and Dashboard Related Options"
 msgstr "登入介面和儀錶盤相關設定"
 
-#: options/theme-options.php:3309
+#: options/theme-options.php:3389
 msgid ""
 "You can click <a href=\"https://docs.fuukei.org/Sakurairo/Others/"
 "#%E7%99%BB%E5%BD%95%E7%95%8C%E9%9D%A2%E5%92%8C%E4%BB%AA%E8%A1%A8%E7%9B%98%E7%9B%B8%E5%85%B3%E8%AE%BE%E7%BD%AE\">here</"
 "a> to learn how to set the options on this page"
 msgstr ""
-"您可以按下 <a href=\"ttps://docs.fuukei.org/Sakurairo/Others/"
+"您可以按下 <a href=\"https://docs.fuukei.org/Sakurairo/Others/"
 "#%E7%99%BB%E5%BD%95%E7%95%8C%E9%9D%A2%E5%92%8C%E4%BB%AA%E8%A1%A8%E7%9B%98%E7%9B%B8%E5%85%B3%E8%AE%BE%E7%BD%AE\">"
 "此處</a> 瞭解如何在此頁面上設定選項"
 
@@ -3686,21 +3675,21 @@ msgstr "設定你的登入介面Logo"
 msgid "Captcha Selection"
 msgstr "驗證碼選項"
 
-#: options/theme-options.php:3342
+#: options/theme-options.php:3422
 msgid "Vaptcha"
-msgstr ""
+msgstr "Vaptcha 驗證碼"
 
-#: options/theme-options.php:3351
+#: options/theme-options.php:3431
 msgid "Vaptcha VID"
-msgstr ""
+msgstr "Vaptcha VID"
 
 #: options/theme-options.php:3353
 msgid "Fill in your Vaptcha VID"
 msgstr "填寫你的Vaptcha VID"
 
-#: options/theme-options.php:3359
+#: options/theme-options.php:3439
 msgid "Vaptcha KEY"
-msgstr ""
+msgstr "Vaptcha 金鑰"
 
 #: options/theme-options.php:3361
 msgid "Fill in your Vaptcha KEY"
@@ -3718,17 +3707,17 @@ msgstr "簡體中文"
 msgid "English"
 msgstr "英文"
 
-#: options/theme-options.php:3383
+#: options/theme-options.php:3459
 msgid "Turnstile Site Key"
-msgstr ""
+msgstr "Turnstile 網站金鑰（Site Key）"
 
 #: options/theme-options.php:3385
 msgid "Fill in your Turnstile Site Key"
 msgstr "請輸入您的Turnstile Site Key"
 
-#: options/theme-options.php:3391
+#: options/theme-options.php:3467
 msgid "Turnstile Secret Key"
-msgstr ""
+msgstr "Turnstile 私密金鑰（Secret Key）"
 
 #: options/theme-options.php:3393
 msgid "Fill in your Turnstile Secret Key"
@@ -3797,23 +3786,17 @@ msgstr ""
 "您可以按下 <a href=\"https://docs.fuukei.org/Sakurairo/Others/"
 "#ChatGPT%E8%AE%BE%E7%BD%AE\">此處</a> 瞭解如何設定此頁面上的選項"
 
-#: options/theme-options.php:3499
-msgid ""
-"<img src=\"https://s.nmxc.ltd/sakurairo_vision/@3.0/options/postchat.webp\" "
-"width=\"25%\" height=\"25%\"/>"
-msgstr ""
-
 #: options/theme-options.php:3507
 msgid "Reset to API providers' default options"
 msgstr "重設為 API 提供者的預設選項"
 
-#: options/theme-options.php:3510
+#: options/theme-options.php:3586
 msgid "PostChat"
-msgstr ""
+msgstr "PostChat"
 
-#: options/theme-options.php:3513
+#: options/theme-options.php:3589
 msgid "OpenAI"
-msgstr ""
+msgstr "OpenAI"
 
 #: options/theme-options.php:3539
 msgid "Reset successfully"
@@ -3874,21 +3857,16 @@ msgid ""
 "experience frequent \"request timed out\" errors."
 msgstr "等待 AI 服務回應的時間上限。如果您經常遇到「要求逾時」錯誤，請增加。"
 
-#: options/theme-options.php:3599
-#, fuzzy
-#| msgid "ChatGPT Article Summarize"
+#: options/theme-options.php:3675
 msgid "ChatGPT Auto Article Summarize"
-msgstr "ChatGPT文章摘要"
+msgstr "使用 ChatGPT 自動產生文章摘要"
 
-#: options/theme-options.php:3600
-#, fuzzy
-#| msgid ""
-#| "After turning on, title and context of your articles will be "
-#| "automatically sent to ChatGPT to generate excerpts."
+#: options/theme-options.php:3676
 msgid ""
 "After turning on, title and context of your articles will be automatically "
 "sent to ChatGPT to generate excerpts when you save your articles."
-msgstr "開啟後，您文章的標題和內容會自動傳送至 ChatGPT，以產生摘錄。"
+msgstr ""
+"啟用後，每次儲存文章時，系統都會將文章標題和內文傳送至 ChatGPT 以產生摘要。"
 
 #: options/theme-options.php:3606
 msgid ""
@@ -4108,17 +4086,17 @@ msgstr "選擇要使用的圖片燈箱效果，使用 fancybox 時將載入額�
 msgid "off"
 msgstr "關"
 
-#: options/theme-options.php:3807
+#: options/theme-options.php:3875
 msgid "baguetteBox"
-msgstr ""
+msgstr "baguetteBox"
 
-#: options/theme-options.php:3808
+#: options/theme-options.php:3876
 msgid "fancybox"
-msgstr ""
+msgstr "Fancybox"
 
-#: options/theme-options.php:3809
+#: options/theme-options.php:3877
 msgid "lightgallery"
-msgstr ""
+msgstr "lightGallery"
 
 #: options/theme-options.php:3816
 msgid ""
@@ -4213,6 +4191,14 @@ msgstr "相對於自動載入地址。留空以使用默認值"
 msgid "Prism.js: Code Highlight Theme (Dark Mode)"
 msgstr "Prism.js：程式碼高亮主題（深色模式）"
 
+#: options/theme-options.php:3982
+msgid "Enable Built-in MathJax"
+msgstr "啟用內建的 MathJax"
+
+#: options/theme-options.php:3983
+msgid "Disable this option if MathJax is provided by other methods."
+msgstr "如果已透過其他方式載入 MathJax，請關閉此選項。"
+
 #: options/theme-options.php:3914
 msgid ""
 "The following Options are not recommended to be modified blindly, please use "
@@ -4223,29 +4209,24 @@ msgstr "以下設定不推薦盲目進行修改，請在他人的指導下使用
 msgid "Image CDN"
 msgstr "圖像CDN"
 
-#: options/theme-options.php:3921
-#, fuzzy
-#| msgid ""
-#| "Note: fill in the format https://your CDN domain/. This means that images "
-#| "with original path http://your.domain/wp-content/uploads/2018/05/xx.png "
-#| "will be loaded from http://your CDN domain/2018/05/xx.png"
+#: options/theme-options.php:3997
 msgid ""
 "Note: fill in the format https://cdn.example.org, DO NOT add a slash at the "
 "end of the url. This means that images with original path http://"
 "cdn.example.org/wp-content/uploads/2018/05/xx.png will be loaded from http://"
 "cdn.example.org/2018/05/xx.png"
 msgstr ""
-"注意：填寫格式為 http(s)://你的CDN域名/。也就是說，原路徑為 http://"
-"your.domain/wp-content/uploads/2018/05/xx.png 的圖像將從 http://你的CDN域名/"
-"2018/05/xx.png 載入"
+"請依照 https://cdn.example.org 的格式填寫，結尾不要加斜線。原網址為 http://"
+"cdn.example.org/wp-content/uploads/2018/05/xx.png 的圖片將從 http://"
+"cdn.example.org/2018/05/xx.png 載入。"
 
 #: options/theme-options.php:3928
 msgid "Articles Categories (Do not display)"
 msgstr "文章分類（不顯示）"
 
-#: options/theme-options.php:3929 options/theme-options.php:3936
+#: options/theme-options.php:4005 options/theme-options.php:4012
 msgid "Fill in category ID, seperate in English\" , \" when more than one"
-msgstr "'填寫分類ID，多個用英文“ , ”分開"
+msgstr "填入分類 ID，多個 ID 請以半形逗號分隔。"
 
 #: options/theme-options.php:3935
 msgid "Image Display Category"
@@ -4322,12 +4303,6 @@ msgstr "關於主題"
 #: options/theme-options.php:4005
 msgid "Version Info"
 msgstr "版本資訊"
-
-#: options/theme-options.php:4010
-msgid ""
-"<img src=\"https://s.nmxc.ltd/sakurairo_vision/@3.0/series/headlogo.webp\"  "
-"alt=\"Theme Information\" />"
-msgstr ""
 
 #: options/theme-options.php:4016
 #, php-format
@@ -4456,11 +4431,13 @@ msgstr ""
 msgid "Theme Contributors"
 msgstr "貢獻者"
 
-#: options/theme-options.php:4124
+#: options/theme-options.php:4200
 msgid ""
 "<img src=\"https://fuukei-api.nyat.icu/api/contributors\" alt=\"Theme "
 "Contributors\" width=\"100%\" height=\"100%\" />"
 msgstr ""
+"<img src=\"https://fuukei-api.nyat.icu/api/contributors\" alt=\"佈景主題貢獻"
+"者\" width=\"100%\" height=\"100%\" />"
 
 #: options/theme-options.php:4129
 msgid "Privacy information"
@@ -4499,18 +4476,21 @@ msgstr ""
 msgid "Reference Information"
 msgstr "引用資訊"
 
-#: options/theme-options.php:4154
+#: options/theme-options.php:4230
 msgid ""
 "<p>Fluent Design Icon Referenced by Paradox Fluent Icon Pack</p>\n"
 "        <p>MUH2 Design Icon Referenced by 缄默 <a href=\"https://"
 "www.coolapk.com/apk/com.muh2.icon\">MUH2 Icon Pack</a></p>"
 msgstr ""
+"<p>Fluent Design 圖示參考了 Paradox Fluent Icon Pack。</p>\n"
+"        <p>MUH2 圖示參考了缄默的 <a href=\"https://www.coolapk.com/apk/"
+"com.muh2.icon\">MUH2 Icon Pack</a>。</p>"
 
 #: options/theme-options.php:4160
 msgid "Dependency Information"
 msgstr "依賴資訊"
 
-#: options/theme-options.php:4165
+#: options/theme-options.php:4241
 msgid ""
 "<p>Options Framework Relies on the Codestar Open Source <a href=\"https://"
 "github.com/Codestar/codestar-framework\">Codestar Framework</a> Project</p>\n"
@@ -4520,8 +4500,15 @@ msgid ""
 "        <p>Visual Editor Related Functions Relies on Themeum Open Source <a "
 "href=\"https://github.com/themeum/kirki\">Kirki</a> Project</p>"
 msgstr ""
+"<p>設定框架以 Codestar 的開放原始碼專案 <a href=\"https://github.com/"
+"Codestar/codestar-framework\">Codestar Framework</a> 為基礎。</p>\n"
+"        <p>更新功能使用 YahnisElsts 的開放原始碼專案 <a href=\"https://"
+"github.com/YahnisElsts/plugin-update-checker\">Plugin Update Checker</a>。</"
+"p>\n"
+"        <p>視覺化編輯功能使用 Themeum 的開放原始碼專案 <a href=\"https://"
+"github.com/themeum/kirki\">Kirki</a>。</p>"
 
-#: options/theme-options.php:4172
+#: options/theme-options.php:4248
 msgid ""
 "<img src=\"https://img.shields.io/github/v/release/mirai-mamori/"
 "Sakurairo.svg?style=flat-square\"  alt=\"Theme latest version\" "
@@ -4531,23 +4518,30 @@ msgid ""
 "data.jsdelivr.com/v1/package/gh/mirai-mamori/Sakurairo/badge\"  alt=\"Theme "
 "CDN resource access\" style=\"border-radius: 3px;\" />"
 msgstr ""
+"<img src=\"https://img.shields.io/github/v/release/mirai-mamori/"
+"Sakurairo.svg?style=flat-square\"  alt=\"佈景主題最新版本\" style=\"border-"
+"radius: 3px;\" />  <img src=\"https://img.shields.io/github/release-date/"
+"mirai-mamori/Sakurairo?style=flat-square\"  alt=\"佈景主題最新版本發佈日期\" "
+"style=\"border-radius: 3px;\" />  <img src=\"https://data.jsdelivr.com/v1/"
+"package/gh/mirai-mamori/Sakurairo/badge\"  alt=\"佈景主題 CDN 資源存取次數\" "
+"style=\"border-radius: 3px;\" />"
 
 #. Plugin Name of the plugin/theme
 msgid "Sakurairo_CSF"
-msgstr ""
+msgstr "Sakurairo_CSF"
 
 #. Plugin URI of the plugin/theme
 msgid "https://github.com/Fuukei/Sakurairo_CSF"
-msgstr ""
+msgstr "https://github.com/Fuukei/Sakurairo_CSF"
 
 #. Description of the plugin/theme
 msgid "A Simple and Lightweight WordPress Option Framework for Sakurairo"
-msgstr "一個簡單，輕量的WordPress設定框架，專為Sakurairo設計"
+msgstr "為 Sakurairo 設計的輕量級 WordPress 設定框架"
 
 #. Author of the plugin/theme
 msgid "Codestar with Fuukei"
-msgstr ""
+msgstr "Codestar with Fuukei"
 
 #. Author URI of the plugin/theme
 msgid "https://github.com/Fuukei"
-msgstr ""
+msgstr "https://github.com/Fuukei"

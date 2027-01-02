@@ -2548,7 +2548,7 @@ function markdown_parser($incoming_comment)
     
     foreach ($may_script as $pattern) {
         if (preg_match($pattern, $incoming_comment['comment_content'])) {
-            siren_ajax_comment_err(__("For security reasons, JavaScript is not allowed in comments.")); //恶意内容警告
+            siren_ajax_comment_err(__("For security reasons, JavaScript is not allowed in comments.", 'sakurairo')); //恶意内容警告
             return ($incoming_comment);
         }
     }

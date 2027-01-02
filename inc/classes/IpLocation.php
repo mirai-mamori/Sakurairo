@@ -42,6 +42,7 @@ class IpLocation
         // IP-API支持的语言
         $languages = array(
             'fr' => 'fr',
+            'fr_FR' => 'fr',
             'en' => 'en',
             'zh_CN' => 'zh-CN',
             'de' => 'de',
@@ -243,13 +244,13 @@ class IpLocationParse
                         $locationParse = new IpLocationParse($location);
                         return $locationParse->getLocationConcision();
                     } else {
-                        return __('Unknown');
+                        return __('Unknown', 'sakurairo');
                     }
                 } else {
-                    return __('Reserved Address');
+                    return __('Reserved Address', 'sakurairo');
                 }
             } else {
-                return __('Empty Address');
+                return __('Empty Address', 'sakurairo');
             }
         }
     }
@@ -263,7 +264,7 @@ class IpLocationParse
     public static function getIpLocationByIp(string $ip)
     {
         if (empty($ip)) {
-            return __('Empty Address');
+            return __('Empty Address', 'sakurairo');
         }
         if (IPLocation::checkIpValid($ip)) {
             $ipLocation = new IPLocation($ip);
@@ -272,10 +273,10 @@ class IpLocationParse
                 $locationParse = new IpLocationParse($location);
                 return $locationParse->getLocationConcision();
             } else {
-                return __('Unknown');
+                return __('Unknown', 'sakurairo');
             }
         } else {
-            return __('Reserved Address');
+            return __('Reserved Address', 'sakurairo');
         }
     }
 }

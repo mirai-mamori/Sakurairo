@@ -63,7 +63,7 @@ msgstr "導航欄圓角"
 
 #: customizer.php:153
 msgid "Classic Nav Style"
-msgstr "導航欄樣式"
+msgstr "經典導覽列樣式"
 
 #: customizer.php:157
 msgid "Loose"
@@ -873,7 +873,7 @@ msgstr "操作編輯（僅在用戶具有足夠權限時顯示）"
 
 #: customizer.php:1851
 msgid "Article Page Auto Show Menu"
-msgstr "文章頁面自動顯示菜單"
+msgstr "文章頁自動顯示目錄"
 
 #: customizer.php:1857
 msgid "Inline Code Background Color"
@@ -973,7 +973,7 @@ msgstr "頁面評論區右下角背景圖片"
 
 #: customizer.php:2120
 msgid "Comment Area Emoticon"
-msgstr "評論區表情符號"
+msgstr "評論區表情包"
 
 #: customizer.php:2121
 msgid "Please go to the backend to configure your custom emoticon pack"

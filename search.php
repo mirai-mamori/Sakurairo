@@ -71,8 +71,8 @@ $all_url = get_search_link($search);
                     <?php
                     echo paginate_links([
                         'mid_size' => 1,
-                        'prev_text' => '<span class="screen-reader-text">' . esc_html__('Previous page') . '</span><span aria-hidden="true">←</span>',
-                        'next_text' => '<span class="screen-reader-text">' . esc_html__('Next page') . '</span><span aria-hidden="true">→</span>',
+                        'prev_text' => '<span class="screen-reader-text">' . esc_html__('Previous page', 'sakurairo') . '</span><span aria-hidden="true">←</span>',
+                        'next_text' => '<span class="screen-reader-text">' . esc_html__('Next page', 'sakurairo') . '</span><span aria-hidden="true">→</span>',
                     ]);
                     ?>
                 </nav>

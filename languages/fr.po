@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Sakurairo\n"
-"POT-Creation-Date: 2025-05-06 18:17+0900\n"
-"PO-Revision-Date: 2025-05-06 18:17+0900\n"
+"POT-Creation-Date: 2027-01-02 20:35+0900\n"
+"PO-Revision-Date: 2027-01-02 20:38+0900\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: fr_FR\n"
@@ -176,7 +176,7 @@ msgstr "mots"
 
 #: exhibition.php:85
 msgid "Blog Running"
-msgstr ""
+msgstr "Ancienneté du blog"
 
 #: exhibition.php:86
 msgid "days"
@@ -690,11 +690,6 @@ msgstr "QQ"
 msgid "Sidebar"
 msgstr "Barre latérale"
 
-#: functions.php:2381
-msgid "Please do not try to use Javascript in your comments!"
-msgstr ""
-"S'il vous plaît, n'essayez pas d'utiliser Javascript dans vos commentaires !"
-
 #: functions.php:2485
 msgid ""
 "<b> For a better experience, please do not set <a href=\"/wp-admin/options-"
@@ -749,7 +744,7 @@ msgstr "Case à cocher"
 
 #: functions.php:3131
 msgid "It's a secret"
-msgstr ""
+msgstr "C’est un secret"
 
 #: functions.php:3168
 msgid "Invalid request method."
@@ -966,28 +961,28 @@ msgstr "Maintenant"
 msgid "%d minute ago"
 msgid_plural "%d minutes ago"
 msgstr[0] "il y a %d minute"
-msgstr[1] "il y a %d minute"
+msgstr[1] "il y a %d minutes"
 
 #: functions.php:3665
 #, php-format
 msgid "%d hour ago"
 msgid_plural "%d hours ago"
 msgstr[0] "il y a %d heure"
-msgstr[1] "il y a %d heure"
+msgstr[1] "il y a %d heures"
 
 #: functions.php:3668
 #, php-format
 msgid "%d day ago"
 msgid_plural "%d days ago"
 msgstr[0] "il y a %d jour"
-msgstr[1] "il y a %d jour"
+msgstr[1] "il y a %d jours"
 
 #: functions.php:3671
 #, php-format
 msgid "%d week ago"
 msgid_plural "%d weeks ago"
 msgstr[0] "il y a %d semaine"
-msgstr[1] "il y a %d semaine"
+msgstr[1] "il y a %d semaines"
 
 #: functions.php:3674
 #, php-format
@@ -1055,11 +1050,11 @@ msgstr "Temps d'expiration du cache"
 
 #: inc/cache_settings.php:61
 msgid "Bangumi Cache"
-msgstr ""
+msgstr "Cache de Bangumi"
 
 #: inc/cache_settings.php:73
 msgid "Steam Cache"
-msgstr ""
+msgstr "Cache de Steam"
 
 #: inc/categories-images.php:44 inc/categories-images.php:65
 msgid "category/tag image"
@@ -1169,7 +1164,7 @@ msgstr "Statut des paramètres de l'API ChatGPT"
 
 #: inc/chatgpt/aigc-manage.php:106
 msgid "API Endpoint: "
-msgstr "Point final de l'API : "
+msgstr "Point de terminaison de l’API : "
 
 #: inc/chatgpt/aigc-manage.php:106 inc/chatgpt/aigc-manage.php:107
 #: inc/chatgpt/aigc-manage.php:108
@@ -1206,7 +1201,7 @@ msgstr ""
 
 #: inc/chatgpt/aigc-manage.php:115
 msgid "Note:"
-msgstr ""
+msgstr "Remarque :"
 
 #: inc/chatgpt/aigc-manage.php:115
 msgid "This feature requires a valid OpenAI API key."
@@ -1226,11 +1221,11 @@ msgstr "Générer des annotations pour le poste"
 
 #: inc/chatgpt/aigc-manage.php:133
 msgid "Select Post"
-msgstr "Sélectionner un poste"
+msgstr "Sélectionner un article"
 
 #: inc/chatgpt/aigc-manage.php:136
 msgid "-- Select Post --"
-msgstr "-- Sélectionner le poste --"
+msgstr "-- Sélectionner un article --"
 
 #: inc/chatgpt/aigc-manage.php:145
 msgid "Generate Annotations"
@@ -1660,7 +1655,7 @@ msgstr "Nom du lien"
 
 #: inc/link-status.php:103
 msgid "URL"
-msgstr ""
+msgstr "URL"
 
 #: inc/link-status.php:104
 msgid "Status"
@@ -1988,7 +1983,7 @@ msgstr "Résumé AI"
 msgid "Hit"
 msgid_plural "Hits"
 msgstr[0] "Clic"
-msgstr[1] ""
+msgstr[1] "Clics"
 
 #: tpl/content-thumbcard.php:37 tpl/entry-census.php:57
 msgid "Estimate Reading Time"
@@ -2010,7 +2005,7 @@ msgstr "MODIFIER"
 msgid "View"
 msgid_plural "Views"
 msgstr[0] "Vue"
-msgstr[1] ""
+msgstr[1] "Vues"
 
 #: tpl/entry-census.php:73 tpl/section-article-function.php:73
 msgid "Last updated on "
@@ -2083,7 +2078,7 @@ msgstr "Code de vérification"
 
 #: user/page-timearchive.php:621
 msgid "Posts"
-msgstr ""
+msgstr "Articles"
 
 #: archive-shuoshuo.php:28 user/modules/shuoshuo.php:466
 msgctxt "Shuoshuo archive month format"
@@ -2284,6 +2279,188 @@ msgstr "Enregistré"
 #: user/modules/shuoshuo.php:444
 msgid "Network error"
 msgstr "Erreur réseau"
+
+#: functions.php:2551
+msgid "For security reasons, JavaScript is not allowed in comments."
+msgstr "Pour des raisons de sécurité, JavaScript est interdit dans les commentaires."
+
+#: inc/api.php:169
+msgid "Authentication required to upload images."
+msgstr "Connectez-vous pour envoyer des images."
+
+#: inc/api.php:177
+msgid "Unauthorized client."
+msgstr "Client non autorisé."
+
+#: inc/api.php:186
+msgid "You are not allowed to upload files."
+msgstr "Vous n’avez pas l’autorisation d’envoyer des fichiers."
+
+#: inc/chatgpt/aigc-manage.php:563 inc/chatgpt/aigc-manage.php:564
+#: inc/chatgpt/aigc-manage.php:628
+msgid "Article Summary Management"
+msgstr "Gestion des résumés d’articles"
+
+#: inc/chatgpt/aigc-manage.php:587
+msgid "Successfully generated summary for the post!"
+msgstr "Le résumé de l’article a été généré."
+
+#: inc/chatgpt/aigc-manage.php:590
+msgid "Failed to generate summary. Please check API settings or view error logs."
+msgstr "Impossible de générer le résumé. Vérifiez les réglages de l’API ou consultez le journal des erreurs."
+
+#: inc/chatgpt/aigc-manage.php:596
+msgid "Summary for the post has been deleted."
+msgstr "Le résumé de l’article a été supprimé."
+
+#: inc/chatgpt/aigc-manage.php:600
+msgid "This is a test summary content."
+msgstr "Ceci est un résumé de test."
+
+#: inc/chatgpt/aigc-manage.php:605
+msgid "Test save failed!"
+msgstr "Impossible d’enregistrer les données de test."
+
+#: inc/chatgpt/aigc-manage.php:608
+msgid "Test data saved successfully!"
+msgstr "Les données de test ont été enregistrées."
+
+#: inc/chatgpt/aigc-manage.php:639
+msgid "About Article Summaries"
+msgstr "À propos des résumés d’articles"
+
+#: inc/chatgpt/aigc-manage.php:640
+msgid "This feature uses ChatGPT to generate concise summaries of your articles. The summaries are stored separately and can be used to display article excerpts."
+msgstr "ChatGPT génère de courts résumés de vos articles. Ces résumés sont enregistrés séparément et peuvent servir d’extraits."
+
+#: inc/chatgpt/aigc-manage.php:654
+msgid "Generate Summary for Post"
+msgstr "Générer un résumé de l’article"
+
+#: inc/chatgpt/aigc-manage.php:671
+msgid "Generate Summary"
+msgstr "Générer le résumé"
+
+#: inc/chatgpt/aigc-manage.php:672
+msgid "Delete Summary"
+msgstr "Supprimer le résumé"
+
+#: inc/chatgpt/aigc-manage.php:672
+msgid "Are you sure you want to delete the summary for this post?"
+msgstr "Voulez-vous vraiment supprimer le résumé de cet article ?"
+
+#: inc/chatgpt/aigc-manage.php:673
+msgid "Save Test Data"
+msgstr "Enregistrer les données de test"
+
+#: inc/chatgpt/aigc-manage.php:680
+msgid "Posts with Generated Summaries"
+msgstr "Articles avec un résumé généré"
+
+#: inc/chatgpt/aigc-manage.php:682
+msgid "Currently, no posts contain summary data."
+msgstr "Aucun article ne comporte de résumé pour le moment."
+
+#: inc/chatgpt/aigc-manage.php:688
+msgid "Summary Preview"
+msgstr "Aperçu du résumé"
+
+#: inc/chatgpt/aigc-manage.php:706
+msgid "View/Edit Summary"
+msgstr "Voir ou modifier le résumé"
+
+#: inc/chatgpt/aigc-manage.php:711
+msgid "Are you sure you want to delete this summary?"
+msgstr "Voulez-vous vraiment supprimer ce résumé ?"
+
+#: inc/chatgpt/aigc-manage.php:727 inc/chatgpt/aigc-manage.php:754
+msgid "Post Summary: "
+msgstr "Résumé de l’article : "
+
+#: inc/chatgpt/aigc-manage.php:732
+msgid "Save Summary"
+msgstr "Enregistrer le résumé"
+
+#: inc/chatgpt/aigc-manage.php:786
+msgid "Summary saved successfully!"
+msgstr "Le résumé a été enregistré."
+
+#: inc/chatgpt/aigc-manage.php:792
+msgid "Save failed"
+msgstr "Échec de l’enregistrement"
+
+#: inc/chatgpt/aigc-manage.php:796
+msgid "Error parsing response"
+msgstr "Impossible d’analyser la réponse"
+
+#: inc/chatgpt/aigc-manage.php:801
+msgid "Request failed"
+msgstr "Échec de la requête"
+
+#: inc/chatgpt/aigc-manage.php:865
+msgid "This post does not have a summary"
+msgstr "Cet article n’a pas encore de résumé"
+
+#: inc/chatgpt/aigc-manage.php:894
+msgid "Summary cannot be empty"
+msgstr "Le résumé ne peut pas être vide"
+
+#: inc/chatgpt/aigc-manage.php:900
+msgid "Failed to update summary"
+msgstr "Impossible de mettre à jour le résumé"
+
+#: inc/chatgpt/aigc-manage.php:903
+msgid "Summary updated successfully"
+msgstr "Le résumé a été mis à jour"
+
+#: inc/chatgpt/aigc-manage.php:914
+msgid "Article Summary"
+msgstr "Résumé de l’article"
+
+#: inc/chatgpt/aigc-manage.php:930
+#, php-format
+msgid "This post currently does not have a summary. You can generate one on the <a href=\"%s\">Article Summary Management</a> page."
+msgstr "Cet article n’a pas encore de résumé. Vous pouvez en générer un sur la page <a href=\"%s\">Gestion des résumés d’articles</a>."
+
+#: inc/chatgpt/aigc-manage.php:935
+msgid "Summary Preview:"
+msgstr "Aperçu du résumé :"
+
+#: inc/chatgpt/aigc-manage.php:938
+msgid "Edit in Summary Management Page"
+msgstr "Modifier sur la page de gestion des résumés"
+
+#: inc/classes/Captcha.php:125
+msgid "Too many captcha requests. Please try again later."
+msgstr "Trop de demandes de CAPTCHA. Veuillez réessayer plus tard."
+
+#: inc/theme-plus.php:180
+msgid "This captcha has already been used. Please refresh the captcha and try again."
+msgstr "Ce CAPTCHA a déjà été utilisé. Actualisez-le et réessayez."
+
+#: inc/theme-plus.php:192
+msgid "Please wait for cloudflare turnstile checking..."
+msgstr "Vérification par Cloudflare Turnstile en cours…"
+
+#: inc/theme-plus.php:203 inc/theme-plus.php:207
+msgid "Captcha verification failed"
+msgstr "Échec de la vérification du CAPTCHA"
+
+#: inc/theme-plus.php:227
+msgid "Comment submission failed. Please try again."
+msgstr "Impossible d’envoyer le commentaire. Veuillez réessayer."
+
+#: search.php:74
+msgid "Previous page"
+msgstr "Page précédente"
+
+#: search.php:75
+msgid "Next page"
+msgstr "Page suivante"
+
+#: user/page-archive.php:818
+msgid "article"
+msgstr "article"
 
 #. Theme Name of the plugin/theme
 msgid "Sakurairo"

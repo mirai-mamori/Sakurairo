@@ -63,7 +63,7 @@ msgstr "导航栏圆角"
 
 #: customizer.php:153
 msgid "Classic Nav Style"
-msgstr "导航栏样式"
+msgstr "经典导航栏样式"
 
 #: customizer.php:157
 msgid "Loose"
@@ -871,7 +871,7 @@ msgstr "编辑按钮（只在拥有编辑权限时显示）"
 
 #: customizer.php:1851
 msgid "Article Page Auto Show Menu"
-msgstr "文章页自动加载目录"
+msgstr "文章页自动显示目录"
 
 #: customizer.php:1857
 msgid "Inline Code Background Color"
@@ -971,7 +971,7 @@ msgstr "页面评论区域右下背景图片"
 
 #: customizer.php:2120
 msgid "Comment Area Emoticon"
-msgstr "评论区域右下背景图片"
+msgstr "评论区表情包"
 
 #: customizer.php:2121
 msgid "Please go to the backend to configure your custom emoticon pack"

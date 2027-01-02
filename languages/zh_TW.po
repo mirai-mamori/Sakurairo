@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Sakurairo\n"
-"POT-Creation-Date: 2025-09-05 17:01+0800\n"
-"PO-Revision-Date: 2025-09-05 17:03+0800\n"
+"POT-Creation-Date: 2027-01-02 20:35+0900\n"
+"PO-Revision-Date: 2027-01-02 20:38+0900\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: zh_TW\n"
@@ -660,7 +660,7 @@ msgstr "側欄"
 
 #: functions.php:2437
 msgid "For security reasons, JavaScript is not allowed in comments."
-msgstr ""
+msgstr "基於安全考量，留言中不能使用 JavaScript。"
 
 #: functions.php:2562
 msgid ""
@@ -715,7 +715,7 @@ msgstr "核取方塊"
 
 #: functions.php:3592
 msgid "It's a secret"
-msgstr ""
+msgstr "這是個祕密"
 
 #: functions.php:3633
 msgid "Invalid request method."
@@ -1045,7 +1045,7 @@ msgstr "未設定"
 
 #: inc/chatgpt/aigc-manage.php:16
 msgid "API Key: "
-msgstr ""
+msgstr "API 金鑰："
 
 #: inc/chatgpt/aigc-manage.php:16
 msgid "Set (Length: "
@@ -1358,32 +1358,26 @@ msgstr "該文章的總結已被刪除。"
 
 #: inc/chatgpt/aigc-manage.php:624
 msgid "This is a test summary content."
-msgstr ""
+msgstr "這是一段測試用的文章總結。"
 
 #: inc/chatgpt/aigc-manage.php:629
-#, fuzzy
-#| msgid "Save failed!"
 msgid "Test save failed!"
-msgstr "儲存失敗！"
+msgstr "無法儲存測試資料！"
 
 #: inc/chatgpt/aigc-manage.php:632
-#, fuzzy
-#| msgid "Annotations updated successfully"
 msgid "Test data saved successfully!"
-msgstr "註釋更新成功"
+msgstr "測試資料已儲存！"
 
 #: inc/chatgpt/aigc-manage.php:663
-#, fuzzy
-#| msgid "About Article Annotations"
 msgid "About Article Summaries"
-msgstr "關於文章註釋"
+msgstr "關於文章總結"
 
 #: inc/chatgpt/aigc-manage.php:664
 msgid ""
 "This feature uses ChatGPT to generate concise summaries of your articles. "
 "The summaries are stored separately and can be used to display article "
 "excerpts."
-msgstr ""
+msgstr "此功能使用 ChatGPT 為文章產生簡短的總結。總結會另外儲存，可用作文章摘要。"
 
 #: inc/chatgpt/aigc-manage.php:678
 msgid "Generate Summary for Post"
@@ -1391,13 +1385,11 @@ msgstr "產生文章總結"
 
 #: inc/chatgpt/aigc-manage.php:695
 msgid "Generate Summary"
-msgstr ""
+msgstr "產生總結"
 
 #: inc/chatgpt/aigc-manage.php:696
-#, fuzzy
-#| msgid "Delete"
 msgid "Delete Summary"
-msgstr "刪除"
+msgstr "刪除總結"
 
 #: inc/chatgpt/aigc-manage.php:696
 msgid "Are you sure you want to delete the summary for this post?"
@@ -1405,13 +1397,11 @@ msgstr "你確定要刪除這篇文章的總結資料嗎？"
 
 #: inc/chatgpt/aigc-manage.php:697
 msgid "Save Test Data"
-msgstr ""
+msgstr "儲存測試資料"
 
 #: inc/chatgpt/aigc-manage.php:704
-#, fuzzy
-#| msgid "Posts with Generated Annotations"
 msgid "Posts with Generated Summaries"
-msgstr "生成註解的文章"
+msgstr "已產生總結的文章"
 
 #: inc/chatgpt/aigc-manage.php:706
 msgid "Currently, no posts contain summary data."
@@ -1419,25 +1409,23 @@ msgstr "目前沒有文章包含總結。"
 
 #: inc/chatgpt/aigc-manage.php:712
 msgid "Summary Preview"
-msgstr ""
+msgstr "文章總結預覽"
 
 #: inc/chatgpt/aigc-manage.php:730
 msgid "View/Edit Summary"
-msgstr ""
+msgstr "檢視或編輯總結"
 
 #: inc/chatgpt/aigc-manage.php:735
-#, fuzzy
-#| msgid "Are you sure you want set it private?"
 msgid "Are you sure you want to delete this summary?"
-msgstr "是否確實要將其設置為專用？"
+msgstr "確定要刪除這份總結嗎？"
 
 #: inc/chatgpt/aigc-manage.php:751 inc/chatgpt/aigc-manage.php:778
 msgid "Post Summary: "
-msgstr ""
+msgstr "文章總結："
 
 #: inc/chatgpt/aigc-manage.php:756
 msgid "Save Summary"
-msgstr ""
+msgstr "儲存總結"
 
 #: inc/chatgpt/aigc-manage.php:799
 #: user/modules/shuoshuo.php:413
@@ -1445,26 +1433,20 @@ msgid "Saving..."
 msgstr "儲存中…"
 
 #: inc/chatgpt/aigc-manage.php:810
-#, fuzzy
-#| msgid "Uploaded successfully~"
 msgid "Summary saved successfully!"
-msgstr "上傳成功～"
+msgstr "總結已儲存！"
 
 #: inc/chatgpt/aigc-manage.php:816
-#, fuzzy
-#| msgid "Save failed!"
 msgid "Save failed"
-msgstr "儲存失敗！"
+msgstr "儲存失敗"
 
 #: inc/chatgpt/aigc-manage.php:820
 msgid "Error parsing response"
-msgstr ""
+msgstr "無法剖析回應"
 
 #: inc/chatgpt/aigc-manage.php:825
-#, fuzzy
-#| msgid "Save failed!"
 msgid "Request failed"
-msgstr "儲存失敗！"
+msgstr "請求失敗"
 
 #: inc/chatgpt/aigc-manage.php:889
 msgid "This post does not have a summary"
@@ -1472,7 +1454,7 @@ msgstr "此文章沒有任何總結資料"
 
 #: inc/chatgpt/aigc-manage.php:918
 msgid "Summary cannot be empty"
-msgstr ""
+msgstr "總結不能留空"
 
 #: inc/chatgpt/aigc-manage.php:924
 msgid "Failed to update summary"
@@ -1484,7 +1466,7 @@ msgstr "總結更新成功"
 
 #: inc/chatgpt/aigc-manage.php:938
 msgid "Article Summary"
-msgstr ""
+msgstr "文章總結"
 
 #: inc/chatgpt/aigc-manage.php:954
 #, php-format
@@ -1497,7 +1479,7 @@ msgstr ""
 
 #: inc/chatgpt/aigc-manage.php:959
 msgid "Summary Preview:"
-msgstr ""
+msgstr "總結預覽："
 
 #: inc/chatgpt/aigc-manage.php:962
 msgid "Edit in Summary Management Page"
@@ -1749,7 +1731,7 @@ msgstr "連結名稱"
 
 #: inc/link-status.php:103
 msgid "URL"
-msgstr ""
+msgstr "網址"
 
 #: inc/link-status.php:104
 msgid "Status"
@@ -1934,13 +1916,11 @@ msgstr "你可能沒有回答正確"
 
 #: inc/theme-plus.php:184
 msgid "Please wait for cloudflare turnstile checking..."
-msgstr ""
+msgstr "正在進行 Cloudflare Turnstile 驗證，請稍候…"
 
 #: inc/theme-plus.php:195 inc/theme-plus.php:199
-#, fuzzy
-#| msgid "Security verification failed."
 msgid "Captcha verification failed"
-msgstr "安全驗證失敗。"
+msgstr "驗證碼驗證失敗"
 
 #: inc/theme-plus.php:288 inc/theme-plus.php:341
 #, php-format
@@ -2119,7 +2099,7 @@ msgstr "篇"
 
 #: user/page-archive.php:818
 msgid "article"
-msgstr ""
+msgstr "文章"
 
 #: user/page-bangumi.php:217 user/page-bilibiliFavList.php:652
 #: user/page-followVideos.php:207
@@ -2363,13 +2343,45 @@ msgstr "已儲存"
 msgid "Network error"
 msgstr "網路錯誤"
 
+#: inc/api.php:169
+msgid "Authentication required to upload images."
+msgstr "請先登入再上傳圖片。"
+
+#: inc/api.php:177
+msgid "Unauthorized client."
+msgstr "用戶端未獲授權。"
+
+#: inc/api.php:186
+msgid "You are not allowed to upload files."
+msgstr "你沒有上傳檔案的權限。"
+
+#: inc/classes/Captcha.php:125
+msgid "Too many captcha requests. Please try again later."
+msgstr "驗證碼請求過於頻繁，請稍後再試。"
+
+#: inc/theme-plus.php:180
+msgid "This captcha has already been used. Please refresh the captcha and try again."
+msgstr "此驗證碼已使用，請重新取得驗證碼後再試。"
+
+#: inc/theme-plus.php:227
+msgid "Comment submission failed. Please try again."
+msgstr "留言送出失敗，請再試一次。"
+
+#: search.php:74
+msgid "Previous page"
+msgstr "上一頁"
+
+#: search.php:75
+msgid "Next page"
+msgstr "下一頁"
+
 #. Theme Name of the plugin/theme
 msgid "Sakurairo"
 msgstr "桜いろ"
 
 #. Theme URI of the plugin/theme
 msgid "https://github.com/mirai-mamori/Sakurairo"
-msgstr ""
+msgstr "https://github.com/mirai-mamori/Sakurairo"
 
 #. Description of the plugin/theme
 msgid ""
@@ -2382,11 +2394,11 @@ msgstr ""
 
 #. Author of the plugin/theme
 msgid "Created by Fuukei"
-msgstr ""
+msgstr "由 Fuukei 製作"
 
 #. Author URI of the plugin/theme
 msgid "https://docs.fuukei.org/"
-msgstr ""
+msgstr "https://docs.fuukei.org/"
 
 #~ msgid "Please do not try to use Javascript in your comments!"
 #~ msgstr "請不要嘗試在你的評論中使用Javascript！"

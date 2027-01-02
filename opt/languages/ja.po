@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Codestar Framework Modified by Fuukei\n"
-"POT-Creation-Date: 2025-09-05 16:50+0800\n"
-"PO-Revision-Date: 2025-09-05 16:52+0800\n"
+"POT-Creation-Date: 2027-01-02 20:37+0900\n"
+"PO-Revision-Date: 2027-01-02 20:37+0900\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: ja\n"
@@ -707,23 +707,6 @@ msgstr "こんにちは!"
 msgid "Thank you to everyone who supports us!"
 msgstr "応援してくださる皆さん、ありがとうございます！"
 
-#: options/theme-options.php:52
-msgid ""
-"<a href=\"https://afdian.com/a/mamori\"><img alt=\"afdian\" height=\"50\" "
-"src=\"https://s.nmxc.ltd/sakurairo_vision/@3.0/readme/afdian.webp\"></a><a "
-"href=\"https://liberapay.com/furina/donate\"><img alt=\"liberapay\" "
-"height=\"50\" src=\"https://s.nmxc.ltd/sakurairo_vision/@3.0/readme/"
-"liberapay.webp\"></a><a href=\"https://app.unifans.io/c/"
-"somekawahitomi\"><img alt=\"unifans\" height=\"50\" src=\"https://s.nmxc.ltd/"
-"sakurairo_vision/@3.0/readme/unifans.webp\"></a>"
-msgstr ""
-
-#: options/theme-options.php:57
-msgid ""
-"<img src=\"https://fuukei-api.nyat.icu/api/sponsors\"  alt=\"Sponsor\" "
-"width=\"100%\" height=\"100%\" />"
-msgstr ""
-
 #: options/theme-options.php:65
 msgid "Preliminary Options"
 msgstr "予備的なオプション"
@@ -812,13 +795,21 @@ msgid ""
 "browser"
 msgstr "ブラウザの上のタイトルの横にあるアイコンであるアドレスを入力します"
 
+#: options/theme-options.php:149
+msgid "Auto SEO"
+msgstr "自動 SEO 設定"
+
 #: options/theme-options.php:151
-msgid "Custom Site Keywords and Descriptions"
-msgstr "カスタムサイトのキーワードと説明"
+msgid "Do not use theme SEO"
+msgstr "テーマの SEO 機能を使わない"
 
 #: options/theme-options.php:152
-msgid "After turning on, you can customize the site keywords and descriptions"
-msgstr "オン時にサイトのキーワードと説明文をカスタマイズ可能"
+msgid "Auto complete SEO"
+msgstr "不足しているキーワードと説明のみ補う"
+
+#: options/theme-options.php:153
+msgid "Always add theme SEO"
+msgstr "テーマのキーワードと説明を常に追加する"
 
 #: options/theme-options.php:159
 msgid "Site Keywords"
@@ -1126,9 +1117,9 @@ msgstr "ナビメニュース Radius"
 msgid "Slide to adjust, the recommended value is 50"
 msgstr "スライドで調整、推奨値は 50"
 
-#: options/theme-options.php:481
+#: options/theme-options.php:483
 msgid "Classic Nav Style"
-msgstr "ナビゲーションタグ"
+msgstr "クラシックナビゲーションのスタイル"
 
 #: options/theme-options.php:487
 msgid "Apperance Style"
@@ -1429,11 +1420,9 @@ msgstr ""
 "ページの最後にHTMLコードを添付します。カスタマイズ用のJavaScriptを追加するの"
 "に便利です。"
 
-#: options/theme-options.php:878
-#, fuzzy
-#| msgid "Footer Online Music Player"
+#: options/theme-options.php:889
 msgid "Music Player"
-msgstr "フッターオンライン音楽プレーヤー"
+msgstr "音楽プレーヤー"
 
 #: options/theme-options.php:884
 msgid "Footer Online Music Player"
@@ -2463,9 +2452,9 @@ msgstr "ネットイーズミュージック"
 msgid "Weibo"
 msgstr "Weibo"
 
-#: options/theme-options.php:2027
+#: options/theme-options.php:2064
 msgid "Github"
-msgstr "Github"
+msgstr "GitHub"
 
 #: options/theme-options.php:2035
 msgid "Telegram"
@@ -2483,13 +2472,13 @@ msgstr "YouTube"
 msgid "Instagram"
 msgstr "Instagram"
 
-#: options/theme-options.php:2067
+#: options/theme-options.php:2104
 msgid "Tiktok"
-msgstr "Tiktok"
+msgstr "抖音（Douyin）"
 
-#: options/theme-options.php:2075
+#: options/theme-options.php:2112
 msgid "YELLOWnote"
-msgstr "YELLOWnote"
+msgstr "小紅書（RED）"
 
 #: options/theme-options.php:2083
 msgid "Discord"
@@ -2896,9 +2885,9 @@ msgstr "固定ページレイアウトスタイル"
 msgid "Default Style"
 msgstr "既定のスタイル"
 
-#: options/theme-options.php:2518
+#: options/theme-options.php:2555
 msgid "Github Style"
-msgstr "ギトハブスタイル"
+msgstr "GitHub スタイル"
 
 #: options/theme-options.php:2526
 msgid "Page Decoration Image"
@@ -3020,17 +3009,17 @@ msgstr ""
 msgid "Display Article Meta before the Contents"
 msgstr "コンテンツの前に記事メタを表示する"
 
-#: options/theme-options.php:2633
+#: options/theme-options.php:2670
 msgid "Article Page Auto Show Menu"
-msgstr "アーティクルページの自動表示メニュー"
+msgstr "記事ページで目次を自動表示"
 
-#: options/theme-options.php:2634
+#: options/theme-options.php:2671
 msgid ""
 "Enabled by default, the article page will automatically show the menu. PHP "
 "extension \"DOM\" is required for this feature."
 msgstr ""
-"デフォルトで有効にすると、記事ページは自動的にメニューを表示します。この機能"
-"にはPHP拡張機能 \"DOM \"が必要です。"
+"記事ページに目次を自動で表示します。初期設定はオンです。この機能には PHP の "
+"DOM 拡張モジュールが必要です。"
 
 #: options/theme-options.php:2641
 msgid "Inline Code Background Color"
@@ -3398,21 +3387,21 @@ msgstr "ゲームカバーCDN"
 msgid "Select based on your user region"
 msgstr "ユーザーの地域に基づいて選択してください"
 
-#: options/theme-options.php:2981
+#: options/theme-options.php:3037
 msgid "Steam China"
-msgstr ""
+msgstr "Steam China"
 
-#: options/theme-options.php:2982
+#: options/theme-options.php:3038
 msgid "Steam akamai"
-msgstr ""
+msgstr "Steam Akamai"
 
-#: options/theme-options.php:2983
+#: options/theme-options.php:3039
 msgid "Steam fastly"
-msgstr ""
+msgstr "Steam Fastly"
 
-#: options/theme-options.php:2984
+#: options/theme-options.php:3040
 msgid "Steam cloudflare"
-msgstr ""
+msgstr "Steam Cloudflare"
 
 #: options/theme-options.php:2992
 msgid "Game Store Link"
@@ -3426,9 +3415,9 @@ msgstr "移動するゲームストアリンクを選択してください"
 msgid "XiaoHeiHe"
 msgstr "小黑盒（シャオヘイヘー）"
 
-#: options/theme-options.php:2997
+#: options/theme-options.php:3053
 msgid "SteamDB"
-msgstr ""
+msgstr "SteamDB"
 
 #: options/theme-options.php:3015
 msgid "Comment-related Options"
@@ -3474,9 +3463,9 @@ msgid ""
 "When the user does not type any text, they will appear in the comment box."
 msgstr "ユーザーがテキストを入力しない場合、コメントボックスに表示されます。"
 
-#: options/theme-options.php:3047
+#: options/theme-options.php:3103
 msgid "To trace the bright moonlight"
-msgstr ""
+msgstr "澄んだ月明かりをたどって"
 
 #: options/theme-options.php:3053
 msgid "Custom Submit Button Content"
@@ -3520,9 +3509,9 @@ msgstr "BiliBili 顔文字パック"
 msgid "Baidu Tieba Emoticon Pack"
 msgstr "百度貼吧顔文字パック"
 
-#: options/theme-options.php:3079
+#: options/theme-options.php:3135
 msgid "Emoji"
-msgstr "絵文字"
+msgstr "顔文字"
 
 #: options/theme-options.php:3080
 msgid "Customized Emoticon Pack"
@@ -3641,9 +3630,9 @@ msgstr ""
 msgid "Theme Built in Captcha"
 msgstr "統計に組み込まれたテーマ"
 
-#: options/theme-options.php:3161 options/theme-options.php:3343
+#: options/theme-options.php:3217 options/theme-options.php:3423
 msgid "Cloudflare Turnstile"
-msgstr ""
+msgstr "Cloudflare Turnstile 認証"
 
 #: options/theme-options.php:3169
 msgid "QQ Avatar Link Encryption"
@@ -3666,9 +3655,9 @@ msgstr ""
 msgid "Page Comment Area Upload Image Interface"
 msgstr "ページコメントエリアアップロード画像インタフェース"
 
-#: options/theme-options.php:3196
+#: options/theme-options.php:3252
 msgid "Maximum image upload size"
-msgstr ""
+msgstr "画像 1 枚あたりのアップロード上限"
 
 #: options/theme-options.php:3207
 msgid "Imgur Client ID"
@@ -3842,9 +3831,9 @@ msgstr "ログイン画面のロゴを設定する"
 msgid "Captcha Selection"
 msgstr "セクションをリセット"
 
-#: options/theme-options.php:3342
+#: options/theme-options.php:3422
 msgid "Vaptcha"
-msgstr "Vaptcha"
+msgstr "Vaptcha 認証"
 
 #: options/theme-options.php:3351
 msgid "Vaptcha VID"
@@ -3854,9 +3843,9 @@ msgstr "Vaptcha VID"
 msgid "Fill in your Vaptcha VID"
 msgstr "あなたのVaptcha VIDを記入してください"
 
-#: options/theme-options.php:3359
+#: options/theme-options.php:3439
 msgid "Vaptcha KEY"
-msgstr "Vaptcha KEY"
+msgstr "Vaptcha キー"
 
 #: options/theme-options.php:3361
 msgid "Fill in your Vaptcha KEY"
@@ -3874,17 +3863,17 @@ msgstr "中国語（簡体字）"
 msgid "English"
 msgstr "英語"
 
-#: options/theme-options.php:3383
+#: options/theme-options.php:3459
 msgid "Turnstile Site Key"
-msgstr ""
+msgstr "Turnstile サイトキー"
 
 #: options/theme-options.php:3385
 msgid "Fill in your Turnstile Site Key"
 msgstr "Turnstile Site Keyを入力してください"
 
-#: options/theme-options.php:3391
+#: options/theme-options.php:3467
 msgid "Turnstile Secret Key"
-msgstr ""
+msgstr "Turnstile シークレットキー"
 
 #: options/theme-options.php:3393
 msgid "Fill in your Turnstile Secret Key"
@@ -3958,23 +3947,17 @@ msgstr ""
 "docs.fuukei.org/Sakurairo/Others/#ChatGPT%E8%AE%BE%E7%BD%AE\">ここ</a> をク"
 "リックしてください"
 
-#: options/theme-options.php:3499
-msgid ""
-"<img src=\"https://s.nmxc.ltd/sakurairo_vision/@3.0/options/postchat.webp\" "
-"width=\"25%\" height=\"25%\"/>"
-msgstr ""
-
 #: options/theme-options.php:3507
 msgid "Reset to API providers' default options"
 msgstr "APIプロバイダーのデフォルト・オプション"
 
-#: options/theme-options.php:3510
+#: options/theme-options.php:3586
 msgid "PostChat"
-msgstr ""
+msgstr "PostChat"
 
-#: options/theme-options.php:3513
+#: options/theme-options.php:3589
 msgid "OpenAI"
-msgstr ""
+msgstr "OpenAI"
 
 #: options/theme-options.php:3539
 msgid "Reset successfully"
@@ -4039,23 +4022,17 @@ msgstr ""
 "AIサービスからの応答を待つ最大時間です。頻繁に「リクエストタイムアウト」のエ"
 "ラーが発生する場合は、増やしてください。"
 
-#: options/theme-options.php:3599
-#, fuzzy
-#| msgid "ChatGPT Article Summarize"
+#: options/theme-options.php:3675
 msgid "ChatGPT Auto Article Summarize"
-msgstr "ChatGPTの記事の要約"
+msgstr "ChatGPT で記事の抜粋を自動生成"
 
-#: options/theme-options.php:3600
-#, fuzzy
-#| msgid ""
-#| "After turning on, title and context of your articles will be "
-#| "automatically sent to ChatGPT to generate excerpts."
+#: options/theme-options.php:3676
 msgid ""
 "After turning on, title and context of your articles will be automatically "
 "sent to ChatGPT to generate excerpts when you save your articles."
 msgstr ""
-"オンにすると、記事のタイトルと文脈が自動的にChatGPTに送信され、抜粋が生成され"
-"ます。"
+"有効にすると、記事を保存するたびにタイトルと本文が ChatGPT に送信され、抜粋が"
+"生成されます。"
 
 #: options/theme-options.php:3606
 msgid ""
@@ -4243,9 +4220,9 @@ msgstr ""
 msgid "Weavatar Service"
 msgstr "ウィアバターサービス"
 
-#: options/theme-options.php:3771
+#: options/theme-options.php:3847
 msgid "Loli Net"
-msgstr "ロリネット"
+msgstr "Loli Net"
 
 #: options/theme-options.php:3772
 msgid "Official"
@@ -4283,17 +4260,17 @@ msgstr ""
 msgid "off"
 msgstr "閉鎖"
 
-#: options/theme-options.php:3807
+#: options/theme-options.php:3875
 msgid "baguetteBox"
-msgstr ""
+msgstr "baguetteBox"
 
-#: options/theme-options.php:3808
+#: options/theme-options.php:3876
 msgid "fancybox"
-msgstr ""
+msgstr "Fancybox"
 
-#: options/theme-options.php:3809
+#: options/theme-options.php:3877
 msgid "lightgallery"
-msgstr ""
+msgstr "lightGallery"
 
 #: options/theme-options.php:3816
 msgid ""
@@ -4393,6 +4370,15 @@ msgstr ""
 msgid "Prism.js: Code Highlight Theme (Dark Mode)"
 msgstr "プリズム.js: コードハイライトテーマ(ダークモード)"
 
+#: options/theme-options.php:3982
+msgid "Enable Built-in MathJax"
+msgstr "内蔵の MathJax を有効にする"
+
+#: options/theme-options.php:3983
+msgid "Disable this option if MathJax is provided by other methods."
+msgstr ""
+"他の方法で MathJax を読み込んでいる場合は、この設定を無効にしてください。"
+
 #: options/theme-options.php:3914
 msgid ""
 "The following Options are not recommended to be modified blindly, please use "
@@ -4405,29 +4391,25 @@ msgstr ""
 msgid "Image CDN"
 msgstr "イメージ CDN"
 
-#: options/theme-options.php:3921
-#, fuzzy
-#| msgid ""
-#| "Note: fill in the format https://your CDN domain/. This means that images "
-#| "with original path http://your.domain/wp-content/uploads/2018/05/xx.png "
-#| "will be loaded from http://your CDN domain/2018/05/xx.png"
+#: options/theme-options.php:3997
 msgid ""
 "Note: fill in the format https://cdn.example.org, DO NOT add a slash at the "
 "end of the url. This means that images with original path http://"
 "cdn.example.org/wp-content/uploads/2018/05/xx.png will be loaded from http://"
 "cdn.example.org/2018/05/xx.png"
 msgstr ""
-"注: CDN ドメイン/ https://your 形式を入力してください。つまり、元のパス "
-"http://your.domain/wp-content/uploads/2018/05/xx.png を持つイメージは CDN ド"
-"メイン/2018/05/xx http://your ロードされます.png"
+"https://cdn.example.org の形式で入力し、末尾にスラッシュを付けないでくださ"
+"い。元の URL が http://cdn.example.org/wp-content/uploads/2018/05/xx.png の画"
+"像は http://cdn.example.org/2018/05/xx.png から読み込まれます。"
 
 #: options/theme-options.php:3928
 msgid "Articles Categories (Do not display)"
 msgstr "記事のカテゴリ (表示しない)"
 
-#: options/theme-options.php:3929 options/theme-options.php:3936
+#: options/theme-options.php:4005 options/theme-options.php:4012
 msgid "Fill in category ID, seperate in English\" , \" when more than one"
-msgstr "カテゴリ ID を英語で区切って入力する\" と、複数の場合"
+msgstr ""
+"カテゴリー ID を入力します。複数ある場合は半角カンマで区切ってください。"
 
 #: options/theme-options.php:3935
 msgid "Image Display Category"
@@ -4510,12 +4492,6 @@ msgstr "テーマについて"
 #: options/theme-options.php:4005
 msgid "Version Info"
 msgstr "バージョン情報"
-
-#: options/theme-options.php:4010
-msgid ""
-"<img src=\"https://s.nmxc.ltd/sakurairo_vision/@3.0/series/headlogo.webp\"  "
-"alt=\"Theme Information\" />"
-msgstr ""
 
 #: options/theme-options.php:4016
 #, php-format
@@ -4648,11 +4624,13 @@ msgstr ""
 msgid "Theme Contributors"
 msgstr "貢献者"
 
-#: options/theme-options.php:4124
+#: options/theme-options.php:4200
 msgid ""
 "<img src=\"https://fuukei-api.nyat.icu/api/contributors\" alt=\"Theme "
 "Contributors\" width=\"100%\" height=\"100%\" />"
 msgstr ""
+"<img src=\"https://fuukei-api.nyat.icu/api/contributors\" alt=\"テーマの貢献"
+"者\" width=\"100%\" height=\"100%\" />"
 
 #: options/theme-options.php:4129
 msgid "Privacy information"
@@ -4693,18 +4671,22 @@ msgstr ""
 msgid "Reference Information"
 msgstr "参照情報"
 
-#: options/theme-options.php:4154
+#: options/theme-options.php:4230
 msgid ""
 "<p>Fluent Design Icon Referenced by Paradox Fluent Icon Pack</p>\n"
 "        <p>MUH2 Design Icon Referenced by 缄默 <a href=\"https://"
 "www.coolapk.com/apk/com.muh2.icon\">MUH2 Icon Pack</a></p>"
 msgstr ""
+"<p>Fluent Design のアイコンは Paradox Fluent Icon Pack を参考にしています。</"
+"p>\n"
+"        <p>MUH2 のアイコンは缄默氏の <a href=\"https://www.coolapk.com/apk/"
+"com.muh2.icon\">MUH2 Icon Pack</a> を参考にしています。</p>"
 
 #: options/theme-options.php:4160
 msgid "Dependency Information"
 msgstr "依存情報"
 
-#: options/theme-options.php:4165
+#: options/theme-options.php:4241
 msgid ""
 "<p>Options Framework Relies on the Codestar Open Source <a href=\"https://"
 "github.com/Codestar/codestar-framework\">Codestar Framework</a> Project</p>\n"
@@ -4714,8 +4696,16 @@ msgid ""
 "        <p>Visual Editor Related Functions Relies on Themeum Open Source <a "
 "href=\"https://github.com/themeum/kirki\">Kirki</a> Project</p>"
 msgstr ""
+"<p>設定画面には Codestar のオープンソースプロジェクト <a href=\"https://"
+"github.com/Codestar/codestar-framework\">Codestar Framework</a> を使用してい"
+"ます。</p>\n"
+"        <p>更新機能には YahnisElsts のオープンソースプロジェクト <a "
+"href=\"https://github.com/YahnisElsts/plugin-update-checker\">Plugin Update "
+"Checker</a> を使用しています。</p>\n"
+"        <p>ビジュアルエディターには Themeum のオープンソースプロジェクト <a "
+"href=\"https://github.com/themeum/kirki\">Kirki</a> を使用しています。</p>"
 
-#: options/theme-options.php:4172
+#: options/theme-options.php:4248
 msgid ""
 "<img src=\"https://img.shields.io/github/v/release/mirai-mamori/"
 "Sakurairo.svg?style=flat-square\"  alt=\"Theme latest version\" "
@@ -4725,23 +4715,30 @@ msgid ""
 "data.jsdelivr.com/v1/package/gh/mirai-mamori/Sakurairo/badge\"  alt=\"Theme "
 "CDN resource access\" style=\"border-radius: 3px;\" />"
 msgstr ""
+"<img src=\"https://img.shields.io/github/v/release/mirai-mamori/"
+"Sakurairo.svg?style=flat-square\"  alt=\"テーマの最新バージョン\" "
+"style=\"border-radius: 3px;\" />  <img src=\"https://img.shields.io/github/"
+"release-date/mirai-mamori/Sakurairo?style=flat-square\"  alt=\"テーマの最新"
+"バージョンの公開日\" style=\"border-radius: 3px;\" />  <img src=\"https://"
+"data.jsdelivr.com/v1/package/gh/mirai-mamori/Sakurairo/badge\"  alt=\"テーマ"
+"の CDN リソースへのアクセス数\" style=\"border-radius: 3px;\" />"
 
 #. Plugin Name of the plugin/theme
 msgid "Sakurairo_CSF"
-msgstr ""
+msgstr "Sakurairo_CSF"
 
 #. Plugin URI of the plugin/theme
 msgid "https://github.com/Fuukei/Sakurairo_CSF"
-msgstr ""
+msgstr "https://github.com/Fuukei/Sakurairo_CSF"
 
 #. Description of the plugin/theme
 msgid "A Simple and Lightweight WordPress Option Framework for Sakurairo"
-msgstr ""
+msgstr "Sakurairo 向けのシンプルで軽量な WordPress 設定フレームワーク"
 
 #. Author of the plugin/theme
 msgid "Codestar with Fuukei"
-msgstr ""
+msgstr "Codestar with Fuukei"
 
 #. Author URI of the plugin/theme
 msgid "https://github.com/Fuukei"
-msgstr ""
+msgstr "https://github.com/Fuukei"

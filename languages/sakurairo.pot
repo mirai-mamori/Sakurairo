@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Sakurairo\n"
-"POT-Creation-Date: 2025-05-06 18:16+0900\n"
+"POT-Creation-Date: 2027-01-02 20:35+0900\n"
 "PO-Revision-Date: 2021-06-26 15:15+0800\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -644,10 +644,6 @@ msgstr ""
 
 #: functions.php:2353
 msgid "Sidebar"
-msgstr ""
-
-#: functions.php:2381
-msgid "Please do not try to use Javascript in your comments!"
 msgstr ""
 
 #: functions.php:2485
@@ -2166,6 +2162,188 @@ msgstr ""
 
 #: user/modules/shuoshuo.php:444
 msgid "Network error"
+msgstr ""
+
+#: functions.php:2551
+msgid "For security reasons, JavaScript is not allowed in comments."
+msgstr ""
+
+#: inc/api.php:169
+msgid "Authentication required to upload images."
+msgstr ""
+
+#: inc/api.php:177
+msgid "Unauthorized client."
+msgstr ""
+
+#: inc/api.php:186
+msgid "You are not allowed to upload files."
+msgstr ""
+
+#: inc/chatgpt/aigc-manage.php:563 inc/chatgpt/aigc-manage.php:564
+#: inc/chatgpt/aigc-manage.php:628
+msgid "Article Summary Management"
+msgstr ""
+
+#: inc/chatgpt/aigc-manage.php:587
+msgid "Successfully generated summary for the post!"
+msgstr ""
+
+#: inc/chatgpt/aigc-manage.php:590
+msgid "Failed to generate summary. Please check API settings or view error logs."
+msgstr ""
+
+#: inc/chatgpt/aigc-manage.php:596
+msgid "Summary for the post has been deleted."
+msgstr ""
+
+#: inc/chatgpt/aigc-manage.php:600
+msgid "This is a test summary content."
+msgstr ""
+
+#: inc/chatgpt/aigc-manage.php:605
+msgid "Test save failed!"
+msgstr ""
+
+#: inc/chatgpt/aigc-manage.php:608
+msgid "Test data saved successfully!"
+msgstr ""
+
+#: inc/chatgpt/aigc-manage.php:639
+msgid "About Article Summaries"
+msgstr ""
+
+#: inc/chatgpt/aigc-manage.php:640
+msgid "This feature uses ChatGPT to generate concise summaries of your articles. The summaries are stored separately and can be used to display article excerpts."
+msgstr ""
+
+#: inc/chatgpt/aigc-manage.php:654
+msgid "Generate Summary for Post"
+msgstr ""
+
+#: inc/chatgpt/aigc-manage.php:671
+msgid "Generate Summary"
+msgstr ""
+
+#: inc/chatgpt/aigc-manage.php:672
+msgid "Delete Summary"
+msgstr ""
+
+#: inc/chatgpt/aigc-manage.php:672
+msgid "Are you sure you want to delete the summary for this post?"
+msgstr ""
+
+#: inc/chatgpt/aigc-manage.php:673
+msgid "Save Test Data"
+msgstr ""
+
+#: inc/chatgpt/aigc-manage.php:680
+msgid "Posts with Generated Summaries"
+msgstr ""
+
+#: inc/chatgpt/aigc-manage.php:682
+msgid "Currently, no posts contain summary data."
+msgstr ""
+
+#: inc/chatgpt/aigc-manage.php:688
+msgid "Summary Preview"
+msgstr ""
+
+#: inc/chatgpt/aigc-manage.php:706
+msgid "View/Edit Summary"
+msgstr ""
+
+#: inc/chatgpt/aigc-manage.php:711
+msgid "Are you sure you want to delete this summary?"
+msgstr ""
+
+#: inc/chatgpt/aigc-manage.php:727 inc/chatgpt/aigc-manage.php:754
+msgid "Post Summary: "
+msgstr ""
+
+#: inc/chatgpt/aigc-manage.php:732
+msgid "Save Summary"
+msgstr ""
+
+#: inc/chatgpt/aigc-manage.php:786
+msgid "Summary saved successfully!"
+msgstr ""
+
+#: inc/chatgpt/aigc-manage.php:792
+msgid "Save failed"
+msgstr ""
+
+#: inc/chatgpt/aigc-manage.php:796
+msgid "Error parsing response"
+msgstr ""
+
+#: inc/chatgpt/aigc-manage.php:801
+msgid "Request failed"
+msgstr ""
+
+#: inc/chatgpt/aigc-manage.php:865
+msgid "This post does not have a summary"
+msgstr ""
+
+#: inc/chatgpt/aigc-manage.php:894
+msgid "Summary cannot be empty"
+msgstr ""
+
+#: inc/chatgpt/aigc-manage.php:900
+msgid "Failed to update summary"
+msgstr ""
+
+#: inc/chatgpt/aigc-manage.php:903
+msgid "Summary updated successfully"
+msgstr ""
+
+#: inc/chatgpt/aigc-manage.php:914
+msgid "Article Summary"
+msgstr ""
+
+#: inc/chatgpt/aigc-manage.php:930
+#, php-format
+msgid "This post currently does not have a summary. You can generate one on the <a href=\"%s\">Article Summary Management</a> page."
+msgstr ""
+
+#: inc/chatgpt/aigc-manage.php:935
+msgid "Summary Preview:"
+msgstr ""
+
+#: inc/chatgpt/aigc-manage.php:938
+msgid "Edit in Summary Management Page"
+msgstr ""
+
+#: inc/classes/Captcha.php:125
+msgid "Too many captcha requests. Please try again later."
+msgstr ""
+
+#: inc/theme-plus.php:180
+msgid "This captcha has already been used. Please refresh the captcha and try again."
+msgstr ""
+
+#: inc/theme-plus.php:192
+msgid "Please wait for cloudflare turnstile checking..."
+msgstr ""
+
+#: inc/theme-plus.php:203 inc/theme-plus.php:207
+msgid "Captcha verification failed"
+msgstr ""
+
+#: inc/theme-plus.php:227
+msgid "Comment submission failed. Please try again."
+msgstr ""
+
+#: search.php:74
+msgid "Previous page"
+msgstr ""
+
+#: search.php:75
+msgid "Next page"
+msgstr ""
+
+#: user/page-archive.php:818
+msgid "article"
 msgstr ""
 
 #. Theme Name of the plugin/theme

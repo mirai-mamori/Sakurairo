@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Codestar Framework Modified by Fuukei\n"
-"POT-Creation-Date: 2025-06-21 22:50+0900\n"
+"POT-Creation-Date: 2027-01-02 20:37+0900\n"
 "PO-Revision-Date: 2021-06-26 16:15+0800\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -693,18 +693,6 @@ msgstr ""
 msgid "Thank you to everyone who supports us!"
 msgstr ""
 
-#: options/theme-options.php:52
-msgid ""
-"<a href=\"https://afdian.com/a/mamori\"><img alt=\"afdian\" height=\"50\" src=\"https://s.nmxc.ltd/sakurairo_vision/@3.0/readme/"
-"afdian.webp\"></a><a href=\"https://liberapay.com/furina/donate\"><img alt=\"liberapay\" height=\"50\" src=\"https://s.nmxc.ltd/"
-"sakurairo_vision/@3.0/readme/liberapay.webp\"></a><a href=\"https://app.unifans.io/c/somekawahitomi\"><img alt=\"unifans\" "
-"height=\"50\" src=\"https://s.nmxc.ltd/sakurairo_vision/@3.0/readme/unifans.webp\"></a>"
-msgstr ""
-
-#: options/theme-options.php:57
-msgid "<img src=\"https://fuukei-api.nyat.icu/api/sponsors\"  alt=\"Sponsor\" width=\"100%\" height=\"100%\" />"
-msgstr ""
-
 #: options/theme-options.php:65
 msgid "Preliminary Options"
 msgstr ""
@@ -779,12 +767,20 @@ msgstr ""
 msgid "Fill in the address, which decides the icon next to the title above the browser"
 msgstr ""
 
+#: options/theme-options.php:149
+msgid "Auto SEO"
+msgstr ""
+
 #: options/theme-options.php:151
-msgid "Custom Site Keywords and Descriptions"
+msgid "Do not use theme SEO"
 msgstr ""
 
 #: options/theme-options.php:152
-msgid "After turning on, you can customize the site keywords and descriptions"
+msgid "Auto complete SEO"
+msgstr ""
+
+#: options/theme-options.php:153
+msgid "Always add theme SEO"
 msgstr ""
 
 #: options/theme-options.php:159
@@ -3149,6 +3145,14 @@ msgstr ""
 msgid "Enabled by default, comments posted without logging in need to be verified by CAPTCHA"
 msgstr ""
 
+#: options/theme-options.php:3336
+msgid "Theme Built in Captcha"
+msgstr ""
+
+#: options/theme-options.php:3338
+msgid "Cloudflare Turnstile"
+msgstr ""
+
 #: options/theme-options.php:3164
 msgid "QQ Avatar Link Encryption"
 msgstr ""
@@ -3312,16 +3316,8 @@ msgstr ""
 msgid "Captcha Selection"
 msgstr ""
 
-#: options/theme-options.php:3336
-msgid "Theme Built in Captcha"
-msgstr ""
-
 #: options/theme-options.php:3337
 msgid "Vaptcha"
-msgstr ""
-
-#: options/theme-options.php:3338
-msgid "Cloudflare Turnstile"
 msgstr ""
 
 #: options/theme-options.php:3346
@@ -3426,10 +3422,6 @@ msgid ""
 "on this page"
 msgstr ""
 
-#: options/theme-options.php:3494
-msgid "<img src=\"https://s.nmxc.ltd/sakurairo_vision/@3.0/options/postchat.webp\" width=\"25%\" height=\"25%\"/>"
-msgstr ""
-
 #: options/theme-options.php:3502
 msgid "Reset to API providers' default options"
 msgstr ""
@@ -3486,12 +3478,24 @@ msgid ""
 "overview for further info."
 msgstr ""
 
-#: options/theme-options.php:3588
-msgid "ChatGPT Article Summarize"
+#: options/theme-options.php:3665
+msgid "ChatGPT API Request Timeout"
 msgstr ""
 
-#: options/theme-options.php:3589
-msgid "After turning on, title and context of your articles will be automatically sent to ChatGPT to generate excerpts."
+#: options/theme-options.php:3666
+msgid ""
+"The maximum time to wait for a response from the AI service. Increase if you "
+"experience frequent \"request timed out\" errors."
+msgstr ""
+
+#: options/theme-options.php:3675
+msgid "ChatGPT Auto Article Summarize"
+msgstr ""
+
+#: options/theme-options.php:3676
+msgid ""
+"After turning on, title and context of your articles will be automatically "
+"sent to ChatGPT to generate excerpts when you save your articles."
 msgstr ""
 
 #: options/theme-options.php:3595
@@ -3760,6 +3764,14 @@ msgstr ""
 msgid "Prism.js: Code Highlight Theme (Dark Mode)"
 msgstr ""
 
+#: options/theme-options.php:3982
+msgid "Enable Built-in MathJax"
+msgstr ""
+
+#: options/theme-options.php:3983
+msgid "Disable this option if MathJax is provided by other methods."
+msgstr ""
+
 #: options/theme-options.php:3912
 msgid "The following Options are not recommended to be modified blindly, please use them under the guidance of others"
 msgstr ""
@@ -3768,10 +3780,12 @@ msgstr ""
 msgid "Image CDN"
 msgstr ""
 
-#: options/theme-options.php:3919
+#: options/theme-options.php:3997
 msgid ""
-"Note: fill in the format https://your CDN domain/. This means that images with original path http://your.domain/wp-content/uploads/"
-"2018/05/xx.png will be loaded from http://your CDN domain/2018/05/xx.png"
+"Note: fill in the format https://cdn.example.org, DO NOT add a slash at the "
+"end of the url. This means that images with original path http://"
+"cdn.example.org/wp-content/uploads/2018/05/xx.png will be loaded from http://"
+"cdn.example.org/2018/05/xx.png"
 msgstr ""
 
 #: options/theme-options.php:3926
@@ -3852,10 +3866,6 @@ msgstr ""
 
 #: options/theme-options.php:4003
 msgid "Version Info"
-msgstr ""
-
-#: options/theme-options.php:4008
-msgid "<img src=\"https://s.nmxc.ltd/sakurairo_vision/@3.0/series/headlogo.webp\"  alt=\"Theme Information\" />"
 msgstr ""
 
 #: options/theme-options.php:4014
