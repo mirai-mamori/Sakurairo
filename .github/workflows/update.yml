@@ -21,7 +21,7 @@ jobs:
   update:
     runs-on: ubuntu-24.04
     env:
-      SCRIPTS_SHA: ${{ inputs.scripts_sha || '94287adbbbf69c04f1b54ef3bcc5472659ed2169' }}
+      SCRIPTS_SHA: ${{ inputs.scripts_sha || '15b2b264014c487dc37f6a7eacdf13e716dda679' }}
     steps:
       - name: Require an immutable Scripts revision
         run: '[[ "$SCRIPTS_SHA" =~ ^[0-9a-f]{40}$ ]]'
