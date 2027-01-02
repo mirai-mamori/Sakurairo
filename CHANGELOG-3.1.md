@@ -25,6 +25,8 @@
 - 保留编辑器设定的链接打开方式。改进评论等级、隐私设置、验证码流程和登录选项。Vaptcha 使用 V4 和语言选择器。
 - 修复追番列表翻页、深色模式加载提示、社交图标切换及预格式文本被误判为代码的问题。
 - 新版首次加载时刷新旧归档与站点统计缓存。后台和项目说明采用 3.1 标志。
+- 修复移动端页脚遮挡搜索结果、从文章返回时列表位置偏移，以及随机封面重复请求和手动换图时显示旧图的问题。
+- 补齐前台、主题设置和自定义器译文。修正法语导航、勋章、图片上传提示，以及英语和法语的友链申请表单反馈。
 - 更新了手写字标、车窗横幅和站点图标。旧版官方视觉资源路径会迁移到 3.1，自定义镜像地址保留不变。修复了默认字体请求只加载第一款字体的问题。
 
 ## English
@@ -50,6 +52,8 @@
 - Links respect the editor’s target. Comment levels, privacy controls, verification flows and login options have been updated. Vaptcha now uses V4 and a language selector.
 - Fixes cover Bangumi pagination, dark loading indicators, social sliders and accidental highlighting of preformatted blocks.
 - The first load refreshes older archive and statistics caches. The theme options and repository pages use the 3.1 artwork.
+- The mobile footer no longer covers search results. Going back from an article restores the list position near the footer. Random covers load once on the first visit, and manual changes bypass the cached image.
+- Updated translations for the site, theme options and Customizer. French navigation, achievement and upload messages now recognize the WordPress locale. The friend-link form gives feedback in English and French.
 - The new handwritten wordmark, train banner and favicon ship with the theme. Existing official Vision defaults move to 3.1. Custom mirrors are preserved. The default Google Fonts request now loads all three families.
 
 ### Photography

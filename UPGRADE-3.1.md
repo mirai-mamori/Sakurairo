@@ -20,6 +20,10 @@ The default Vision directory is `https://s.nmxc.ltd/sakurairo_vision/@3.1/`. The
 4. Check search visibility for a visitor and an administrator, then open a result and use Back. Review the settings for any pages that should appear only in administrator searches.
 5. To add **New Shuoshuo** to desktop and mobile user menus, turn on **Shuoshuo shortcut** in **Global Options → Navigation Menu Options**. Only users who can publish posts see the shortcut.
 
+### Check the language
+
+Check **Settings → General → Site Language** in WordPress. Open a signed-out window to see the visitor interface. Signed-in users can choose a different language under **Users → Profile**. The site includes Simplified Chinese, Traditional Chinese, Japanese and French (France) translations. The theme options and Customizer include the two Chinese variants and Japanese.
+
 ### Services that need attention
 
 - **SM.MS** moved to S.EE. Enter a new [S.EE API key](https://s.ee/user/developers/) in the comment upload settings. Old tokens are never sent to S.EE. The picker stays hidden until configured. Existing image links remain unchanged.
@@ -47,6 +51,10 @@ If you need to roll back, restore the previous theme files and database backup t
 3. 在 **页面设置 → 模板页面设置 → 归档模板设置** 中分别开关时间和分类归档。两者均关闭时会优先显示页面正文。管理员可在归档页点击刷新归档，手动清除缓存。
 4. 分别以访客和管理员身份检查搜索结果，确认页面的搜索权限符合预期。打开一条结果，再用浏览器后退。
 5. 在 **全局设置 → 导航菜单设置** 中开启说说快捷入口。有文章发布权限的用户可通过桌面和移动端用户菜单快速发布说说。
+
+### 核对显示语言
+
+在 WordPress 的**设置 → 常规 → 站点语言**中核对默认语言，用未登录的窗口查看访客界面。登录用户可以在**用户 → 个人资料 → 语言**中单独选择。前台提供简体中文、繁体中文、日语和法语（法国）翻译，主题设置和自定义器提供简体中文、繁体中文和日语翻译。
 
 ### 第三方服务
 
